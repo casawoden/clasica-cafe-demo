@@ -136,37 +136,38 @@
     var gold = new THREE.MeshPhysicalMaterial({ color: 0xd9a441, metalness: 1, roughness: 0.2, clearcoat: 0.5, clearcoatRoughness: 0.15 });
     var goldSatin = new THREE.MeshStandardMaterial({ color: 0xd9b25a, metalness: 1, roughness: 0.32 });
 
-    /* --- Monograma W (serifa clásica, trazos gruesos y finos) --- */
-    function stroke(tl, tr, bl, br) {
-      var s = new THREE.Shape();
-      s.moveTo(bl, 0); s.lineTo(br, 0); s.lineTo(tr, 3); s.lineTo(tl, 3); s.lineTo(bl, 0);
-      return s;
-    }
-    function bar(x0, x1, y0, y1) {
-      var s = new THREE.Shape();
-      s.moveTo(x0, y0); s.lineTo(x1, y0); s.lineTo(x1, y1); s.lineTo(x0, y1); s.lineTo(x0, y0);
-      return s;
-    }
-    var shapes = [
-      stroke(-2.25, -1.55, -1.18, -0.78),   // grueso izq
-      stroke(-0.10, 0.10, -1.02, -0.80),    // fino
-      stroke(-0.36, 0.34, 0.74, 1.14),      // grueso centro
-      stroke(1.86, 2.06, 0.92, 1.14),       // fino der
-      bar(-2.52, -1.30, 2.9, 3.0),          // serifas
-      bar(-0.62, 0.60, 2.9, 3.0),
-      bar(1.62, 2.34, 2.9, 3.0)
-    ];
-    var wGeo = new THREE.ExtrudeGeometry(shapes, {
-      depth: 0.36, bevelEnabled: true, bevelThickness: 0.05, bevelSize: 0.035, bevelSegments: 4, curveSegments: 6
-    });
-    wGeo.translate(0.09, -1.5, -0.18);
-    var W = new THREE.Mesh(wGeo, gold);
-    W.castShadow = true;
+    /* --- Logo Casa Woden en relieve dorado (W + Odín + cuervo) ---
+       Se apilan capas del emblema para darle espesor; la del frente lleva relieve (bump). */
     var wGroup = new THREE.Group();
-    wGroup.add(W);
     wGroup.scale.setScalar(0.62);
     wGroup.position.set(0, 2.05, -0.2);
+    wGroup.visible = false;
     scene.add(wGroup);
+    new THREE.TextureLoader().load("assets/img/emblema-3d.webp", function (tex) {
+      tex.encoding = THREE.sRGBEncoding;
+      tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+      var aspect = tex.image.width / tex.image.height;
+      var H = 4.3, Wd = H * aspect;
+      var geo = new THREE.PlaneGeometry(Wd, H);
+      var LAYERS = isMobile ? 8 : 14, DEPTH = 0.16;
+      for (var i = LAYERS - 1; i >= 0; i--) {
+        var front = i === 0;
+        var mat = new THREE.MeshStandardMaterial({
+          map: tex, alphaTest: 0.5, side: THREE.DoubleSide,
+          color: front ? 0xffe6b0 : 0x8a6a2c,
+          metalness: 1, roughness: front ? 0.26 : 0.45,
+          bumpMap: front ? tex : null, bumpScale: 0.018
+        });
+        var m = new THREE.Mesh(geo, mat);
+        m.position.z = -i * (DEPTH / LAYERS);
+        if (front || i === LAYERS - 1) {
+          m.castShadow = true;
+          m.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: tex, alphaTest: 0.5 });
+        }
+        wGroup.add(m);
+      }
+      wGroup.visible = true;
+    });
 
     /* --- Green: textura radial con franjas de corte muy sutiles --- */
     function greenTexture() {
