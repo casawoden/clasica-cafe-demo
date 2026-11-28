@@ -195,6 +195,39 @@
     catch (_) { return "$ " + n; }
   }
 
+  function productCard(p, catName) {
+    var media = p.foto
+      ? '<img src="' + esc(p.foto) + '" alt="' + esc(p.name) + '" loading="lazy">' +
+        (p.foto2 ? '<img class="alt" src="' + esc(p.foto2) + '" alt="" loading="lazy">' : "")
+      : '<span class="ph"><img src="assets/img/logo-transparente.webp" alt="">Foto próximamente</span>';
+    return '<article class="product">' +
+      '<div class="product-media">' + media + (p.ejemplo ? '<span class="tag-ej">Ejemplo</span>' : "") + '</div>' +
+      '<h4>' + esc(p.name) + '</h4>' +
+      '<p class="detail">' + esc(p.detail) + '</p>' +
+      '<div class="row"><span class="price">' + (p.precio ? money(p.precio) : "") + '</span>' +
+      '<a class="ask" target="_blank" rel="noopener" href="' + esc(waUrl("Hola Casa Woden, quiero consultar por: " + p.name + " · " + p.detail + " (" + catName + ")")) + '">' + (p.precio ? "Comprar" : "Consultar precio") + ' →</a></div>' +
+      '</article>';
+  }
+
+  // Destacados: catálogo agrupado por sección, en el orden de las categorías
+  function initCatalog() {
+    var box = $("#catalog"); if (!box || box.children.length) return;
+    var cats = data.categories || [], products = data.products || [];
+    box.innerHTML = cats.map(function (c) {
+      var items = products.filter(function (p) { return p.cat === c.id && p.destacado; });
+      if (!items.length) return "";
+      return '<div class="cat-row">' +
+        '<div class="cat-row-head"><span class="cat-row-n">' + items.length + (items.length === 1 ? " pieza" : " piezas") + '</span>' +
+        '<h3>' + esc(c.name) + '</h3><p>' + esc(c.note) + '</p>' +
+        '<a class="see-all" href="#coleccion" data-cat="' + esc(c.id) + '">Ver todo →</a></div>' +
+        '<div class="cat-row-items">' + items.map(function (p) { return productCard(p, c.name); }).join("") + '</div>' +
+        '</div>';
+    }).join("");
+    $$(".see-all", box).forEach(function (a) {
+      a.addEventListener("click", function () { var b = $('.cat[data-cat="' + a.dataset.cat + '"]'); if (b) b.click(); });
+    });
+  }
+
   function renderShelf(catId) {
     var cats = data.categories || [], products = data.products || [];
     var cat = cats.filter(function (c) { return c.id === catId; })[0] || cats[0];
@@ -204,17 +237,7 @@
     $("#shelfTitle").textContent = cat.name;
     $("#shelfCount").textContent = items.length + (items.length === 1 ? " pieza" : " piezas");
     $("#products").innerHTML = items.length ? items.map(function (p) {
-      var media = p.foto
-        ? '<img src="' + esc(p.foto) + '" alt="' + esc(p.name) + '" loading="lazy">' +
-          (p.foto2 ? '<img class="alt" src="' + esc(p.foto2) + '" alt="" loading="lazy">' : "")
-        : '<span class="ph"><img src="assets/img/logo-transparente.webp" alt="">Foto próximamente</span>';
-      return '<article class="product">' +
-        '<div class="product-media">' + media + (p.ejemplo ? '<span class="tag-ej">Ejemplo</span>' : "") + '</div>' +
-        '<h4>' + esc(p.name) + '</h4>' +
-        '<p class="detail">' + esc(p.detail) + '</p>' +
-        '<div class="row"><span class="price">' + (p.precio ? money(p.precio) : "") + '</span>' +
-        '<a class="ask" target="_blank" rel="noopener" href="' + esc(waUrl("Hola Casa Woden, quiero consultar por: " + p.name + " · " + p.detail + " (" + cat.name + ")")) + '">' + (p.precio ? "Comprar" : "Consultar precio") + ' →</a></div>' +
-        '</article>';
+      return productCard(p, cat.name);
     }).join("") : '<p class="empty">Todavía no hay piezas cargadas en ' + esc(cat.name) + '.</p>';
   }
 
@@ -368,6 +391,7 @@
     safe(initReel, "initReel");
     safe(initReveals, "initReveals");
     safe(initDial, "initDial");
+    safe(initCatalog, "initCatalog");
     safe(initCollection, "initCollection");
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);

@@ -345,3 +345,29 @@ footer .brand{display:block;margin-bottom:8px}
 .logo-film{max-height:calc(100svh - var(--promo-h) - var(--nav-h) - 190px)}
 .reel .hand-note{top:calc(var(--u)*6);right:6%}
 @media(max-width:480px){nav .nav-btn{display:none}}
+
+/* 14. DESTACADOS — catálogo por sección */
+.destacados{background:var(--bg)}
+.catalog{display:grid;gap:clamp(36px,5vw,64px)}
+.cat-row{display:grid;grid-template-columns:220px minmax(0,1fr);gap:clamp(20px,4vw,48px);padding-top:28px;border-top:1px solid var(--line)}
+.cat-row-head h3{font-size:2.2rem;margin:6px 0 6px}
+.cat-row-head p{color:var(--muted);font-size:.9rem;margin-bottom:14px}
+.cat-row-n{font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);font-weight:500}
+.see-all{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;font-weight:500;color:var(--navy);border-bottom:1px solid var(--gold);padding-bottom:3px}
+.see-all:hover{color:var(--gold)}
+.cat-row-items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+@media(max-width:900px){.cat-row{grid-template-columns:1fr}.cat-row-items{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.cat-row-items{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.cat-row-items .product h4{font-size:1.1rem}}
+
+/* 15. PRÓXIMAMENTE — colección privada con video */
+.proximamente{position:relative;overflow:hidden;color:#fff;min-height:min(78vh,720px);display:flex;align-items:center;padding-block:clamp(80px,12vw,140px);background:#0a1426}
+.prox-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.prox-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,11,22,.92) 0%,rgba(5,11,22,.7) 42%,rgba(5,11,22,.15) 100%)}
+.prox-copy{position:relative;z-index:1}
+.prox-copy h2{font-size:clamp(2.6rem,6vw,4.6rem);margin:16px 0 14px}
+.prox-copy h2 em{color:var(--gold-soft)}
+.prox-copy p{max-width:44ch;color:rgba(255,255,255,.78);margin-bottom:32px}
+.prox-badge{display:inline-flex;align-items:center;gap:10px;font-size:.7rem;letter-spacing:.32em;text-transform:uppercase;color:var(--navy);background:var(--gold-soft);padding:8px 14px;font-weight:500}
+.prox-badge::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--navy);animation:blink 1.6s ease-in-out infinite}
+@keyframes blink{50%{opacity:.25}}
+@media(max-width:700px){.prox-shade{background:linear-gradient(180deg,rgba(5,11,22,.35) 0%,rgba(5,11,22,.88) 55%)}.proximamente{align-items:flex-end}}

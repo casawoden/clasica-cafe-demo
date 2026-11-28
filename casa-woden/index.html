@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&family=Caveat:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261128i">
+<link rel="stylesheet" href="styles.css?v=20261128j">
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
@@ -38,8 +38,9 @@
       <span class="brand-text"><b>CASA WODEN</b><small>Argentina</small></span>
     </a>
     <div class="links">
+      <a href="#destacados">Destacados</a>
       <a href="#coleccion">Colección</a>
-      <a href="#lookbook">Lookbook</a>
+      <a href="#proximamente">Próximamente</a>
       <a href="#torneo">Torneo</a>
       <a href="#relojes">Relojes</a>
       <a href="#empresas">Empresas</a>
@@ -112,6 +113,39 @@
     <a href="#cita" class="btn btn-line">Agendar sesión privada</a>
   </div>
 </header>
+
+<!-- Destacados: catálogo por sección (se completa desde lib/manifest.js) -->
+<section class="destacados" id="destacados">
+  <div class="wrap">
+    <div class="head-row">
+      <div class="head">
+        <span class="eyebrow">Destacados</span>
+        <h2>El catálogo, <em>por sección</em>.</h2>
+        <p class="lead">Las piezas que más salen esta temporada. Tocá "Ver todo" para abrir la sección completa.</p>
+      </div>
+      <a href="#coleccion" class="btn btn-line">Ver colección completa</a>
+    </div>
+    <div class="catalog" id="catalog"></div>
+  </div>
+</section>
+
+<!-- Próximamente: colección privada -->
+<section class="proximamente" id="proximamente">
+  <video class="prox-video" muted playsinline autoplay loop preload="metadata" poster="assets/img/bordado-golf-poster.webp" aria-hidden="true">
+    <source src="assets/video/bordado-golf.webm?v=20261128" type="video/webm">
+    <source src="assets/video/bordado-golf.mp4?v=20261128" type="video/mp4">
+  </video>
+  <div class="prox-shade" aria-hidden="true"></div>
+  <div class="wrap prox-copy reveal">
+    <span class="prox-badge">Próximamente</span>
+    <h2>Colección <em>privada</em>.</h2>
+    <p>Polos de golf diseñados por Casa Woden, bordados en hilo dorado. Edición limitada: la ven primero los que estén en la lista privada.</p>
+    <div class="ctas">
+      <a class="btn btn-gold js-wa-text" data-text="Hola Casa Woden, quiero sumarme a la lista privada de la nueva colección de golf." href="#" target="_blank" rel="noopener">Unirme a la lista privada</a>
+      <a href="#torneo" class="btn btn-line-light">Ver el torneo</a>
+    </div>
+  </div>
+</section>
 
 <section class="lookbook" id="lookbook">
   <div class="wrap look-grid">
@@ -266,7 +300,7 @@
 </a>
 
 
-<script defer src="lib/manifest.js?v=20261128i"></script>
-<script defer src="main.js?v=20261128i"></script>
+<script defer src="lib/manifest.js?v=20261128j"></script>
+<script defer src="main.js?v=20261128j"></script>
 </body>
 </html>
