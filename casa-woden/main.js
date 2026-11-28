@@ -42,17 +42,120 @@
   }
 
   /* ---------- Video del logo ---------- */
+  // Loop con fundido: el logo se arma, queda quieto un momento, se funde y vuelve a empezar.
   function initLogoVideo() {
-    var v = $("#logoVideo"), fig = v && v.closest(".logo-film"), btn = $("#replay");
+    var v = $("#logoVideo");
     if (!v) return;
-    v.addEventListener("ended", function () { fig.classList.add("ended"); });
-    btn.addEventListener("click", function () {
-      fig.classList.remove("ended");
-      v.currentTime = 0;
-      var p = v.play(); if (p && p.catch) p.catch(function () { fig.classList.add("ended"); });
+    var HOLD = 2600, FADE = 700;
+    v.addEventListener("ended", function () {
+      setTimeout(function () {
+        v.classList.add("is-fading");
+        setTimeout(function () {
+          v.currentTime = 0;
+          var p = v.play(); if (p && p.catch) p.catch(function () {});
+          v.classList.remove("is-fading");
+        }, FADE);
+      }, HOLD);
     });
-    var p = v.play();
-    if (p && p.catch) p.catch(function () { fig.classList.add("ended"); });   // autoplay bloqueado: muestra el botón
+    var p = v.play(); if (p && p.catch) p.catch(function () {});
+  }
+
+  /* ---------- Texto del hero: entra palabra por palabra ---------- */
+  function initHeroText() {
+    var h = $(".split-words"); if (!h || h.dataset.done) return;
+    h.dataset.done = "1";
+    var i = 0;
+    function wrap(node) {
+      Array.prototype.slice.call(node.childNodes).forEach(function (n) {
+        if (n.nodeType === 3) {
+          var frag = document.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach(function (part) {
+            if (!part) return;
+            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+            var s = document.createElement("span");
+            s.className = "w"; s.textContent = part; s.style.animationDelay = (0.25 + i++ * 0.12) + "s";
+            frag.appendChild(s);
+          });
+          n.parentNode.replaceChild(frag, n);
+        } else if (n.nodeType === 1) wrap(n);
+      });
+    }
+    wrap(h);
+    document.documentElement.classList.add("hero-anim");
+  }
+
+  /* ---------- Partículas doradas + luz que sigue al mouse + parallax ---------- */
+  function initHeroFx() {
+    var hero = $(".hero"), cv = $("#heroDust"), glow = $("#heroGlow"), copy = $("#heroCopy"), film = $(".logo-film");
+    if (!hero || !cv || !cv.getContext) return;
+    var ctx = cv.getContext("2d"), dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var W = 0, H = 0, parts = [], mouse = { x: -9999, y: -9999, on: false }, visible = true;
+    var reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var speed = reduced ? 0.35 : 1;
+
+    function size() {
+      var r = hero.getBoundingClientRect();
+      W = r.width; H = r.height;
+      cv.width = W * dpr; cv.height = H * dpr;
+      cv.style.width = W + "px"; cv.style.height = H + "px";
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var n = Math.round(Math.min(140, (W * H) / 9000));
+      while (parts.length < n) parts.push(spawn(true));
+      parts.length = n;
+    }
+    function spawn(anywhere) {
+      return {
+        x: Math.random() * W, y: anywhere ? Math.random() * H : H + 10,
+        r: Math.random() * 1.6 + 0.4, vy: -(Math.random() * 0.35 + 0.08), vx: (Math.random() - 0.5) * 0.12,
+        a: Math.random() * 0.6 + 0.2, tw: Math.random() * Math.PI * 2, dx: 0, dy: 0
+      };
+    }
+    function onMove(e) {
+      var r = hero.getBoundingClientRect(), pt = e.touches ? e.touches[0] : e;
+      mouse.x = pt.clientX - r.left; mouse.y = pt.clientY - r.top; mouse.on = true;
+      glow.style.setProperty("--gx", mouse.x + "px");
+      glow.style.setProperty("--gy", mouse.y + "px");
+      glow.classList.add("on");
+    }
+    function onLeave() { mouse.on = false; glow.classList.remove("on"); }
+    hero.addEventListener("pointermove", onMove, { passive: true });
+    hero.addEventListener("touchmove", onMove, { passive: true });
+    hero.addEventListener("pointerleave", onLeave);
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }).observe(hero);
+    addEventListener("resize", size);
+    size();
+
+    function frame(t) {
+      requestAnimationFrame(frame);
+      if (!visible) return;
+      ctx.clearRect(0, 0, W, H);
+      for (var i = 0; i < parts.length; i++) {
+        var p = parts[i];
+        p.x += (p.vx + p.dx) * speed; p.y += (p.vy + p.dy) * speed;
+        p.dx *= 0.94; p.dy *= 0.94;
+        var glowBoost = 0;
+        if (mouse.on) {
+          var ddx = p.x - mouse.x, ddy = p.y - mouse.y, d2 = ddx * ddx + ddy * ddy, R = 140;
+          if (d2 < R * R) {
+            var d = Math.sqrt(d2) || 1, f = (1 - d / R);
+            p.dx += (ddx / d) * f * 0.6; p.dy += (ddy / d) * f * 0.6;
+            glowBoost = f;
+          }
+        }
+        if (p.y < -10 || p.x < -10 || p.x > W + 10) parts[i] = p = spawn(false);
+        var alpha = p.a * (0.6 + 0.4 * Math.sin(t / 600 + p.tw)) + glowBoost * 0.6;
+        ctx.beginPath();
+        ctx.fillStyle = "rgba(226,196,122," + Math.min(alpha, 1).toFixed(3) + ")";
+        ctx.shadowColor = "rgba(214,180,106,.9)"; ctx.shadowBlur = 6 + glowBoost * 14;
+        ctx.arc(p.x, p.y, p.r + glowBoost * 1.4, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      // parallax suave al hacer scroll
+      var s = Math.min(window.scrollY / H, 1);
+      if (film) { film.style.transform = "translateY(" + (s * 60) + "px) scale(" + (1 + s * 0.06) + ")"; film.style.opacity = 1 - s * 0.7; }
+      if (copy) copy.style.transform = "translateY(" + (s * -30) + "px)";
+    }
+    requestAnimationFrame(frame);
   }
 
   /* ---------- Reveals ---------- */
@@ -132,6 +235,8 @@
     safe(initContact, "initContact");
     safe(initNav, "initNav");
     safe(initLogoVideo, "initLogoVideo");
+    safe(initHeroText, "initHeroText");
+    safe(initHeroFx, "initHeroFx");
     safe(initReveals, "initReveals");
     safe(initDial, "initDial");
     safe(initCollection, "initCollection");

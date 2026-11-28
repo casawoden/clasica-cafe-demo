@@ -214,3 +214,22 @@ footer .brand{display:block;margin-bottom:8px}
 .js .reveal{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease-out),transform .9s var(--ease-out)}
 .js .reveal.in{opacity:1;transform:none}
 .reveal[data-split]{opacity:1;transform:none}
+
+/* 9. HERO DINÁMICO — partículas, luz al mouse, loop del video, texto animado */
+.logo-film{z-index:0;will-change:transform,opacity}
+.logo-film video{transition:opacity .7s ease}
+.logo-film video.is-fading{opacity:0}
+.hero-dust{position:absolute;inset:0;z-index:1;pointer-events:none}
+.hero-glow{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .6s;
+  background:radial-gradient(420px circle at var(--gx,50%) var(--gy,40%),rgba(214,180,106,.14),transparent 70%)}
+.hero-glow.on{opacity:1}
+.hero-copy{z-index:2}
+.hero-anim .split-words .w{display:inline-block;opacity:0;transform:translateY(.45em);filter:blur(6px);animation:wordIn .9s var(--ease-out) forwards}
+.hero-anim .split-words em .w{background:linear-gradient(100deg,#d6b46a 35%,#fff4d2 50%,#d6b46a 65%);background-size:260% 100%;background-position:100% 0;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:wordIn .9s var(--ease-out) forwards,shimmer 3.8s ease-in-out 1.6s infinite}
+.hero-anim .hero-copy .eyebrow{animation:heroRise .9s var(--ease-out) .1s both}
+.hero-anim .hero-copy p{animation:heroRise .9s var(--ease-out) .85s both}
+.hero-anim .hero-copy .ctas{animation:heroRise .9s var(--ease-out) 1.05s both}
+@keyframes wordIn{to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes shimmer{0%{background-position:100% 0}55%,100%{background-position:-60% 0}}
+@keyframes heroRise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
