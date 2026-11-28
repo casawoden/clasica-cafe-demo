@@ -60,6 +60,8 @@ nav{position:fixed;inset:var(--promo-h) 0 auto;z-index:50;background:transparent
 nav.scrolled{background:rgba(255,255,255,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-color:var(--line)}
 nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;height:var(--nav-h)}
 .brand{font-family:var(--serif);font-size:1.4rem;letter-spacing:.32em;color:#fff;font-weight:600;transition:color .35s}
+.brand-logo{display:block;flex:none}
+.brand-logo img{width:60px;height:60px;display:block}
 .links{display:flex;gap:30px;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase}
 .links a{color:rgba(255,255,255,.72);transition:color .3s}
 .links a:hover{color:var(--gold-soft)}
