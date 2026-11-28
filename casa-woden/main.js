@@ -76,12 +76,13 @@
   }
 
   function initStageText() {
-    var a = $(".st-a"), b = $(".st-b"), c = $(".st-c"), hint = $(".scroll-hint");
+    var a = $(".st-a"), b = $(".st-b"), c = $(".st-c"), hint = $(".scroll-hint"), niche = $(".niche");
     var lines = $$(".st-line");
     function update() {
       var p = stageProgress(); stageState.p = p;
       var aOut = span(p, 0.08, 0.2);
       if (a) { a.style.opacity = 1 - aOut; a.style.transform = "translateY(" + (-aOut * 40) + "px)"; }
+      if (niche) { var nOut = span(p, 0.14, 0.34); niche.style.opacity = 1 - nOut * 0.85; niche.style.transform = "scale(" + (1 + nOut * 0.08) + ")"; }
       if (hint) hint.style.opacity = 1 - span(p, 0.02, 0.08);
       var bIn = span(p, 0.26, 0.36), bOut = span(p, 0.56, 0.63);
       if (b) b.style.opacity = bIn * (1 - bOut);
