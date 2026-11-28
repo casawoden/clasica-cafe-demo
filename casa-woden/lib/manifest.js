@@ -30,7 +30,7 @@
     ],
 
     products: [
-      { cat: "remeras",     name: "Remera cuello redondo",   detail: "Algodón peinado · Blanco, azul marino",   precio: null, foto: null, ejemplo: true },
+      { cat: "remeras",     name: "Remera básica",           detail: "Cuello redondo · Gris perla",             precio: null, foto: "assets/img/remera-basica.webp", ejemplo: false },
       { cat: "remeras",     name: "Remera de punto fino",    detail: "Algodón pima · Gris melange",             precio: null, foto: null, ejemplo: true },
       { cat: "polos",       name: "Polo de piqué",           detail: "Arena, gris, blanco, azul marino, grafito", precio: null, foto: "assets/img/polos-percha.webp", foto2: "assets/img/lookbook-polo.webp", ejemplo: false },
       { cat: "polos",       name: "Polo de punto",           detail: "Tejido texturado · Crudo, marfil",        precio: null, foto: "assets/img/showroom-rack.webp", ejemplo: false },
