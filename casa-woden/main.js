@@ -34,7 +34,8 @@
     var nav = $("#nav"), wa = $(".wa");
     function onScroll() {
       var y = window.scrollY;
-      nav.classList.toggle("scrolled", y > 40);
+      var st = document.getElementById("stage"); var lim = st ? st.offsetTop + st.offsetHeight - 120 : 40;
+      nav.classList.toggle("scrolled", y > lim);
       if (wa) wa.classList.toggle("show", y > window.innerHeight * 0.6);
     }
     addEventListener("scroll", onScroll, { passive: true });
@@ -86,7 +87,7 @@
 
   /* ---------- Partículas doradas + luz que sigue al mouse + parallax ---------- */
   function initHeroFx() {
-    var hero = $(".hero"), cv = $("#heroDust"), glow = $("#heroGlow"), copy = $("#heroCopy"), film = $(".logo-film");
+    var hero = $(".stage-sticky") || $(".hero"), cv = $("#heroDust"), glow = $("#heroGlow"), copy = $("#heroCopy"), film = $(".logo-film");
     if (!hero || !cv || !cv.getContext) return;
     var ctx = cv.getContext("2d"), dpr = Math.min(window.devicePixelRatio || 1, 2);
     var W = 0, H = 0, parts = [], mouse = { x: -9999, y: -9999, on: false }, visible = true;
@@ -196,17 +197,78 @@
   }
 
   function productCard(p, catName) {
+    var pid = (data.products || []).indexOf(p);
     var media = p.foto
       ? '<img src="' + esc(p.foto) + '" alt="' + esc(p.name) + '" loading="lazy">' +
         (p.foto2 ? '<img class="alt" src="' + esc(p.foto2) + '" alt="" loading="lazy">' : "")
       : '<span class="ph"><img src="assets/img/logo-transparente.webp" alt="">Foto próximamente</span>';
-    return '<article class="product">' +
+    var sizes = (p.talles && p.talles.length) ? '<div class="sizes-mini">' + p.talles.map(function (t) { return "<span>" + esc(t) + "</span>"; }).join("") + "</div>" : "";
+    return '<article class="product" data-pid="' + pid + '" tabindex="0" role="button" aria-label="Ver ficha de ' + esc(p.name) + '">' +
       '<div class="product-media">' + media + (p.ejemplo ? '<span class="tag-ej">Ejemplo</span>' : "") + '</div>' +
+      (p.ref ? '<span class="ref">Ref. ' + esc(p.ref) + '</span>' : "") +
       '<h4>' + esc(p.name) + '</h4>' +
-      '<p class="detail">' + esc(p.detail) + '</p>' +
+      '<p class="detail">' + esc(p.detail) + '</p>' + sizes +
       '<div class="row"><span class="price">' + (p.precio ? money(p.precio) : "") + '</span>' +
-      '<a class="ask" target="_blank" rel="noopener" href="' + esc(waUrl("Hola Casa Woden, quiero consultar por: " + p.name + " · " + p.detail + " (" + catName + ")")) + '">' + (p.precio ? "Comprar" : "Consultar precio") + ' →</a></div>' +
+      '<span class="more">Ver ficha →</span></div>' +
       '</article>';
+  }
+
+  /* ---------- Ficha de producto ---------- */
+  function openProduct(pid) {
+    var p = (data.products || [])[pid]; if (!p) return;
+    var cat = (data.categories || []).filter(function (c) { return c.id === p.cat; })[0] || { name: "" };
+    var m = $("#pmodal"), size = null;
+    var fotos = [p.foto, p.foto2].concat(p.fotos || []).filter(Boolean);
+    var img = $("#pmImg");
+    function show(i) {
+      if (fotos.length) { img.src = fotos[i]; img.className = ""; img.alt = p.name; }
+      else { img.src = "assets/img/logo-transparente.webp"; img.className = "ph"; img.alt = ""; }
+      $$("#pmThumbs button").forEach(function (b, k) { b.setAttribute("aria-current", k === i ? "true" : "false"); });
+    }
+    $("#pmThumbs").innerHTML = fotos.length > 1 ? fotos.map(function (f, i) { return '<button type="button" data-i="' + i + '" aria-label="Foto ' + (i + 1) + '"><img src="' + esc(f) + '" alt=""></button>'; }).join("") : "";
+    $$("#pmThumbs button").forEach(function (b) { b.addEventListener("click", function () { show(+b.dataset.i); }); });
+    show(0);
+    $("#pmCat").textContent = cat.name;
+    $("#pmName").textContent = p.name;
+    $("#pmRef").textContent = p.ref ? "Ref. " + p.ref : "";
+    $("#pmPrice").textContent = p.precio ? money(p.precio) : "Precio a consultar";
+    $("#pmDesc").textContent = p.desc || p.detail || "";
+    var specs = [["Material", p.material], ["Colores", (p.colores || []).join(", ")], ["Calce", p.calce], ["Cuidados", p.cuidados]];
+    if (!p.material && !p.colores) specs.unshift(["Detalle", p.detail]);
+    $("#pmSpecs").innerHTML = specs.filter(function (r) { return r[1]; }).map(function (r) { return "<dt>" + esc(r[0]) + "</dt><dd>" + esc(r[1]) + "</dd>"; }).join("");
+    var box = $("#pmSizes");
+    if (p.talles && p.talles.length) {
+      box.innerHTML = p.talles.map(function (t) { return '<button type="button" aria-pressed="false">' + esc(t) + "</button>"; }).join("");
+      $$("button", box).forEach(function (b) {
+        b.addEventListener("click", function () {
+          $$("button", box).forEach(function (o) { o.setAttribute("aria-pressed", "false"); });
+          b.setAttribute("aria-pressed", "true"); size = b.textContent; cta();
+        });
+      });
+      if (p.talles.length === 1) { $("button", box).setAttribute("aria-pressed", "true"); size = p.talles[0]; }
+    } else {
+      box.innerHTML = '<span class="pm-ask">Consultanos los talles disponibles.</span>';
+    }
+    function cta() {
+      var txt = "Hola Casa Woden, quiero consultar por: " + p.name + (p.ref ? " (Ref. " + p.ref + ")" : "") + (size ? " · talle " + size : "") + ".";
+      var a = $("#pmCta"); a.href = waUrl(txt);
+      a.textContent = size ? "Consultar talle " + size + " por WhatsApp" : "Consultar por WhatsApp";
+    }
+    cta();
+    m.hidden = false; document.body.style.overflow = "hidden";
+    setTimeout(function () { $(".pmodal-x").focus(); }, 30);
+  }
+  function closeProduct() { var m = $("#pmodal"); if (m && !m.hidden) { m.hidden = true; document.body.style.overflow = ""; } }
+  function initProductModal() {
+    document.addEventListener("click", function (e) {
+      var card = e.target.closest && e.target.closest(".product[data-pid]");
+      if (card) { openProduct(+card.dataset.pid); return; }
+      if (e.target.closest && e.target.closest("[data-close]")) closeProduct();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") closeProduct();
+      if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches(".product[data-pid]")) { e.preventDefault(); openProduct(+e.target.dataset.pid); }
+    });
   }
 
   // Destacados: catálogo agrupado por sección, en el orden de las categorías
@@ -381,6 +443,133 @@
     var p = v.play(); if (p && p.catch) p.catch(function () {});
   }
 
+  /* =========================================================
+     INICIO: LOGO 3D DINÁMICO
+     El scroll dentro del bloque (300vh) maneja tres momentos:
+     A) el logo de frente con CASA WODEN · ARGENTINA
+     B) gira 360° mostrando el canto dorado y se corre: "Elegancia clásica / Golf moderno"
+     C) se acomoda y aparece quiénes somos
+     ========================================================= */
+  var clamp = function (v, a, b) { return Math.min(Math.max(v, a), b); };
+  var lerp = function (a, b, k) { return a + (b - a) * k; };
+  var span = function (p, a, b) { var t = clamp((p - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+  var stageP = 0;
+  function stageProgress() {
+    var st = $("#stage"); if (!st) return 0;
+    var r = st.getBoundingClientRect();
+    return clamp(-r.top / Math.max(st.offsetHeight - window.innerHeight, 1), 0, 1);
+  }
+  function initStageText() {
+    var a = $(".st-a"), b = $(".st-b"), c = $(".st-c"), hint = $(".scroll-hint"), lines = $$(".st-line");
+    if (!a) return;
+    function update() {
+      var p = stageProgress(); stageP = p;
+      var aOut = span(p, 0.08, 0.2);
+      a.style.opacity = 1 - aOut; a.style.transform = "translateY(" + (-aOut * 40) + "px)";
+      if (hint) hint.style.opacity = 1 - span(p, 0.02, 0.08);
+      var bIn = span(p, 0.26, 0.36), bOut = span(p, 0.58, 0.65);
+      b.style.opacity = bIn * (1 - bOut);
+      lines.forEach(function (l, i) {
+        var k = span(p, 0.26 + i * 0.05, 0.38 + i * 0.05);
+        l.style.transform = "translateY(" + ((1 - k) * 40 - bOut * 30) + "px)"; l.style.opacity = k;
+      });
+      var cIn = span(p, 0.68, 0.8);
+      c.style.opacity = cIn; c.style.transform = "translateY(" + ((1 - cIn) * 36) + "px)";
+    }
+    addEventListener("scroll", update, { passive: true });
+    addEventListener("resize", update);
+    update();
+  }
+
+  function initLogo3D() {
+    var THREE = window.THREE, host = $("#stageCanvas"), shapesData = window.__LOGO_SHAPES__;
+    if (!THREE || !host || !shapesData) return;
+    var test = document.createElement("canvas");
+    if (!(test.getContext("webgl2") || test.getContext("webgl"))) return;
+    var isMobile = window.innerWidth < 760 || /Mobi|Android/i.test(navigator.userAgent);
+    var renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.75 : 2));
+    renderer.outputEncoding = THREE.sRGBEncoding;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.1;
+    host.appendChild(renderer.domElement);
+
+    var scene = new THREE.Scene();
+    var camera = new THREE.PerspectiveCamera(30, 1, 0.1, 50);
+    camera.position.set(0, 0, 7.2);
+
+    // estudio oscuro con luces cálidas: el oro brilla sobre el azul de la marca
+    var pmrem = new THREE.PMREMGenerator(renderer), env = new THREE.Scene();
+    env.add(new THREE.Mesh(new THREE.SphereGeometry(20, 32, 16), new THREE.MeshBasicMaterial({ color: 0x0b1426, side: THREE.BackSide })));
+    function box(w, h, color, x, y, z) {
+      var m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: color, side: THREE.DoubleSide }));
+      m.position.set(x, y, z); m.lookAt(0, 0, 0); env.add(m);
+    }
+    box(16, 5, 0xfff0cc, -6, 9, 5); box(3, 14, 0xffe0a0, 6, 1, 9); box(6, 10, 0xb9c8ff, 10, 2, -4); box(4, 4, 0xffffff, -9, 1, -8);
+    scene.environment = pmrem.fromScene(env, 0.035).texture;
+
+    var shapes = shapesData.map(function (s) {
+      var sh = new THREE.Shape(s.o.map(function (p) { return new THREE.Vector2(p[0], p[1]); }));
+      s.h.forEach(function (h) { sh.holes.push(new THREE.Path(h.map(function (p) { return new THREE.Vector2(p[0], p[1]); }))); });
+      return sh;
+    });
+    var geo = new THREE.ExtrudeGeometry(shapes, { depth: 0.14, bevelEnabled: true, bevelThickness: 0.016, bevelSize: 0.003, bevelSegments: 2, curveSegments: 1 });
+    geo.computeBoundingBox();
+    var bb = geo.boundingBox, w = bb.max.x - bb.min.x, h = bb.max.y - bb.min.y;
+    // UV del frente = arte original del logo
+    var pos = geo.attributes.position, uv = geo.attributes.uv;
+    for (var i = 0; i < pos.count; i++) uv.setXY(i, (pos.getX(i) - bb.min.x) / w, (pos.getY(i) - bb.min.y) / h);
+    uv.needsUpdate = true;
+    geo.translate(-(bb.min.x + bb.max.x) / 2, -(bb.min.y + bb.max.y) / 2, -(bb.min.z + bb.max.z) / 2);
+    geo.computeVertexNormals();
+
+    var face = new THREE.MeshStandardMaterial({ color: 0xffffff, metalness: 0.55, roughness: 0.38 });
+    var side = new THREE.MeshStandardMaterial({ color: 0xd8aa4c, metalness: 1, roughness: 0.24 });
+    new THREE.TextureLoader().load("assets/img/emblema-cara.webp", function (t) {
+      t.encoding = THREE.sRGBEncoding; t.anisotropy = renderer.capabilities.getMaxAnisotropy();
+      face.map = t; face.needsUpdate = true;
+    });
+    var logo = new THREE.Mesh(geo, [face, side]);
+    var group = new THREE.Group(); group.add(logo); scene.add(group);
+    scene.add(new THREE.AmbientLight(0xffffff, 0.35));
+    var key = new THREE.DirectionalLight(0xfff1d6, 1.4); key.position.set(-3, 4, 5); scene.add(key);
+    var rim = new THREE.DirectionalLight(0x9fb4ff, 0.6); rim.position.set(4, 2, -5); scene.add(rim);
+
+    var L = { x: 1.25, yA: 0.35, yBC: 0.05, s: 1 };
+    function resize() {
+      var cw = host.clientWidth, ch = host.clientHeight;
+      renderer.setSize(cw, ch, false); camera.aspect = cw / ch;
+      var portrait = camera.aspect < 0.9;
+      camera.fov = portrait ? 40 : 30;
+      L.x = portrait ? 0 : Math.min(1.35, 0.9 * camera.aspect);
+      L.yA = portrait ? 0.45 : 0.32; L.yBC = portrait ? 0.7 : 0.05; L.s = portrait ? 0.8 : 0.95;
+      camera.updateProjectionMatrix();
+    }
+    resize(); addEventListener("resize", resize);
+    var pointer = { x: 0, y: 0 }, ptr = { x: 0, y: 0 };
+    addEventListener("pointermove", function (e) { pointer.x = (e.clientX / innerWidth) * 2 - 1; pointer.y = (e.clientY / innerHeight) * 2 - 1; }, { passive: true });
+    var visible = true;
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }).observe($("#stage"));
+    var t0 = performance.now(), sp = 0;
+    function frame(now) {
+      requestAnimationFrame(frame);
+      if (!visible) return;
+      var t = (now - t0) / 1000, intro = 1 - Math.pow(1 - clamp(t / 1.8, 0, 1), 4);
+      sp = lerp(sp, stageP, 0.12);
+      ptr.x = lerp(ptr.x, pointer.x, 0.06); ptr.y = lerp(ptr.y, pointer.y, 0.06);
+      var move = span(sp, 0.18, 0.5), spin = span(sp, 0.2, 0.62), settle = span(sp, 0.62, 0.9);
+      group.position.x = L.x * move;
+      group.position.y = lerp(L.yA, L.yBC, move) + Math.sin(t * 0.9) * 0.04 + (1 - intro) * -0.4;
+      group.position.z = -spin * (1 - spin) * 2.2;
+      group.rotation.y = lerp(-0.7, 0, intro) + spin * Math.PI * 2 + Math.sin(t * 0.5) * 0.12 * (1 - spin * (1 - spin) * 4) + ptr.x * 0.22 - settle * 0.28;
+      group.rotation.x = ptr.y * 0.1 + Math.sin(t * 0.7) * 0.03;
+      group.scale.setScalar(L.s * lerp(0.86, 1, intro) * (1 - settle * 0.12));
+      renderer.render(scene, camera);
+    }
+    requestAnimationFrame(frame);
+    document.documentElement.classList.add("has-3d");
+  }
+
   function boot() {
     safe(initContact, "initContact");
     safe(initNav, "initNav");
@@ -388,6 +577,9 @@
     safe(initLogoVideo, "initLogoVideo");
     safe(initHeroText, "initHeroText");
     safe(initHeroFx, "initHeroFx");
+    safe(initStageText, "initStageText");
+    safe(initLogo3D, "initLogo3D");
+    safe(initProductModal, "initProductModal");
     safe(initReel, "initReel");
     safe(initReveals, "initReveals");
     safe(initDial, "initDial");

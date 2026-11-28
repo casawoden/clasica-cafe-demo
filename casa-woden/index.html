@@ -11,8 +11,8 @@
 <meta property="og:image" content="assets/img/logo-casa-woden.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&family=Caveat:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261128j">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,500;0,600;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=20261129c">
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
@@ -50,14 +50,29 @@
 </nav>
 
 <header class="hero" id="inicio">
-  <canvas class="hero-dust" id="heroDust" aria-hidden="true"></canvas>
-  <figure class="logo-film">
-    <video id="logoVideo" muted playsinline autoplay preload="auto" aria-label="Animación del logo de Casa Woden">
-      <source src="assets/video/logo-intro.webm?v=20261128" type="video/webm">
-      <source src="assets/video/logo-intro.mp4?v=20261128" type="video/mp4">
-    </video>
-  </figure>
-  <div class="hero-glow" id="heroGlow" aria-hidden="true"></div>
+  <!-- Logo 3D: gira y se acomoda a medida que bajás -->
+  <div class="stage" id="stage">
+    <div class="stage-sticky">
+      <canvas class="hero-dust" id="heroDust" aria-hidden="true"></canvas>
+      <div class="hero-glow" id="heroGlow" aria-hidden="true"></div>
+      <div class="stage-canvas" id="stageCanvas" aria-hidden="true">
+        <img class="stage-fallback" src="assets/img/logo-transparente.webp" alt="" width="600" height="528">
+      </div>
+      <div class="stage-text st-a">
+        <p class="st-name">CASA WODEN</p>
+        <p class="st-country"><span>Argentina</span></p>
+      </div>
+      <div class="stage-text st-b">
+        <p class="st-line"><em>Elegancia</em> clásica.</p>
+        <p class="st-line">Golf <em>moderno</em>.</p>
+      </div>
+      <div class="stage-text st-c">
+        <span class="eyebrow">Quiénes somos</span>
+        <p class="st-statement">Somos Casa Woden. Nos dedicamos a la elegancia de la indumentaria clásica y al golf moderno.</p>
+      </div>
+      <div class="scroll-hint"><span>Deslizá</span><i></i></div>
+    </div>
+  </div>
 
   <div class="wrap hero-copy" id="heroCopy">
     <span class="eyebrow">Bahía Blanca · Argentina</span>
@@ -300,7 +315,35 @@
 </a>
 
 
-<script defer src="lib/manifest.js?v=20261128j"></script>
-<script defer src="main.js?v=20261128j"></script>
+<!-- Ficha de producto -->
+<div class="pmodal" id="pmodal" hidden>
+  <div class="pmodal-back" data-close></div>
+  <article class="pmodal-card" role="dialog" aria-modal="true" aria-labelledby="pmName">
+    <button class="pmodal-x" type="button" data-close aria-label="Cerrar">×</button>
+    <div class="pm-gallery">
+      <div class="pm-main"><img id="pmImg" src="" alt=""></div>
+      <div class="pm-thumbs" id="pmThumbs"></div>
+    </div>
+    <div class="pm-info">
+      <span class="eyebrow" id="pmCat"></span>
+      <h2 id="pmName"></h2>
+      <p class="pm-ref" id="pmRef"></p>
+      <p class="pm-price" id="pmPrice"></p>
+      <p class="pm-desc" id="pmDesc"></p>
+      <div class="pm-block" id="pmSizesBlock">
+        <span class="pm-label">Talle</span>
+        <div class="pm-sizes" id="pmSizes"></div>
+      </div>
+      <dl class="pm-specs" id="pmSpecs"></dl>
+      <a class="btn btn-solid pm-cta" id="pmCta" href="#" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+      <p class="pm-note">3 cuotas sin interés · Envíos a todo el país</p>
+    </div>
+  </article>
+</div>
+
+<script defer src="lib/three.min.js?v=20261129c"></script>
+<script defer src="lib/logo-shape.js?v=20261129c"></script>
+<script defer src="lib/manifest.js?v=20261129c"></script>
+<script defer src="main.js?v=20261129c"></script>
 </body>
 </html>
