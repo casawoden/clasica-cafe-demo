@@ -11,8 +11,8 @@
 <meta property="og:image" content="assets/img/logo-casa-woden.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261128e">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=20261128f">
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
@@ -41,22 +41,46 @@
 </nav>
 
 <header class="hero" id="inicio">
-  <figure class="logo-film">
-    <video id="logoVideo" muted playsinline autoplay preload="auto" aria-label="Animación del logo de Casa Woden">
-      <source src="assets/video/logo-intro.webm?v=20261128" type="video/webm">
-      <source src="assets/video/logo-intro.mp4?v=20261128" type="video/mp4">
-    </video>
-  </figure>
   <canvas class="hero-dust" id="heroDust" aria-hidden="true"></canvas>
   <div class="hero-glow" id="heroGlow" aria-hidden="true"></div>
+
   <div class="wrap hero-copy" id="heroCopy">
     <span class="eyebrow">Bahía Blanca · Argentina</span>
     <h1 class="split-words">Presencia, <em>curada</em> para vos.</h1>
     <p>Indumentaria masculina premium. Colección completa online y sesiones de styling en tu oficina.</p>
-    <div class="ctas">
-      <a href="#coleccion" class="btn btn-solid">Ver la colección</a>
-      <a href="#cita" class="btn btn-line">Agendar sesión privada</a>
-    </div>
+  </div>
+
+  <!-- Nota manuscrita (solo escritorio) -->
+  <div class="hand-note" aria-hidden="true">
+    <span>Nueva<br>edición</span>
+    <svg viewBox="0 0 120 150" class="hand-arrow"><path d="M30 8 C 92 30, 104 80, 70 132" /><path d="M58 120 L 70 134 L 84 122" /></svg>
+  </div>
+
+  <!-- Carrusel curvo 3D: las tarjetas se posicionan con JS; sin JS se ven en fila -->
+  <div class="reel" id="reel" aria-label="Colección Casa Woden">
+    <a class="card card-video" href="#inicio" data-cat="">
+      <video id="logoVideo" muted playsinline autoplay preload="auto" aria-label="Animación del logo de Casa Woden">
+        <source src="assets/video/logo-intro.webm?v=20261128" type="video/webm">
+        <source src="assets/video/logo-intro.mp4?v=20261128" type="video/mp4">
+      </video>
+    </a>
+    <a class="card card-photo" href="#coleccion" data-cat="polos">
+      <img src="assets/img/linea-golf.webp" alt="" draggable="false">
+      <span class="card-label"><small>Línea Golf</small>Polos</span>
+    </a>
+    <a class="card tone-navy" href="#coleccion" data-cat="remeras"><span class="card-label"><small>Algodón peinado</small>Remeras</span></a>
+    <a class="card tone-ivory" href="#coleccion" data-cat="camisas"><span class="card-label"><small>Oxford y lino</small>Camisas</span></a>
+    <a class="card tone-navy" href="#coleccion" data-cat="mallas"><span class="card-label"><small>Corte sastrero</small>Mallas</span></a>
+    <a class="card tone-gold" href="#coleccion" data-cat="liquidacion"><span class="card-label"><small>Últimas piezas</small>Liquidación</span></a>
+    <a class="card tone-ivory" href="#coleccion" data-cat="pantalones"><span class="card-label"><small>Chinos y sastreros</small>Pantalones</span></a>
+    <a class="card tone-navy" href="#coleccion" data-cat="jeans"><span class="card-label"><small>Denim</small>Jeans</span></a>
+    <a class="card tone-ivory" href="#coleccion" data-cat="camperas"><span class="card-label"><small>Abrigo</small>Camperas</span></a>
+    <a class="card tone-navy card-emblem" href="#relojes" data-cat=""><img src="assets/img/emblema.webp" alt="" draggable="false"><span class="card-label"><small>Automáticos</small>Relojes</span></a>
+  </div>
+
+  <div class="hero-cta">
+    <a href="#coleccion" class="btn btn-solid">Ver la colección</a>
+    <a href="#cita" class="btn btn-line">Agendar sesión privada</a>
   </div>
 </header>
 
@@ -190,6 +214,6 @@
 
 
 <script defer src="lib/manifest.js?v=20261128b"></script>
-<script defer src="main.js?v=20261128e"></script>
+<script defer src="main.js?v=20261128f"></script>
 </body>
 </html>

@@ -231,12 +231,122 @@
     renderShelf("remeras");
   }
 
+  /* =========================================================
+     CARRUSEL CURVO 3D (interior de un cilindro)
+     Unidades: 1440 de ancho en escritorio, 640 en celular.
+     ========================================================= */
+  function initReel() {
+    var reel = $("#reel"); if (!reel) return;
+    var cards = $$(".card", reel); if (!cards.length) return;
+    var hero = $(".hero");
+    reel.classList.add("is-live");
+
+    var PITCH = 196, N = cards.length, LOOP = N * PITCH, AUTO = 50;   // 50 unidades por segundo
+    var FW, C, R, u, W;
+    var off = 0, vel = 0, dragging = false, lastX = 0, lastT = 0, moved = 0, visible = true;
+
+    function measure() {
+      W = reel.clientWidth;
+      FW = W <= 820 ? 640 : 1440;
+      C = FW / 2; R = C - 14;
+      u = W / FW;
+      hero.style.setProperty("--u", u + "px");
+    }
+    function corner(p, a, b, r) {
+      var ax = a[0] - p[0], ay = a[1] - p[1], bx = b[0] - p[0], by = b[1] - p[1];
+      var la = Math.hypot(ax, ay) || 1, lb = Math.hypot(bx, by) || 1;
+      return [[p[0] + ax / la * r, p[1] + ay / la * r], [p[0] + bx / lb * r, p[1] + by / lb * r]];
+    }
+    function quadPath(pts, r) {
+      var d = "";
+      for (var k = 0; k < 4; k++) {
+        var p = pts[k], prev = pts[(k + 3) % 4], next = pts[(k + 1) % 4];
+        var c = corner(p, prev, next, r);
+        d += (k === 0 ? "M" : "L") + c[0][0].toFixed(1) + " " + c[0][1].toFixed(1) +
+             "Q" + p[0].toFixed(1) + " " + p[1].toFixed(1) + " " + c[1][0].toFixed(1) + " " + c[1][1].toFixed(1);
+      }
+      return "path('" + d + "Z')";
+    }
+    function layout() {
+      for (var i = 0; i < N; i++) {
+        var el = cards[i];
+        var t = ((i * PITCH + off) % LOOP + LOOP) % LOOP - LOOP / 2;
+        var x = C + t * (1 + 0.083 * Math.pow(t / R, 2));
+        var d = Math.abs(x - C) / R;
+        var w = 170 + 48 * d * d;
+        var xl = x - w / 2, xr = x + w / 2;
+        if (xr < -40 || xl > FW + 40) { el.style.visibility = "hidden"; continue; }
+        el.style.visibility = "visible";
+        var hl = 280 + 92 * Math.pow(Math.abs(xl - C) / R, 2.6);
+        var hr = 280 + 92 * Math.pow(Math.abs(xr - C) / R, 2.6);
+        var H = Math.max(hl, hr), yc = 220 - 12 * d * d;
+        var wp = w * u, Hp = H * u;
+        el.style.width = wp + "px";
+        el.style.height = Hp + "px";
+        el.style.transform = "translate(" + (xl * u).toFixed(1) + "px," + ((yc - H / 2) * u).toFixed(1) + "px)";
+        el.style.clipPath = quadPath([
+          [0, (H - hl) / 2 * u], [wp, (H - hr) / 2 * u], [wp, (H + hr) / 2 * u], [0, (H + hl) / 2 * u]
+        ], 15 * u);
+      }
+    }
+
+    // Arrastre con inercia
+    reel.addEventListener("pointerdown", function (e) {
+      dragging = true; moved = 0; vel = 0; lastX = e.clientX; lastT = performance.now();
+      reel.classList.add("dragging");
+      try { reel.setPointerCapture(e.pointerId); } catch (_) {}
+    });
+    reel.addEventListener("pointermove", function (e) {
+      if (!dragging) return;
+      var now = performance.now(), dx = (e.clientX - lastX) / u, dt = Math.max((now - lastT) / 1000, 0.001);
+      off += dx; moved += Math.abs(dx);
+      vel = 0.8 * vel + 0.2 * (dx / dt);
+      lastX = e.clientX; lastT = now;
+    });
+    function release() { if (!dragging) return; dragging = false; reel.classList.remove("dragging"); }
+    reel.addEventListener("pointerup", release);
+    reel.addEventListener("pointercancel", release);
+    reel.addEventListener("lostpointercapture", release);
+    reel.addEventListener("dragstart", function (e) { e.preventDefault(); });
+
+    // Un toque (sin arrastre) abre la categoría
+    cards.forEach(function (el) {
+      el.addEventListener("click", function (e) {
+        if (moved > 6) { e.preventDefault(); return; }
+        var cat = el.dataset.cat;
+        if (cat) { var b = $('.cat[data-cat="' + cat + '"]'); if (b) b.click(); }
+      });
+    });
+
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }).observe(reel);
+    addEventListener("resize", function () { measure(); layout(); });
+    measure(); layout();
+
+    // Reloj basado en tiempo (Web Animations si existe, si no performance.now)
+    var clock = document.documentElement.animate ? document.documentElement.animate([], { duration: 1e9 }) : null;
+    var prev = clock ? clock.currentTime : performance.now();
+    function tick() {
+      requestAnimationFrame(tick);
+      var now = clock ? clock.currentTime : performance.now();
+      var dt = Math.min(Math.max((now - prev) / 1000, 0), 0.05); prev = now;
+      if (!visible) return;
+      if (!dragging) {
+        off += vel * dt;
+        vel *= Math.pow(0.05, dt);          // la inercia decae ~95% por segundo
+        off -= AUTO * dt;                    // deriva lenta de derecha a izquierda
+      }
+      layout();
+    }
+    requestAnimationFrame(tick);
+  }
+
   function boot() {
     safe(initContact, "initContact");
     safe(initNav, "initNav");
     safe(initLogoVideo, "initLogoVideo");
     safe(initHeroText, "initHeroText");
     safe(initHeroFx, "initHeroFx");
+    safe(initReel, "initReel");
     safe(initReveals, "initReveals");
     safe(initDial, "initDial");
     safe(initCollection, "initCollection");
