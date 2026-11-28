@@ -4,129 +4,121 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Casa Woden</title>
-<meta name="description" content="Casa Woden — Sastrería y curaduría masculina en Bahía Blanca. Styling privado en tu oficina, Línea Golf, trunk shows corporativos y Woden Relojes.">
-<meta name="theme-color" content="#070e1c">
+<meta name="description" content="Casa Woden — Indumentaria masculina premium en Bahía Blanca. Colección privada, Línea Golf, styling a domicilio y Woden Relojes.">
+<meta name="theme-color" content="#ffffff">
 <meta property="og:title" content="Casa Woden · Argentina">
-<meta property="og:description" content="Presencia, curada para vos. Styling privado a domicilio y showroom con cita previa.">
+<meta property="og:description" content="Presencia, curada para vos. Colección privada y styling a domicilio.">
 <meta property="og:image" content="assets/img/logo-casa-woden.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261128">
+<link rel="stylesheet" href="styles.css?v=20261128b">
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
-
-<!-- Intro: animación del logo (se reproduce una vez por visita) -->
-<div class="intro" id="intro" aria-hidden="true">
-  <video class="intro-video" id="introVideo" muted playsinline preload="auto">
-    <source src="assets/video/logo-intro.webm?v=20261128" type="video/webm">
-    <source src="assets/video/logo-intro.mp4?v=20261128" type="video/mp4">
-  </video>
-  <button class="intro-skip" id="introSkip" type="button">Saltar</button>
-</div>
 
 <nav id="nav">
   <div class="wrap">
     <a href="#inicio" class="brand">WODEN</a>
     <div class="links">
-      <a href="#metodo">El método</a>
-      <a href="#edicion">Edición curada</a>
+      <a href="#coleccion">Colección</a>
       <a href="#golf">Línea Golf</a>
+      <a href="#metodo">El método</a>
       <a href="#relojes">Relojes</a>
       <a href="#empresas">Empresas</a>
     </div>
-    <a href="#cita" class="btn btn-line nav-cta">Agendar</a>
+    <div class="nav-actions">
+      <span class="who" id="who" hidden></span>
+      <button class="btn btn-line nav-btn" id="loginBtn" type="button">Ingresar</button>
+    </div>
   </div>
 </nav>
 
 <header class="hero" id="inicio">
-  <div class="hero-stage" id="stage" aria-hidden="true">
-    <!-- Respaldo si el 3D no carga: se ve el logo original -->
-    <img class="hero-fallback" src="assets/img/logo-casa-woden.webp" alt="" width="1000" height="1000">
-  </div>
-  <div class="hero-veil" aria-hidden="true"></div>
-
-  <div class="hero-copy">
-    <p class="hero-mark">
-      <span class="hero-name">Casa Woden</span>
-      <span class="hero-country">Argentina</span>
-    </p>
-    <h1>Presencia, <em>curada</em> para vos.</h1>
-    <div class="ctas">
-      <a href="#cita" class="btn btn-gold">Agendar sesión privada</a>
-      <a href="#golf" class="btn btn-line">Ver Línea Golf</a>
+  <div class="wrap hero-inner">
+    <figure class="logo-film">
+      <video id="logoVideo" muted playsinline autoplay preload="auto" aria-label="Animación del logo de Casa Woden">
+        <source src="assets/video/logo-intro.webm?v=20261128" type="video/webm">
+        <source src="assets/video/logo-intro.mp4?v=20261128" type="video/mp4">
+      </video>
+      <button class="replay" id="replay" type="button" aria-label="Ver la animación de nuevo">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7Z"/></svg>
+      </button>
+    </figure>
+    <div class="hero-copy">
+      <span class="eyebrow">Bahía Blanca · Argentina</span>
+      <h1>Presencia, <em>curada</em> para vos.</h1>
+      <p>Indumentaria masculina premium. Colección privada para miembros y sesiones de styling en tu oficina.</p>
+      <div class="ctas">
+        <a href="#coleccion" class="btn btn-solid">Ver la colección</a>
+        <a href="#cita" class="btn btn-line">Agendar sesión privada</a>
+      </div>
     </div>
   </div>
-  <a href="#manifiesto" class="scroll-cue" aria-label="Seguir bajando"><span></span></a>
 </header>
 
-<section class="manifesto" id="manifiesto">
-  <div class="wrap reveal">
-    <div class="rule eyebrow">Manifiesto</div>
-    <blockquote>“No vestimos hombres. Construimos <span>la forma en que entran a una sala</span>.”</blockquote>
-    <small>Bahía Blanca · Argentina</small>
-  </div>
-</section>
-
-<section id="metodo">
+<section class="coleccion" id="coleccion">
   <div class="wrap">
-    <div class="head reveal">
-      <span class="eyebrow">El método Woden</span>
-      <h2>Treinta minutos.<br><em>Cero</em> vueltas.</h2>
-      <p>Tu agenda vale más que una tarde de vidrieras. Por eso invertimos el proceso: la curaduría viene a vos.</p>
+    <div class="head-row">
+      <div class="head">
+        <span class="eyebrow">Colección</span>
+        <h2>La edición <em>completa</em>, por categoría.</h2>
+        <p class="lead" id="colLead">Elegí una categoría. Las piezas y precios se ven al ingresar con tu cuenta de miembro.</p>
+      </div>
+      <button class="btn btn-solid" id="colLogin" type="button">Ingresar para ver</button>
     </div>
-    <div class="steps reveal">
-      <div class="step">
-        <div class="n">I</div>
-        <h3>Conversación</h3>
-        <p>Una llamada breve para entender tu agenda, tus códigos de vestimenta y los espacios donde tenés que destacar.</p>
-      </div>
-      <div class="step">
-        <div class="n">II</div>
-        <h3>Curaduría</h3>
-        <p>Seleccionamos piezas y looks completos a tu medida. Nada genérico: solo lo que tiene sentido para vos.</p>
-      </div>
-      <div class="step">
-        <div class="n">III</div>
-        <h3>Sesión privada</h3>
-        <p>Llevamos la selección a tu oficina o domicilio. Probás, elegís y seguís con tu día. Treinta minutos.</p>
-      </div>
-    </div>
-  </div>
-</section>
 
-<section class="edicion" id="edicion">
-  <div class="wrap">
-    <div class="head reveal">
-      <span class="eyebrow">Edición curada</span>
-      <h2>Piezas pensadas para <em>cada escenario</em>.</h2>
-      <p>Cada edición se renueva por temporada y se presenta solo en sesión privada.</p>
+    <div class="cats" id="cats" role="tablist" aria-label="Categorías">
+      <button class="cat" data-cat="remeras" type="button"><span class="cat-name">Remeras</span><span class="cat-note">Algodón peinado, cortes limpios</span></button>
+      <button class="cat" data-cat="polos" type="button"><span class="cat-name">Polos</span><span class="cat-note">Piqué y Línea Golf</span></button>
+      <button class="cat" data-cat="camisas" type="button"><span class="cat-name">Camisas</span><span class="cat-note">Oxford, lino y poplin</span></button>
+      <button class="cat" data-cat="mallas" type="button"><span class="cat-name">Mallas</span><span class="cat-note">Secado rápido, corte sastrero</span></button>
+      <button class="cat" data-cat="pantalones" type="button"><span class="cat-name">Pantalones</span><span class="cat-note">Chinos y sastreros</span></button>
+      <button class="cat" data-cat="jeans" type="button"><span class="cat-name">Jeans</span><span class="cat-note">Denim rígido y stretch</span></button>
+      <button class="cat" data-cat="camperas" type="button"><span class="cat-name">Camperas</span><span class="cat-note">Abrigo y entretiempo</span></button>
+      <button class="cat cat-sale" data-cat="liquidacion" type="button"><span class="cat-name">Liquidación</span><span class="cat-note">Últimas piezas por talle</span></button>
     </div>
-    <div class="grid-pieces reveal">
-      <article class="piece"><div><span class="tag">Directorio</span><h3>Sastrería</h3><p>Sacos y trajes de corte preciso para el día que importa.</p></div></article>
-      <article class="piece"><div><span class="tag">Oficina</span><h3>Camisería</h3><p>Algodones nobles, cuellos que se sostienen todo el día.</p></div></article>
-      <article class="piece"><div><span class="tag">Fin de semana</span><h3>Smart casual</h3><p>Punto, chinos y capas para el club o el viaje.</p></div></article>
-      <article class="piece"><div><span class="tag">Detalle</span><h3>Accesorios</h3><p>Cinturones, cuero y los detalles que completan la presencia.</p></div></article>
+
+    <div class="shelf" id="shelf" hidden>
+      <div class="shelf-head">
+        <h3 id="shelfTitle">Remeras</h3>
+        <span class="shelf-count" id="shelfCount"></span>
+      </div>
+      <div class="products" id="products"></div>
     </div>
   </div>
 </section>
 
 <section id="golf">
   <div class="wrap split">
-    <figure class="reveal"><img src="assets/img/linea-golf.webp" alt="Bordado dorado del emblema de la Línea Golf de Casa Woden sobre piqué azul marino" loading="lazy" width="1024" height="1024"></figure>
+    <figure class="photo reveal"><img src="assets/img/linea-golf.webp" alt="Bordado dorado del emblema de la Línea Golf de Casa Woden sobre piqué azul marino" loading="lazy" width="1024" height="1024"></figure>
     <div class="reveal">
       <span class="eyebrow">Línea Golf</span>
       <h2>Del <em>green</em> al club house.</h2>
-      <p>Una edición dedicada a quienes juegan los fines de semana y cierran acuerdos en el hoyo 19.</p>
-      <p>Cada pieza lleva nuestro emblema de golf bordado en hilo dorado: un sello que reconocen los que saben.</p>
+      <p>Una edición para quienes juegan los fines de semana y cierran acuerdos en el hoyo 19.</p>
+      <p>Cada pieza lleva nuestro emblema de golf bordado en hilo dorado.</p>
       <ul class="list">
-        <li>Chombas de piqué con bordado de emblema exclusivo</li>
+        <li>Polos de piqué con emblema exclusivo</li>
         <li>Sweaters y chalecos de punto para la mañana fresca</li>
         <li>Pantalones técnicos con calce sastrero</li>
       </ul>
-      <a href="#cita" class="btn btn-line">Pedir la Edición Golf</a>
+      <a href="#coleccion" class="btn btn-line js-open-polos">Ver Polos</a>
     </div>
+  </div>
+</section>
+
+<section class="metodo" id="metodo">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">El método Woden</span>
+      <h2>Treinta minutos.<br><em>Cero</em> vueltas.</h2>
+      <p class="lead">Tu agenda vale más que una tarde de vidrieras. La curaduría viene a vos.</p>
+    </div>
+    <ol class="steps reveal">
+      <li><span class="n">I</span><h3>Conversación</h3><p>Una llamada breve para entender tu agenda, tus códigos de vestimenta y los espacios donde tenés que destacar.</p></li>
+      <li><span class="n">II</span><h3>Curaduría</h3><p>Seleccionamos piezas y looks completos a tu medida. Solo lo que tiene sentido para vos.</p></li>
+      <li><span class="n">III</span><h3>Sesión privada</h3><p>Llevamos la selección a tu oficina o domicilio. Probás, elegís y seguís con tu día.</p></li>
+    </ol>
   </div>
 </section>
 
@@ -136,13 +128,12 @@
       <span class="eyebrow">Woden Relojes</span>
       <h2>El tiempo como <em>declaración</em>.</h2>
       <p>Relojes automáticos seleccionados uno a uno. Mecanismos que no necesitan batería, solo tu pulso.</p>
-      <p>Un reloj no se usa una temporada: se lleva una década, se hereda. Es la pieza que completa cualquier look.</p>
       <ul class="list">
         <li>Movimientos automáticos</li>
         <li>Edición limitada por modelo</li>
         <li>Presentación exclusiva en sesión privada</li>
       </ul>
-      <a href="#cita" class="btn btn-gold">Ver la selección en privado</a>
+      <a href="#cita" class="btn btn-solid">Ver la selección en privado</a>
     </div>
     <div class="reveal">
       <div class="dial" id="dial" aria-hidden="true">
@@ -161,14 +152,13 @@
     <div class="head reveal">
       <span class="eyebrow">Para empresas</span>
       <h2>Trunk shows <em>corporativos</em>.</h2>
-      <p>Para directorios, estudios jurídicos y equipos gerenciales. Llevamos una edición curada a tu empresa durante una jornada.</p>
+      <p class="lead">Para directorios, estudios jurídicos y equipos gerenciales. Llevamos una edición curada a tu empresa durante una jornada.</p>
     </div>
     <div class="b2b reveal">
       <div><h3>Jornada en tu empresa</h3><p>Instalamos un showroom privado en tu sala de reuniones. Tu equipo accede sin moverse de la oficina.</p></div>
       <div><h3>Regalos ejecutivos</h3><p>Piezas y relojes seleccionados para clientes, socios y reconocimientos de fin de año.</p></div>
       <div><h3>Imagen de equipo</h3><p>Asesoría de imagen para equipos que representan a la compañía frente a clientes e inversores.</p></div>
     </div>
-    <div class="reveal b2b-cta"><a href="#cita" class="btn btn-line">Coordinar una jornada</a></div>
   </div>
 </section>
 
@@ -177,10 +167,10 @@
     <img src="assets/img/emblema.webp" alt="" aria-hidden="true" width="120" height="102">
     <span class="eyebrow">Showroom privado · Con cita previa</span>
     <h2>Tu próxima sesión<br>empieza con <em>un mensaje</em>.</h2>
-    <p>Atendemos en Bahía Blanca, en tu oficina, en tu domicilio o en nuestro showroom privado. Elegí el día y nosotros llevamos la curaduría.</p>
+    <p>Atendemos en Bahía Blanca, en tu oficina, en tu domicilio o en nuestro showroom privado.</p>
     <div class="ctas">
       <a class="btn btn-gold js-wa" href="https://wa.me/549XXXXXXXXXX" target="_blank" rel="noopener">Agendar por WhatsApp</a>
-      <a class="btn btn-line js-ig" href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a>
+      <a class="btn btn-line-light js-ig" href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a>
     </div>
   </div>
 </section>
@@ -196,8 +186,24 @@
   <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z"/></svg>
 </a>
 
-<script defer src="lib/three.min.js?v=20261128"></script>
-<script defer src="lib/manifest.js?v=20261128"></script>
-<script defer src="main.js?v=20261128"></script>
+<!-- Ingreso de miembros -->
+<div class="modal" id="loginModal" hidden>
+  <div class="modal-back" data-close></div>
+  <form class="modal-card" id="loginForm" autocomplete="on" novalidate>
+    <button class="modal-x" type="button" data-close aria-label="Cerrar">×</button>
+    <img src="assets/img/emblema.webp" alt="" width="72" height="61">
+    <h2>Acceso miembros</h2>
+    <p>Ingresá para ver la colección completa con precios y disponibilidad.</p>
+    <label for="lgUser">Usuario</label>
+    <input id="lgUser" name="username" autocomplete="username" required>
+    <label for="lgPass">Contraseña</label>
+    <input id="lgPass" name="password" type="password" autocomplete="current-password" required>
+    <p class="form-error" id="lgError" role="alert" hidden>Usuario o contraseña incorrectos. Revisá mayúsculas y volvé a intentar.</p>
+    <button class="btn btn-solid" type="submit">Ingresar</button>
+  </form>
+</div>
+
+<script defer src="lib/manifest.js?v=20261128b"></script>
+<script defer src="main.js?v=20261128b"></script>
 </body>
 </html>

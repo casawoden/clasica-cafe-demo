@@ -2,21 +2,63 @@
   "use strict";
 
   var data = window.__BRAND__ || {};
-  var reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
-
-  function safe(fn, name) {
-    try { fn(); } catch (e) { console.warn("[" + name + "] failed:", e); }
+  var esc = function (s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  };
+  function safe(fn, name) { try { fn(); } catch (e) { console.warn("[" + name + "] failed:", e); } }
+  function store(key, val) {
+    try {
+      if (val === undefined) return localStorage.getItem(key);
+      if (val === null) localStorage.removeItem(key); else localStorage.setItem(key, val);
+    } catch (_) { return null; }
+  }
+  function waUrl(text) {
+    var c = data.contact || {};
+    return "https://wa.me/" + (c.whatsapp || "") + "?text=" + encodeURIComponent(text || c.whatsappText || "");
   }
 
-  /* ---------- Contacto desde manifest ---------- */
+  /* ---------- SHA-256 (para comparar la clave sin guardarla en texto) ---------- */
+  function sha256(str) {
+    var K = [0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+    var H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+    var bytes = Array.prototype.slice.call(new TextEncoder().encode(str));
+    var bitLen = bytes.length * 8;
+    bytes.push(0x80);
+    while (bytes.length % 64 !== 56) bytes.push(0);
+    for (var s = 56; s >= 0; s -= 8) bytes.push(s >= 32 ? Math.floor(bitLen / Math.pow(2, s)) & 0xff : (bitLen >>> s) & 0xff);
+    var w = new Array(64);
+    var rotr = function (x, n) { return (x >>> n) | (x << (32 - n)); };
+    for (var i = 0; i < bytes.length; i += 64) {
+      for (var t = 0; t < 16; t++) w[t] = (bytes[i + t * 4] << 24) | (bytes[i + t * 4 + 1] << 16) | (bytes[i + t * 4 + 2] << 8) | bytes[i + t * 4 + 3];
+      for (t = 16; t < 64; t++) {
+        var s0 = rotr(w[t - 15], 7) ^ rotr(w[t - 15], 18) ^ (w[t - 15] >>> 3);
+        var s1 = rotr(w[t - 2], 17) ^ rotr(w[t - 2], 19) ^ (w[t - 2] >>> 10);
+        w[t] = (w[t - 16] + s0 + w[t - 7] + s1) | 0;
+      }
+      var a = H[0], b = H[1], c = H[2], d = H[3], e = H[4], f = H[5], g = H[6], h = H[7];
+      for (t = 0; t < 64; t++) {
+        var S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
+        var ch = (e & f) ^ (~e & g);
+        var t1 = (h + S1 + ch + K[t] + w[t]) | 0;
+        var S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
+        var mj = (a & b) ^ (a & c) ^ (b & c);
+        var t2 = (S0 + mj) | 0;
+        h = g; g = f; f = e; e = (d + t1) | 0; d = c; c = b; b = a; a = (t1 + t2) | 0;
+      }
+      H[0] = (H[0] + a) | 0; H[1] = (H[1] + b) | 0; H[2] = (H[2] + c) | 0; H[3] = (H[3] + d) | 0;
+      H[4] = (H[4] + e) | 0; H[5] = (H[5] + f) | 0; H[6] = (H[6] + g) | 0; H[7] = (H[7] + h) | 0;
+    }
+    return H.map(function (x) { return ("00000000" + (x >>> 0).toString(16)).slice(-8); }).join("");
+  }
+
+  /* ---------- Contacto ---------- */
   function initContact() {
     var c = data.contact || {};
-    if (c.whatsapp) {
-      var url = "https://wa.me/" + c.whatsapp + "?text=" + encodeURIComponent(c.whatsappText || "");
-      $$(".js-wa").forEach(function (a) { a.href = url; });
-    }
+    if (c.whatsapp) $$(".js-wa").forEach(function (a) { a.href = waUrl(); });
     if (c.instagram) $$(".js-ig").forEach(function (a) { a.href = c.instagram; });
     var y = $("#y"); if (y) y.textContent = new Date().getFullYear();
   }
@@ -26,14 +68,28 @@
     var nav = $("#nav"), wa = $(".wa");
     function onScroll() {
       var y = window.scrollY;
-      nav.classList.toggle("scrolled", y > 40);
+      nav.classList.toggle("scrolled", y > 20);
       if (wa) wa.classList.toggle("show", y > window.innerHeight * 0.6);
     }
     addEventListener("scroll", onScroll, { passive: true });
     onScroll();
   }
 
-  /* ---------- Reveals (threshold bajo + red de seguridad) ---------- */
+  /* ---------- Video del logo ---------- */
+  function initLogoVideo() {
+    var v = $("#logoVideo"), fig = v && v.closest(".logo-film"), btn = $("#replay");
+    if (!v) return;
+    v.addEventListener("ended", function () { fig.classList.add("ended"); });
+    btn.addEventListener("click", function () {
+      fig.classList.remove("ended");
+      v.currentTime = 0;
+      var p = v.play(); if (p && p.catch) p.catch(function () { fig.classList.add("ended"); });
+    });
+    var p = v.play();
+    if (p && p.catch) p.catch(function () { fig.classList.add("ended"); });   // autoplay bloqueado: muestra el botón
+  }
+
+  /* ---------- Reveals ---------- */
   function initReveals() {
     var els = $$(".reveal");
     if (!("IntersectionObserver" in window)) { els.forEach(function (e) { e.classList.add("in"); }); return; }
@@ -44,12 +100,12 @@
     setTimeout(function () { els.forEach(function (e) { e.classList.add("in"); }); }, 6000);
   }
 
-  /* ---------- Reloj de la sección relojes ---------- */
+  /* ---------- Reloj ---------- */
   function initDial() {
     var dial = $("#dial"); if (!dial || dial.querySelector("i")) return;
     for (var i = 0; i < 12; i++) {
       var t = document.createElement("i");
-      t.style.transform = "rotate(" + (i * 30) + "deg) translateY(calc(-1 * min(190px, 39vw) + 14px))";
+      t.style.transform = "rotate(" + (i * 30) + "deg) translateY(calc(-1 * min(180px, 38vw) + 14px))";
       dial.appendChild(t);
     }
     function set() {
@@ -62,324 +118,112 @@
     setInterval(set, 30000);
   }
 
-  /* ---------- Intro con el video del logo ---------- */
-  var introDone = false;
-  function finishIntro() {
-    if (introDone) return;
-    introDone = true;
-    var el = $("#intro");
-    document.documentElement.classList.remove("intro-playing");
-    if (el) {
-      el.classList.add("is-out");
-      setTimeout(function () { el.classList.add("is-gone"); }, 1000);
-    }
-    try { sessionStorage.setItem("woden-intro", "1"); } catch (_) {}
-    window.dispatchEvent(new Event("woden:intro-done"));
-  }
-  function initIntro() {
-    var el = $("#intro"), v = $("#introVideo");
-    var seen = false;
-    try { seen = sessionStorage.getItem("woden-intro") === "1"; } catch (_) {}
-    if (!el || !v || seen) {
-      document.documentElement.classList.add("no-intro");
-      introDone = true;
-      return;
-    }
-    document.documentElement.classList.add("intro-playing");
-    v.addEventListener("ended", finishIntro);
-    v.addEventListener("error", finishIntro);
-    $("#introSkip").addEventListener("click", finishIntro);
-    var p = v.play();
-    if (p && p.catch) p.catch(finishIntro);     // si el navegador bloquea el autoplay, vamos directo al sitio
-    setTimeout(finishIntro, 6500);               // red de seguridad JS
-  }
-
   /* =========================================================
-     HERO 3D — monograma W dorado sobre un green, bandera y bola
+     COLECCIÓN + ACCESO MIEMBROS
      ========================================================= */
-  function initHero3D() {
-    var THREE = window.THREE, stage = $("#stage");
-    if (!THREE || !stage) return;
-    var test = document.createElement("canvas");
-    if (!(test.getContext("webgl2") || test.getContext("webgl"))) return;
+  var KEY = "woden-member";
+  var pendingCat = null;
+  function isMember() { return !!(data.access && store(KEY) === data.access.hash); }
 
-    var isMobile = window.innerWidth < 900 || /Mobi|Android/i.test(navigator.userAgent);
-    var renderer = new THREE.WebGLRenderer({ antialias: !isMobile, alpha: true, powerPreference: "high-performance" });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2));
-    renderer.outputEncoding = THREE.sRGBEncoding;
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.25;
-    renderer.shadowMap.enabled = !isMobile;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-    stage.appendChild(renderer.domElement);
+  function money(n) {
+    try { return new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 0 }).format(n); }
+    catch (_) { return "$ " + n; }
+  }
 
-    var scene = new THREE.Scene();
-    scene.fog = new THREE.Fog(0x070e1c, 14, 30);
-    var camera = new THREE.PerspectiveCamera(34, 1, 0.1, 60);
+  function renderShelf(catId) {
+    var cats = data.categories || [], products = data.products || [];
+    var cat = cats.filter(function (c) { return c.id === catId; })[0] || cats[0];
+    if (!cat) return;
+    $$(".cat").forEach(function (b) { b.setAttribute("aria-selected", b.dataset.cat === cat.id ? "true" : "false"); });
+    var items = products.filter(function (p) { return p.cat === cat.id; });
+    $("#shelfTitle").textContent = cat.name;
+    $("#shelfCount").textContent = items.length + (items.length === 1 ? " pieza" : " piezas");
+    $("#products").innerHTML = items.length ? items.map(function (p) {
+      var media = p.foto
+        ? '<img src="' + esc(p.foto) + '" alt="' + esc(p.name) + '" loading="lazy">'
+        : '<span class="ph"><img src="assets/img/emblema.webp" alt="">Foto próximamente</span>';
+      return '<article class="product">' +
+        '<div class="product-media">' + media + (p.ejemplo ? '<span class="tag-ej">Ejemplo</span>' : "") + '</div>' +
+        '<h4>' + esc(p.name) + '</h4>' +
+        '<p class="detail">' + esc(p.detail) + '</p>' +
+        '<div class="row"><span class="price">' + (p.precio ? money(p.precio) : "Consultar") + '</span>' +
+        '<a class="ask" target="_blank" rel="noopener" href="' + esc(waUrl("Hola Casa Woden, quiero consultar por: " + p.name + " (" + cat.name + ")")) + '">Consultar</a></div>' +
+        '</article>';
+    }).join("") : '<p class="empty">Todavía no hay piezas cargadas en ' + esc(cat.name) + '.</p>';
+    $("#shelf").hidden = false;
+  }
 
-    /* --- Entorno para reflejos del oro (softboxes de estudio) --- */
-    var pmrem = new THREE.PMREMGenerator(renderer);
-    var envScene = new THREE.Scene();
-    envScene.add(new THREE.Mesh(new THREE.SphereGeometry(20, 32, 16),
-      new THREE.MeshBasicMaterial({ color: 0x0e1730, side: THREE.BackSide })));
-    function softbox(w, h, color, x, y, z) {
-      var m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: color, side: THREE.DoubleSide }));
-      m.position.set(x, y, z); m.lookAt(0, 0, 0); envScene.add(m);
-    }
-    softbox(16, 5, 0xffe7bf, -6, 9, 4);   // luz cálida principal
-    softbox(6, 10, 0xb9c8ff, 10, 2, -4);  // borde frío
-    softbox(3, 14, 0xffe0a0, 4, 1, 10);   // franja vertical: da el brillo que recorre la W  // relleno bajo
-    softbox(4, 4, 0xffffff, -9, 1, -8);
-    scene.environment = pmrem.fromScene(envScene, 0.03).texture;
+  function applyAuth() {
+    var member = isMember();
+    document.documentElement.classList.toggle("is-member", member);
+    var btn = $("#loginBtn"), who = $("#who");
+    btn.textContent = member ? "Salir" : "Ingresar";
+    who.hidden = !member;
+    who.textContent = member ? "Miembro" : "";
+    $("#colLogin").hidden = member;
+    $("#colLead").textContent = member
+      ? "Bienvenido. Elegí una categoría para ver las piezas disponibles."
+      : "Elegí una categoría. Las piezas y precios se ven al ingresar con tu cuenta de miembro.";
+    if (!member) { $("#shelf").hidden = true; $$(".cat").forEach(function (b) { b.setAttribute("aria-selected", "false"); }); }
+  }
 
-    /* --- Materiales --- */
-    var gold = new THREE.MeshPhysicalMaterial({ color: 0xd9a441, metalness: 1, roughness: 0.2, clearcoat: 0.5, clearcoatRoughness: 0.15 });
-    var goldSatin = new THREE.MeshStandardMaterial({ color: 0xd9b25a, metalness: 1, roughness: 0.32 });
+  function openLogin(cat) {
+    pendingCat = cat || null;
+    $("#lgError").hidden = true;
+    $("#loginModal").hidden = false;
+    setTimeout(function () { $("#lgUser").focus(); }, 50);
+  }
+  function closeLogin() { $("#loginModal").hidden = true; }
 
-    /* --- Logo Casa Woden en relieve dorado (W + Odín + cuervo) ---
-       Se apilan capas del emblema para darle espesor; la del frente lleva relieve (bump). */
-    var wGroup = new THREE.Group();
-    wGroup.scale.setScalar(0.62);
-    wGroup.position.set(0, 2.05, -0.2);
-    wGroup.visible = false;
-    scene.add(wGroup);
-    new THREE.TextureLoader().load("assets/img/emblema-3d.webp", function (tex) {
-      tex.encoding = THREE.sRGBEncoding;
-      tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
-      var aspect = tex.image.width / tex.image.height;
-      var H = 4.3, Wd = H * aspect;
-      var geo = new THREE.PlaneGeometry(Wd, H);
-      var LAYERS = isMobile ? 8 : 14, DEPTH = 0.16;
-      for (var i = LAYERS - 1; i >= 0; i--) {
-        var front = i === 0;
-        var mat = new THREE.MeshStandardMaterial({
-          map: tex, alphaTest: 0.5, side: THREE.DoubleSide,
-          color: front ? 0xffe6b0 : 0x8a6a2c,
-          metalness: 1, roughness: front ? 0.26 : 0.45,
-          bumpMap: front ? tex : null, bumpScale: 0.018
-        });
-        var m = new THREE.Mesh(geo, mat);
-        m.position.z = -i * (DEPTH / LAYERS);
-        if (front || i === LAYERS - 1) {
-          m.castShadow = true;
-          m.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: tex, alphaTest: 0.5 });
-        }
-        wGroup.add(m);
+  function selectCat(id) {
+    if (!isMember()) { openLogin(id); return; }
+    renderShelf(id);
+  }
+
+  function initCollection() {
+    // marcas visuales en las categorías (inicial grande y candado)
+    $$(".cat").forEach(function (b) {
+      var name = b.querySelector(".cat-name").textContent;
+      b.setAttribute("data-initial", name.charAt(0));
+      b.setAttribute("role", "tab");
+      if (!b.querySelector(".lock")) {
+        b.insertAdjacentHTML("afterbegin", '<span class="lock"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 9h-1V7a4 4 0 1 0-8 0v2H7a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2Zm-7-2a2 2 0 1 1 4 0v2h-4Z"/></svg>Miembros</span>');
       }
-      wGroup.visible = true;
+      b.addEventListener("click", function () { selectCat(b.dataset.cat); });
+    });
+    $$(".js-open-polos").forEach(function (a) { a.addEventListener("click", function () { selectCat("polos"); }); });
+    $("#colLogin").addEventListener("click", function () { openLogin("remeras"); });
+    $("#loginBtn").addEventListener("click", function () {
+      if (isMember()) { store(KEY, null); applyAuth(); } else openLogin(null);
+    });
+    $$("[data-close]").forEach(function (el) { el.addEventListener("click", closeLogin); });
+    addEventListener("keydown", function (e) { if (e.key === "Escape") closeLogin(); });
+
+    $("#loginForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var u = $("#lgUser").value.trim().toLowerCase(), p = $("#lgPass").value;
+      var ok = data.access && sha256(u + ":" + p + ":" + data.access.salt) === data.access.hash;
+      if (!ok) { $("#lgError").hidden = false; $("#lgPass").select(); return; }
+      store(KEY, data.access.hash);
+      $("#lgPass").value = "";
+      closeLogin();
+      applyAuth();
+      renderShelf(pendingCat || "remeras");
+      $("#coleccion").scrollIntoView({ behavior: "smooth" });
     });
 
-    /* --- Green: textura radial con franjas de corte muy sutiles --- */
-    function greenTexture() {
-      var c = document.createElement("canvas"); c.width = c.height = 1024;
-      var g = c.getContext("2d");
-      var rad = g.createRadialGradient(512, 512, 40, 512, 512, 512);
-      rad.addColorStop(0, "#1d4a39"); rad.addColorStop(0.35, "#133528");
-      rad.addColorStop(0.7, "#0b1d22"); rad.addColorStop(0.9, "#070e1c"); rad.addColorStop(1, "#070e1c");
-      g.fillStyle = rad; g.fillRect(0, 0, 1024, 1024);
-      g.globalAlpha = 0.05;
-      for (var i = 0; i < 1024; i += 40) { g.fillStyle = (i / 40) % 2 ? "#ffffff" : "#000000"; g.fillRect(i, 0, 40, 1024); }
-      g.globalAlpha = 1;
-      var t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.anisotropy = 4;
-      return t;
-    }
-    var green = new THREE.Mesh(new THREE.CircleGeometry(16, 128),
-      new THREE.MeshStandardMaterial({ map: greenTexture(), roughness: 0.92, metalness: 0 }));
-    green.rotation.x = -Math.PI / 2;
-    green.rotation.z = 0.5;
-    green.receiveShadow = true;
-    scene.add(green);
-
-    /* --- Hoyo con labio dorado --- */
-    var HOLE = new THREE.Vector3(1.75, 0, 0.9);
-    var cup = new THREE.Mesh(new THREE.CircleGeometry(0.17, 48), new THREE.MeshBasicMaterial({ color: 0x020408 }));
-    cup.rotation.x = -Math.PI / 2; cup.position.copy(HOLE).setY(0.003); scene.add(cup);
-    var lip = new THREE.Mesh(new THREE.RingGeometry(0.17, 0.19, 48), goldSatin);
-    lip.rotation.x = -Math.PI / 2; lip.position.copy(HOLE).setY(0.004); scene.add(lip);
-
-    /* --- Bandera --- */
-    var pole = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 2.3, 12), goldSatin);
-    pole.position.copy(HOLE).setY(1.15); pole.castShadow = true; scene.add(pole);
-    var topBall = new THREE.Mesh(new THREE.SphereGeometry(0.03, 16, 12), gold);
-    topBall.position.copy(HOLE).setY(2.31); scene.add(topBall);
-    var flagGeo = new THREE.PlaneGeometry(0.62, 0.38, 24, 8);
-    flagGeo.translate(0.31, 0, 0);
-    var flagBase = flagGeo.attributes.position.array.slice();
-    var flag = new THREE.Mesh(flagGeo, new THREE.MeshStandardMaterial({
-      color: 0xcf9f45, metalness: 1, roughness: 0.34, side: THREE.DoubleSide
-    }));
-    flag.position.copy(HOLE).setY(2.08); flag.position.x += 0.012;
-    flag.castShadow = true; scene.add(flag);
-    // ribete dorado en la bandera
-    var trim = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(0.62, 0.38)),
-      new THREE.LineBasicMaterial({ color: 0xf1dc9e }));
-    trim.position.x = 0.31; flag.add(trim);
-
-    /* --- Bola de golf con hoyuelos (bump map procedural) --- */
-    function dimpleTexture() {
-      var c = document.createElement("canvas"); c.width = 1024; c.height = 512;
-      var g = c.getContext("2d");
-      g.fillStyle = "#fff"; g.fillRect(0, 0, 1024, 512);
-      for (var row = 0; row < 22; row++) {
-        var y = (row + 0.5) * (512 / 22);
-        var lat = Math.abs((y / 512) - 0.5) * Math.PI;           // compensa polos
-        var count = Math.max(6, Math.round(44 * Math.cos(lat)));
-        var r = 9;
-        for (var i = 0; i < count; i++) {
-          var x = (i + (row % 2) * 0.5) * (1024 / count);
-          var grd = g.createRadialGradient(x, y, 1, x, y, r);
-          grd.addColorStop(0, "#7a7a7a"); grd.addColorStop(1, "#ffffff");
-          g.fillStyle = grd;
-          g.beginPath(); g.ellipse(x, y, r / Math.max(0.25, Math.cos(lat)), r, 0, 0, Math.PI * 2); g.fill();
-        }
-      }
-      return new THREE.CanvasTexture(c);
-    }
-    var BALL_R = 0.13;
-    var ball = new THREE.Mesh(new THREE.SphereGeometry(BALL_R, 64, 48), new THREE.MeshPhysicalMaterial({
-      color: 0xffffff, roughness: 0.32, emissive: 0x1c1c1c, clearcoat: 0.7, clearcoatRoughness: 0.25,
-      bumpMap: dimpleTexture(), bumpScale: 0.012
-    }));
-    ball.castShadow = true;
-    var BALL_START = new THREE.Vector3(-1.35, BALL_R, 2.05);
-    ball.position.copy(BALL_START);
-    scene.add(ball);
-
-    /* --- Polvo dorado sutil (se omite con reduced-motion) --- */
-    var dust = null;
-    if (!reduced) {
-      var N = isMobile ? 40 : 90, pos = new Float32Array(N * 3);
-      for (var i = 0; i < N; i++) {
-        pos[i * 3] = (Math.random() - 0.5) * 12;
-        pos[i * 3 + 1] = Math.random() * 5;
-        pos[i * 3 + 2] = (Math.random() - 0.5) * 8;
-      }
-      var dg = new THREE.BufferGeometry(); dg.setAttribute("position", new THREE.BufferAttribute(pos, 3));
-      dust = new THREE.Points(dg, new THREE.PointsMaterial({ color: 0xe2c77f, size: 0.022, transparent: true, opacity: 0.55, depthWrite: false }));
-      scene.add(dust);
-    }
-
-    /* --- Luces --- */
-    scene.add(new THREE.HemisphereLight(0x9fb4ff, 0x0b1a14, 0.35));
-    var key = new THREE.SpotLight(0xfff0d6, 2.4, 30, Math.PI / 6.5, 0.6, 1.2);
-    key.position.set(-4.5, 8, 5);
-    key.target.position.set(0.3, 0.5, 0.6);
-    key.castShadow = true;
-    key.shadow.mapSize.set(2048, 2048);
-    key.shadow.bias = -0.0004;
-    key.shadow.radius = 6;
-    scene.add(key, key.target);
-    var rim = new THREE.DirectionalLight(0x8fa8ff, 0.9);
-    rim.position.set(4, 3, -6);
-    var fill = new THREE.DirectionalLight(0xfff3e0, 0.55);
-    fill.position.set(1, 2.5, 9);
-    scene.add(rim, fill);
-
-    /* --- Cámara responsiva --- */
-    var base = { y: 2.1, z: 8.6, look: 1.35, wy: 2.05 };
-    function placeHole(x, z) {
-      HOLE.set(x, 0, z);
-      cup.position.set(x, 0.003, z); lip.position.set(x, 0.004, z);
-      pole.position.set(x, 1.15, z); topBall.position.set(x, 2.31, z);
-      flag.position.set(x + 0.012, 2.08, z);
-    }
-    function resize() {
-      var w = stage.clientWidth, h = stage.clientHeight;
-      renderer.setSize(w, h, false);
-      camera.aspect = w / h;
-      var portrait = camera.aspect < 0.9;
-      // En vertical: monograma más chico, bandera más cerca del centro, lente más abierta
-      camera.fov = portrait ? 46 : 34;
-      wGroup.scale.setScalar(portrait ? 0.46 : 0.62);
-      placeHole(portrait ? 0.8 : 1.75, portrait ? 1.5 : 0.9);
-      BALL_START.set(portrait ? -0.6 : -1.35, BALL_R, portrait ? 2.9 : 2.05);
-      base.z = portrait ? 9.2 : 8.6;
-      base.y = portrait ? 2.5 : 2.1;
-      base.look = portrait ? 1.0 : 1.35;
-      base.wy = portrait ? 2.5 : 2.05;
-      camera.updateProjectionMatrix();
-    }
-    resize();
-    addEventListener("resize", resize);
-
-    /* --- Interacción --- */
-    var pointer = { x: 0, y: 0 }, ptr = { x: 0, y: 0 };
-    addEventListener("pointermove", function (e) {
-      pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
-      pointer.y = (e.clientY / window.innerHeight) * 2 - 1;
-    }, { passive: true });
-
-    var visible = true;
-    if ("IntersectionObserver" in window) {
-      new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }, { threshold: 0 }).observe(stage);
-    }
-
-    /* --- Animación (un solo rAF) --- */
-    var clock = new THREE.Clock(), t0 = introDone ? performance.now() : Infinity;
-    window.addEventListener("woden:intro-done", function () { t0 = performance.now(); });
-    var easeOut = function (x) { return 1 - Math.pow(1 - x, 4); };
-    var lerp = function (a, b, k) { return a + (b - a) * k; };
-
-    function frame() {
-      requestAnimationFrame(frame);
-      if (!visible) return;
-      var t = clock.getElapsedTime();
-      var intro = easeOut(Math.min(Math.max((performance.now() - t0) / 2200, 0), 1));
-      var p = Math.min(Math.max(window.scrollY / (window.innerHeight * 0.8), 0), 1);   // progreso de scroll del hero
-
-      ptr.x = lerp(ptr.x, pointer.x, 0.05);
-      ptr.y = lerp(ptr.y, pointer.y, 0.05);
-
-      // Monograma: entra desde abajo girando, luego flota
-      wGroup.position.y = lerp(base.wy - 1.4, base.wy, intro) + Math.sin(t * 0.9) * 0.05 + p * 0.6;
-      wGroup.rotation.y = lerp(-1.4, 0, intro) + Math.sin(t * 0.35) * 0.22 + ptr.x * 0.25;
-      wGroup.rotation.x = ptr.y * 0.08;
-
-      // Bandera ondeando
-      var a = flagGeo.attributes.position.array;
-      for (var i = 0; i < a.length; i += 3) {
-        var x = flagBase[i];
-        a[i + 2] = Math.sin(x * 7 - t * 3.2) * 0.035 * (x / 0.62) + Math.sin(flagBase[i + 1] * 6 + t * 2) * 0.008 * (x / 0.62);
-      }
-      flagGeo.attributes.position.needsUpdate = true;
-      flagGeo.computeVertexNormals();
-
-      // Bola: al hacer scroll rueda hacia el hoyo y cae adentro
-      var k = Math.min(p / 0.8, 1), ke = 1 - Math.pow(1 - k, 2);
-      var target = HOLE.clone();
-      var prevX = ball.position.x, prevZ = ball.position.z;
-      ball.position.x = lerp(BALL_START.x, target.x, ke);
-      ball.position.z = lerp(BALL_START.z, target.z, ke) + Math.sin(ke * Math.PI) * 0.25;   // leve quiebre del green
-      ball.position.y = BALL_R - (p > 0.8 ? Math.min((p - 0.8) / 0.2, 1) * 0.3 : 0);
-      var dx = ball.position.x - prevX, dz = ball.position.z - prevZ;
-      ball.rotation.z -= dx / BALL_R;
-      ball.rotation.x += dz / BALL_R;
-
-      if (dust) { dust.rotation.y = t * 0.02; dust.position.y = Math.sin(t * 0.3) * 0.1; }
-
-      // Cámara: leve paralaje con el mouse y descenso hacia el hoyo con el scroll
-      camera.position.x = ptr.x * 0.45 + p * 0.6;
-      camera.position.y = base.y - ptr.y * 0.2 - p * 0.9 + (1 - intro) * 0.6;
-      camera.position.z = base.z - p * 2.2 + (1 - intro) * 1.4;
-      camera.lookAt(p * 0.8, base.look - p * 0.6, 0.3 * p);
-
-      renderer.render(scene, camera);
-    }
-    frame();
-    document.documentElement.classList.add("has-3d");
+    applyAuth();
+    if (isMember()) renderShelf("remeras");
   }
 
   function boot() {
-    document.documentElement.classList.add("js");
-    safe(initIntro, "initIntro");
     safe(initContact, "initContact");
     safe(initNav, "initNav");
+    safe(initLogoVideo, "initLogoVideo");
     safe(initReveals, "initReveals");
     safe(initDial, "initDial");
-    safe(initHero3D, "initHero3D");
-    document.documentElement.classList.add("is-ready");
+    safe(initCollection, "initCollection");
   }
-
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
 })();
