@@ -18,9 +18,6 @@
       instagram: "https://instagram.com/",
       city: "Bahía Blanca, Argentina"
     },
-    // Acceso a la colección (hash SHA-256, no la contraseña).
-    access: { hash: "599beb65f65b665e1ff89516d92aece374eacc04db31bf215971afc9d85be5cc", salt: "casa-woden" },
-
     categories: [
       { id: "remeras",     name: "Remeras",     note: "Algodón peinado, cortes limpios" },
       { id: "polos",       name: "Polos",       note: "Piqué y Línea Golf" },
