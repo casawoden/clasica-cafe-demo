@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&family=Caveat:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261128h">
+<link rel="stylesheet" href="styles.css?v=20261128i">
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
@@ -28,7 +28,15 @@
 
 <nav id="nav">
   <div class="wrap">
-    <a href="#inicio" class="brand-logo" aria-label="Casa Woden — inicio"><img src="assets/img/logo-transparente.webp" alt="Casa Woden Argentina" width="600" height="528"></a>
+    <a href="#inicio" class="brand-logo" aria-label="Casa Woden — inicio">
+      <span class="brand-mark">
+        <img class="brand-still" src="assets/img/emblema-transparente.webp" alt="" width="246" height="240">
+        <video class="brand-video" muted autoplay loop playsinline preload="auto" aria-hidden="true">
+          <source src="assets/video/logo-cuervo.webm?v=20261128" type="video/webm">
+        </video>
+      </span>
+      <span class="brand-text"><b>CASA WODEN</b><small>Argentina</small></span>
+    </a>
     <div class="links">
       <a href="#coleccion">Colección</a>
       <a href="#lookbook">Lookbook</a>
@@ -42,6 +50,12 @@
 
 <header class="hero" id="inicio">
   <canvas class="hero-dust" id="heroDust" aria-hidden="true"></canvas>
+  <figure class="logo-film">
+    <video id="logoVideo" muted playsinline autoplay preload="auto" aria-label="Animación del logo de Casa Woden">
+      <source src="assets/video/logo-intro.webm?v=20261128" type="video/webm">
+      <source src="assets/video/logo-intro.mp4?v=20261128" type="video/mp4">
+    </video>
+  </figure>
   <div class="hero-glow" id="heroGlow" aria-hidden="true"></div>
 
   <div class="wrap hero-copy" id="heroCopy">
@@ -50,20 +64,14 @@
     <p>Indumentaria masculina premium. Colección completa online y sesiones de styling en tu oficina.</p>
   </div>
 
-  <!-- Nota manuscrita (solo escritorio) -->
+
+  <!-- Carrusel curvo 3D: las tarjetas se posicionan con JS; sin JS se ven en fila -->
+  <div class="reel" id="reel" aria-label="Colección Casa Woden">
+    <!-- Nota manuscrita (solo escritorio) -->
   <div class="hand-note" aria-hidden="true">
     <span>Nueva<br>edición</span>
     <svg viewBox="0 0 120 150" class="hand-arrow"><path d="M30 8 C 92 30, 104 80, 70 132" /><path d="M58 120 L 70 134 L 84 122" /></svg>
   </div>
-
-  <!-- Carrusel curvo 3D: las tarjetas se posicionan con JS; sin JS se ven en fila -->
-  <div class="reel" id="reel" aria-label="Colección Casa Woden">
-    <a class="card card-video" href="#inicio" data-cat="">
-      <video id="logoVideo" muted playsinline autoplay preload="auto" aria-label="Animación del logo de Casa Woden">
-        <source src="assets/video/logo-intro.webm?v=20261128" type="video/webm">
-        <source src="assets/video/logo-intro.mp4?v=20261128" type="video/mp4">
-      </video>
-    </a>
     <a class="card card-photo" href="#coleccion" data-cat="polos">
       <img src="assets/img/polos-percha.webp" alt="" draggable="false">
       <span class="card-label"><small>Piqué</small>Polos</span>
@@ -258,7 +266,7 @@
 </a>
 
 
-<script defer src="lib/manifest.js?v=20261128h"></script>
-<script defer src="main.js?v=20261128h"></script>
+<script defer src="lib/manifest.js?v=20261128i"></script>
+<script defer src="main.js?v=20261128i"></script>
 </body>
 </html>

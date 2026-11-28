@@ -346,9 +346,22 @@
     requestAnimationFrame(tick);
   }
 
+  /* ---------- Logo animado del menú ----------
+     El video tiene fondo transparente (WebM con canal alfa). Safari no lo soporta:
+     ahí queda la imagen fija del emblema. */
+  function initBrandVideo() {
+    var link = $(".brand-logo"), v = $(".brand-video"); if (!link || !v) return;
+    var ua = navigator.userAgent;
+    var webkitOnly = /iPhone|iPad|iPod/.test(ua) || (/Safari/.test(ua) && !/Chrome|Chromium|CriOS|Edg|Firefox|FxiOS|Android/.test(ua));
+    if (webkitOnly || !v.canPlayType('video/webm; codecs="vp9"')) { v.remove(); return; }
+    v.addEventListener("playing", function () { link.classList.add("has-video"); });
+    var p = v.play(); if (p && p.catch) p.catch(function () {});
+  }
+
   function boot() {
     safe(initContact, "initContact");
     safe(initNav, "initNav");
+    safe(initBrandVideo, "initBrandVideo");
     safe(initLogoVideo, "initLogoVideo");
     safe(initHeroText, "initHeroText");
     safe(initHeroFx, "initHeroFx");

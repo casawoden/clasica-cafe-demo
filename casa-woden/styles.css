@@ -329,3 +329,19 @@ footer .brand{display:block;margin-bottom:8px}
 .brand-logo img{width:auto;height:58px}
 .cita img{width:min(190px,50vw);height:auto;border-radius:0;margin-bottom:22px}
 .product-media .ph img{width:84px;opacity:.75}
+
+/* 13. LOGO ANIMADO DEL MENÚ + VIDEO DE INICIO */
+.brand-logo{display:flex;align-items:center;gap:12px}
+.brand-mark{position:relative;display:block;width:49px;height:60px;flex:none}
+.brand-mark img,.brand-mark video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.brand-video{opacity:0;transition:opacity .4s}
+.brand-logo.has-video .brand-video{opacity:1}
+.brand-logo.has-video .brand-still{opacity:0}
+.brand-text{display:flex;flex-direction:column;line-height:1}
+.brand-text b{font-family:var(--serif);font-weight:600;font-size:1.15rem;letter-spacing:.2em;
+  background:linear-gradient(180deg,#f1dc9e,#c9a24a 60%,#9b7a2e);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand-text small{font-size:.55rem;letter-spacing:.42em;text-transform:uppercase;color:var(--gold);margin-top:5px;padding-left:2px}
+@media(max-width:420px){.brand-text b{font-size:.95rem;letter-spacing:.14em}.brand-mark{width:41px;height:50px}}
+.logo-film{max-height:calc(100svh - var(--promo-h) - var(--nav-h) - 190px)}
+.reel .hand-note{top:calc(var(--u)*6);right:6%}
+@media(max-width:480px){nav .nav-btn{display:none}}
