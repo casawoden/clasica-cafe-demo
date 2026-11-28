@@ -62,6 +62,38 @@
     setInterval(set, 30000);
   }
 
+  /* ---------- Intro con el video del logo ---------- */
+  var introDone = false;
+  function finishIntro() {
+    if (introDone) return;
+    introDone = true;
+    var el = $("#intro");
+    document.documentElement.classList.remove("intro-playing");
+    if (el) {
+      el.classList.add("is-out");
+      setTimeout(function () { el.classList.add("is-gone"); }, 1000);
+    }
+    try { sessionStorage.setItem("woden-intro", "1"); } catch (_) {}
+    window.dispatchEvent(new Event("woden:intro-done"));
+  }
+  function initIntro() {
+    var el = $("#intro"), v = $("#introVideo");
+    var seen = false;
+    try { seen = sessionStorage.getItem("woden-intro") === "1"; } catch (_) {}
+    if (!el || !v || seen) {
+      document.documentElement.classList.add("no-intro");
+      introDone = true;
+      return;
+    }
+    document.documentElement.classList.add("intro-playing");
+    v.addEventListener("ended", finishIntro);
+    v.addEventListener("error", finishIntro);
+    $("#introSkip").addEventListener("click", finishIntro);
+    var p = v.play();
+    if (p && p.catch) p.catch(finishIntro);     // si el navegador bloquea el autoplay, vamos directo al sitio
+    setTimeout(finishIntro, 6500);               // red de seguridad JS
+  }
+
   /* =========================================================
      HERO 3D — monograma W dorado sobre un green, bandera y bola
      ========================================================= */
@@ -282,7 +314,8 @@
     }
 
     /* --- Animación (un solo rAF) --- */
-    var clock = new THREE.Clock(), t0 = performance.now();
+    var clock = new THREE.Clock(), t0 = introDone ? performance.now() : Infinity;
+    window.addEventListener("woden:intro-done", function () { t0 = performance.now(); });
     var easeOut = function (x) { return 1 - Math.pow(1 - x, 4); };
     var lerp = function (a, b, k) { return a + (b - a) * k; };
 
@@ -290,7 +323,7 @@
       requestAnimationFrame(frame);
       if (!visible) return;
       var t = clock.getElapsedTime();
-      var intro = easeOut(Math.min((performance.now() - t0) / 2200, 1));
+      var intro = easeOut(Math.min(Math.max((performance.now() - t0) / 2200, 0), 1));
       var p = Math.min(Math.max(window.scrollY / (window.innerHeight * 0.8), 0), 1);   // progreso de scroll del hero
 
       ptr.x = lerp(ptr.x, pointer.x, 0.05);
@@ -337,6 +370,7 @@
 
   function boot() {
     document.documentElement.classList.add("js");
+    safe(initIntro, "initIntro");
     safe(initContact, "initContact");
     safe(initNav, "initNav");
     safe(initReveals, "initReveals");

@@ -17,6 +17,15 @@
 </head>
 <body>
 
+<!-- Intro: animación del logo (se reproduce una vez por visita) -->
+<div class="intro" id="intro" aria-hidden="true">
+  <video class="intro-video" id="introVideo" muted playsinline preload="auto">
+    <source src="assets/video/logo-intro.webm?v=20261128" type="video/webm">
+    <source src="assets/video/logo-intro.mp4?v=20261128" type="video/mp4">
+  </video>
+  <button class="intro-skip" id="introSkip" type="button">Saltar</button>
+</div>
+
 <nav id="nav">
   <div class="wrap">
     <a href="#inicio" class="brand">WODEN</a>
