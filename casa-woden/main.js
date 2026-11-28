@@ -207,7 +207,7 @@
       var media = p.foto
         ? '<img src="' + esc(p.foto) + '" alt="' + esc(p.name) + '" loading="lazy">' +
           (p.foto2 ? '<img class="alt" src="' + esc(p.foto2) + '" alt="" loading="lazy">' : "")
-        : '<span class="ph"><img src="assets/img/emblema.webp" alt="">Foto próximamente</span>';
+        : '<span class="ph"><img src="assets/img/logo-transparente.webp" alt="">Foto próximamente</span>';
       return '<article class="product">' +
         '<div class="product-media">' + media + (p.ejemplo ? '<span class="tag-ej">Ejemplo</span>' : "") + '</div>' +
         '<h4>' + esc(p.name) + '</h4>' +

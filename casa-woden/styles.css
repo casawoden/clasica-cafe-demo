@@ -324,3 +324,8 @@ footer .brand{display:block;margin-bottom:8px}
 .torneo .btn-solid{background:var(--gold-soft);border-color:var(--gold-soft);color:var(--navy)}
 .torneo .btn-line{border-color:rgba(255,255,255,.5);color:#fff}
 .torneo .btn-line:hover{background:rgba(255,255,255,.1)}
+
+/* Logo sin fondo (transparente) */
+.brand-logo img{width:auto;height:58px}
+.cita img{width:min(190px,50vw);height:auto;border-radius:0;margin-bottom:22px}
+.product-media .ph img{width:84px;opacity:.75}
