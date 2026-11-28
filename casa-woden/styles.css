@@ -284,3 +284,43 @@ footer .brand{display:block;margin-bottom:8px}
 .tone-ivory::before{color:var(--gold);opacity:.13}
 .tone-gold::before{color:#fff;opacity:.16}
 .tone-navy::before,.tone-ivory::before,.tone-gold::before{font-size:calc(var(--u)*150);right:-4%;top:-4%}
+
+/* 11. LOOKBOOK (comprar el look) */
+.lookbook{background:var(--bg)}
+.look-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,90px);align-items:center}
+.look-photo{position:relative;max-width:100%;aspect-ratio:4/5;overflow:hidden}
+.look-photo img{width:100%;height:100%;object-fit:cover;object-position:62% 30%}
+.spot{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:rgba(255,255,255,.9);
+  box-shadow:0 0 0 6px rgba(255,255,255,.28);display:grid;place-items:center;animation:pulse 2.4s ease-in-out infinite}
+.spot::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--navy)}
+.spot span{position:absolute;left:38px;top:50%;transform:translateY(-50%);white-space:nowrap;background:#fff;color:var(--navy);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;
+  padding:8px 12px;opacity:0;pointer-events:none;transition:opacity .3s}
+.spot:hover span,.spot:focus-visible span{opacity:1}
+@keyframes pulse{50%{box-shadow:0 0 0 12px rgba(255,255,255,0)}}
+.look-list{list-style:none;margin:24px 0 32px;border-top:1px solid var(--line)}
+.look-list a{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);transition:padding .3s var(--ease-out)}
+.look-list a:hover{padding-left:8px}
+.look-list span{font-family:var(--serif);font-size:1.35rem}
+.look-list small{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+@media(max-width:860px){.look-grid{grid-template-columns:1fr}.look-photo{aspect-ratio:3/4}}
+
+/* Producto: segunda foto al pasar el mouse */
+.product-media img.alt{position:absolute;inset:0;opacity:0;transition:opacity .5s ease}
+.product:hover .product-media img.alt{opacity:1}
+.product-media img{transition:transform .8s var(--ease-out)}
+.product:hover .product-media img{transform:scale(1.03)}
+
+/* 12. TORNEO */
+.torneo{background:var(--navy);color:#fff}
+.torneo .eyebrow{color:var(--gold-soft)}
+.torneo h2 em{color:var(--gold-soft)}
+.torneo p{color:rgba(255,255,255,.72)}
+.torneo .photo::before{border-color:rgba(214,180,106,.4)}
+.timeline{list-style:none;margin:26px 0 34px;border-left:1px solid rgba(214,180,106,.45);padding-left:22px;display:grid;gap:18px}
+.timeline li{position:relative;display:grid;gap:2px}
+.timeline li::before{content:"";position:absolute;left:-27px;top:7px;width:9px;height:9px;border-radius:50%;background:var(--gold-soft)}
+.t-when{font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-soft);font-weight:500}
+.t-what{color:rgba(255,255,255,.8);font-size:.95rem}
+.torneo .btn-solid{background:var(--gold-soft);border-color:var(--gold-soft);color:var(--navy)}
+.torneo .btn-line{border-color:rgba(255,255,255,.5);color:#fff}
+.torneo .btn-line:hover{background:rgba(255,255,255,.1)}

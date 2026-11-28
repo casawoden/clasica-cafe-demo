@@ -205,14 +205,15 @@
     $("#shelfCount").textContent = items.length + (items.length === 1 ? " pieza" : " piezas");
     $("#products").innerHTML = items.length ? items.map(function (p) {
       var media = p.foto
-        ? '<img src="' + esc(p.foto) + '" alt="' + esc(p.name) + '" loading="lazy">'
+        ? '<img src="' + esc(p.foto) + '" alt="' + esc(p.name) + '" loading="lazy">' +
+          (p.foto2 ? '<img class="alt" src="' + esc(p.foto2) + '" alt="" loading="lazy">' : "")
         : '<span class="ph"><img src="assets/img/emblema.webp" alt="">Foto próximamente</span>';
       return '<article class="product">' +
         '<div class="product-media">' + media + (p.ejemplo ? '<span class="tag-ej">Ejemplo</span>' : "") + '</div>' +
         '<h4>' + esc(p.name) + '</h4>' +
         '<p class="detail">' + esc(p.detail) + '</p>' +
-        '<div class="row"><span class="price">' + (p.precio ? money(p.precio) : "Consultar") + '</span>' +
-        '<a class="ask" target="_blank" rel="noopener" href="' + esc(waUrl("Hola Casa Woden, quiero consultar por: " + p.name + " (" + cat.name + ")")) + '">Consultar</a></div>' +
+        '<div class="row"><span class="price">' + (p.precio ? money(p.precio) : "") + '</span>' +
+        '<a class="ask" target="_blank" rel="noopener" href="' + esc(waUrl("Hola Casa Woden, quiero consultar por: " + p.name + " · " + p.detail + " (" + cat.name + ")")) + '">' + (p.precio ? "Comprar" : "Consultar precio") + ' →</a></div>' +
         '</article>';
     }).join("") : '<p class="empty">Todavía no hay piezas cargadas en ' + esc(cat.name) + '.</p>';
   }
@@ -227,7 +228,12 @@
         if (sh && sh.getBoundingClientRect().top > window.innerHeight * 0.8) sh.scrollIntoView({ behavior: "smooth", block: "start" });
       });
     });
-    $$(".js-open-polos").forEach(function (a) { a.addEventListener("click", function () { renderShelf("polos"); }); });
+    // Cualquier enlace con data-cat (lookbook, puntos de la foto) abre esa categoría
+    $$("a[data-cat]").forEach(function (a) {
+      if (a.closest(".reel")) return;
+      a.addEventListener("click", function () { if (a.dataset.cat) renderShelf(a.dataset.cat); });
+    });
+    $$(".js-wa-text").forEach(function (a) { a.href = waUrl(a.dataset.text); });
     renderShelf("remeras");
   }
 
