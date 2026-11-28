@@ -68,7 +68,7 @@
     var nav = $("#nav"), wa = $(".wa");
     function onScroll() {
       var y = window.scrollY;
-      nav.classList.toggle("scrolled", y > 20);
+      nav.classList.toggle("scrolled", y > 40);
       if (wa) wa.classList.toggle("show", y > window.innerHeight * 0.6);
     }
     addEventListener("scroll", onScroll, { passive: true });
