@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Casa Woden</title>
-<meta name="description" content="Casa Woden — elegancia de la indumentaria clásica y golf moderno. Bahía Blanca, Argentina. 3 cuotas sin interés y envíos a todo el país.">
-<meta name="theme-color" content="#1d3b2a">
+<meta name="description" content="Casa Woden — Indumentaria masculina premium en Bahía Blanca. Colección privada, Línea Golf, styling a domicilio y Woden Relojes.">
+<meta name="theme-color" content="#050b16">
 <meta property="og:title" content="Casa Woden · Argentina">
-<meta property="og:description" content="Elegancia de la indumentaria clásica y golf moderno.">
-<meta property="og:image" content="assets/img/logo-transparente.webp">
+<meta property="og:description" content="Presencia, curada para vos. Colección privada y styling a domicilio.">
+<meta property="og:image" content="assets/img/logo-casa-woden.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Cormorant+SC:wght@500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261129b">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=20261128j">
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
@@ -38,140 +38,98 @@
       <span class="brand-text"><b>CASA WODEN</b><small>Argentina</small></span>
     </a>
     <div class="links">
-      <a href="#nosotros">Nosotros</a>
-      <a href="#catalogo">Catálogo</a>
+      <a href="#destacados">Destacados</a>
+      <a href="#coleccion">Colección</a>
       <a href="#proximamente">Próximamente</a>
       <a href="#torneo">Torneo</a>
-      <a href="#contacto">Contacto</a>
+      <a href="#relojes">Relojes</a>
+      <a href="#empresas">Empresas</a>
     </div>
-    <a href="#catalogo" class="btn btn-green nav-btn">Comprar</a>
+    <a href="#coleccion" class="btn btn-line nav-btn">Ver colección</a>
   </div>
 </nav>
 
-<!-- =========================================================
-     1. LOGO 3D — gira y se acomoda a medida que bajás
-     ========================================================= -->
-<header class="stage" id="inicio">
-  <div class="stage-sticky">
-    <div class="niche" aria-hidden="true"><span></span></div>
-    <div class="wainscot" aria-hidden="true"></div>
-    <div class="stage-canvas" id="stageCanvas" aria-hidden="true">
-      <img class="stage-fallback" src="assets/img/emblema-transparente.webp" alt="" width="246" height="240">
-    </div>
+<header class="hero" id="inicio">
+  <canvas class="hero-dust" id="heroDust" aria-hidden="true"></canvas>
+  <figure class="logo-film">
+    <video id="logoVideo" muted playsinline autoplay preload="auto" aria-label="Animación del logo de Casa Woden">
+      <source src="assets/video/logo-intro.webm?v=20261128" type="video/webm">
+      <source src="assets/video/logo-intro.mp4?v=20261128" type="video/mp4">
+    </video>
+  </figure>
+  <div class="hero-glow" id="heroGlow" aria-hidden="true"></div>
 
-    <div class="stage-text st-a">
-      <span class="eyebrow">Est. Bahía Blanca · Argentina</span>
-      <h1>Casa Woden</h1>
-    </div>
+  <div class="wrap hero-copy" id="heroCopy">
+    <span class="eyebrow">Bahía Blanca · Argentina</span>
+    <h1 class="split-words">Presencia, <em>curada</em> para vos.</h1>
+    <p>Indumentaria masculina premium. Colección completa online y sesiones de styling en tu oficina.</p>
+  </div>
 
-    <div class="stage-text st-b">
-      <p class="st-line"><em>Elegancia</em> clásica.</p>
-      <p class="st-line">Golf <em>moderno</em>.</p>
-    </div>
 
-    <div class="stage-text st-c">
-      <span class="eyebrow">Hoyo I · El Hall</span>
-      <p class="st-statement">Somos Casa Woden. Nos dedicamos a la elegancia de la indumentaria clásica y al golf moderno.</p>
-      <a href="#catalogo" class="btn btn-green">Ver el catálogo</a>
-    </div>
+  <!-- Carrusel curvo 3D: las tarjetas se posicionan con JS; sin JS se ven en fila -->
+  <div class="reel" id="reel" aria-label="Colección Casa Woden">
+    <!-- Nota manuscrita (solo escritorio) -->
+  <div class="hand-note" aria-hidden="true">
+    <span>Nueva<br>edición</span>
+    <svg viewBox="0 0 120 150" class="hand-arrow"><path d="M30 8 C 92 30, 104 80, 70 132" /><path d="M58 120 L 70 134 L 84 122" /></svg>
+  </div>
+    <a class="card card-photo" href="#coleccion" data-cat="polos">
+      <img src="assets/img/polos-percha.webp" alt="" draggable="false">
+      <span class="card-label"><small>Piqué</small>Polos</span>
+    </a>
+    <a class="card card-photo" href="#coleccion" data-cat="camisas">
+      <img src="assets/img/camisa-mao.webp" alt="" draggable="false" style="object-position:50% 30%">
+      <span class="card-label"><small>Lino · Cuello Mao</small>Camisas</span>
+    </a>
+    <a class="card tone-gold" href="#coleccion" data-cat="liquidacion"><span class="card-label"><small>Últimas piezas</small>Liquidación</span></a>
+    <a class="card card-photo" href="#coleccion" data-cat="pantalones">
+      <img src="assets/img/chino-beige.webp" alt="" draggable="false">
+      <span class="card-label"><small>Chino stretch</small>Pantalones</span>
+    </a>
+    <a class="card card-photo" href="#lookbook" data-cat="">
+      <img src="assets/img/lookbook-polo.webp" alt="" draggable="false" style="object-position:70% 40%">
+      <span class="card-label"><small>Temporada</small>Lookbook</span>
+    </a>
+    <a class="card card-photo" href="#coleccion" data-cat="remeras">
+      <img src="assets/img/remera-basica.webp" alt="" draggable="false" style="object-position:50% 25%">
+      <span class="card-label"><small>Básica</small>Remeras</span>
+    </a>
+    <a class="card card-photo" href="#torneo" data-cat="">
+      <img src="assets/img/linea-golf.webp" alt="" draggable="false">
+      <span class="card-label"><small>Marzo 2027</small>Torneo</span>
+    </a>
+    <a class="card card-photo" href="#coleccion" data-cat="pantalones">
+      <img src="assets/img/chino-azul.webp" alt="" draggable="false">
+      <span class="card-label"><small>Azul marino</small>Chinos</span>
+    </a>
+    <a class="card card-photo" href="#cita" data-cat="">
+      <img src="assets/img/showroom-rack.webp" alt="" draggable="false">
+      <span class="card-label"><small>Con cita previa</small>Showroom</span>
+    </a>
+  </div>
 
-    <div class="scroll-hint"><span>Deslizá</span><i></i></div>
+  <div class="hero-cta">
+    <a href="#coleccion" class="btn btn-solid">Ver la colección</a>
+    <a href="#cita" class="btn btn-line">Agendar sesión privada</a>
   </div>
 </header>
 
-<!-- =========================================================
-     2. A QUÉ NOS DEDICAMOS
-     ========================================================= -->
-<section class="nosotros" id="nosotros">
+<!-- Destacados: catálogo por sección (se completa desde lib/manifest.js) -->
+<section class="destacados" id="destacados">
   <div class="wrap">
-    <div class="plaque reveal" aria-hidden="true"><span class="plaque-n">II</span><span class="plaque-t">La Biblioteca</span></div>
-    <div class="intro reveal">
-      <span class="eyebrow">A qué nos dedicamos</span>
-      <h2>Dos mundos, <em>un mismo estilo</em>.</h2>
-      <p class="lead">Vestimos al hombre que pasa de la oficina al green sin cambiar de código: prendas clásicas, bien cortadas, que duran. Y una línea de golf propia, pensada para jugar y para quedarse en el club house.</p>
-    </div>
-    <div class="pillars">
-      <a class="pillar reveal" href="#catalogo" data-cat="camisas">
-        <figure class="arch"><img src="assets/img/camisa-mao.webp" alt="Hombre con camisa de lino rayada cuello Mao frente al mar" loading="lazy" style="object-position:50% 25%"></figure>
-        <span class="pillar-n">I</span>
-        <h3>Indumentaria clásica</h3>
-        <p>Camisas de lino y Oxford, chinos, punto y sastrería. Lo que no pasa de moda.</p>
-        <span class="link">Ver clásicos →</span>
-      </a>
-      <a class="pillar reveal" href="#proximamente">
-        <figure class="arch"><img src="assets/img/lookbook-polo.webp" alt="Hombre con polo oscuro y chino beige en una cancha al atardecer" loading="lazy" style="object-position:70% 30%"></figure>
-        <span class="pillar-n">II</span>
-        <h3>Golf moderno</h3>
-        <p>Polos diseñados por Casa Woden, bordados en hilo dorado. Primera edición en marzo.</p>
-        <span class="link">Ver la línea golf →</span>
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- =========================================================
-     3. LA COLECCIÓN EN MOVIMIENTO (carrusel curvo)
-     ========================================================= -->
-<section class="ruleta">
-  <div class="wrap">
-    <div class="plaque reveal" aria-hidden="true"><span class="plaque-n">III</span><span class="plaque-t">La Galería</span></div>
-  </div>
-  <div class="wrap ruleta-head reveal">
-    <span class="eyebrow">Temporada</span>
-    <h2>La colección, <em>en movimiento</em>.</h2>
-    <p class="hint">Arrastrá para girar</p>
-  </div>
-  <div class="reel" id="reel" aria-label="Colección Casa Woden">
-    <a class="card card-photo" href="#catalogo" data-cat="polos"><img src="assets/img/polos-percha.webp" alt="" draggable="false"><span class="card-label"><small>Piqué</small>Polos</span></a>
-    <a class="card card-photo" href="#catalogo" data-cat="camisas"><img src="assets/img/camisa-mao.webp" alt="" draggable="false" style="object-position:50% 30%"><span class="card-label"><small>Lino · Cuello Mao</small>Camisas</span></a>
-    <a class="card tone-green" href="#catalogo" data-cat="liquidacion"><span class="card-label"><small>Últimas piezas</small>Liquidación</span></a>
-    <a class="card card-photo" href="#catalogo" data-cat="pantalones"><img src="assets/img/chino-beige.webp" alt="" draggable="false"><span class="card-label"><small>Chino stretch</small>Pantalones</span></a>
-    <a class="card card-photo" href="#lookbook"><img src="assets/img/lookbook-polo.webp" alt="" draggable="false" style="object-position:70% 40%"><span class="card-label"><small>Temporada</small>Lookbook</span></a>
-    <a class="card card-photo" href="#catalogo" data-cat="remeras"><img src="assets/img/remera-basica.webp" alt="" draggable="false" style="object-position:50% 25%"><span class="card-label"><small>Básica</small>Remeras</span></a>
-    <a class="card card-photo" href="#proximamente"><img src="assets/img/linea-golf.webp" alt="" draggable="false"><span class="card-label"><small>Próximamente</small>Golf</span></a>
-    <a class="card card-photo" href="#catalogo" data-cat="pantalones"><img src="assets/img/chino-azul.webp" alt="" draggable="false"><span class="card-label"><small>Azul marino</small>Chinos</span></a>
-    <a class="card tone-cream" href="#contacto"><span class="card-label"><small>Con cita previa</small>Showroom</span></a>
-    <a class="card card-photo" href="#catalogo" data-cat="polos"><img src="assets/img/showroom-rack.webp" alt="" draggable="false"><span class="card-label"><small>Punto</small>Polos</span></a>
-  </div>
-</section>
-
-<!-- =========================================================
-     4. CATÁLOGO — por sección, tipografía serif
-     ========================================================= -->
-<section class="catalogo" id="catalogo">
-  <div class="wrap">
-    <div class="plaque reveal" aria-hidden="true"><span class="plaque-n">IV</span><span class="plaque-t">El Vestidor</span></div>
-    <div class="cat-head reveal">
-      <span class="eyebrow">Catálogo</span>
-      <h2>Productos</h2>
-      <p class="lead">Piezas disponibles ahora, talles limitados. 3 cuotas sin interés y envíos a todo el país.</p>
-    </div>
-
-    <div class="cat-index" id="catIndex" role="tablist" aria-label="Secciones del catálogo">
-      <button class="cat-tab" data-cat="destacados" type="button">Destacados</button>
-      <button class="cat-tab" data-cat="remeras" type="button">Remeras</button>
-      <button class="cat-tab" data-cat="polos" type="button">Polos</button>
-      <button class="cat-tab" data-cat="camisas" type="button">Camisas</button>
-      <button class="cat-tab" data-cat="pantalones" type="button">Pantalones</button>
-      <button class="cat-tab" data-cat="jeans" type="button">Jeans</button>
-      <button class="cat-tab" data-cat="camperas" type="button">Camperas</button>
-      <button class="cat-tab" data-cat="mallas" type="button">Mallas</button>
-      <button class="cat-tab cat-tab-sale" data-cat="liquidacion" type="button">Liquidación</button>
-    </div>
-
-    <div class="shelf" id="shelf">
-      <div class="shelf-head">
-        <h3 id="shelfTitle">Destacados</h3>
-        <span class="shelf-note" id="shelfNote"></span>
+    <div class="head-row">
+      <div class="head">
+        <span class="eyebrow">Destacados</span>
+        <h2>El catálogo, <em>por sección</em>.</h2>
+        <p class="lead">Las piezas que más salen esta temporada. Tocá "Ver todo" para abrir la sección completa.</p>
       </div>
-      <div class="products" id="products"></div>
+      <a href="#coleccion" class="btn btn-line">Ver colección completa</a>
     </div>
+    <div class="catalog" id="catalog"></div>
   </div>
 </section>
 
-<!-- =========================================================
-     5. PRÓXIMAMENTE — colección privada
-     ========================================================= -->
+<!-- Próximamente: colección privada -->
 <section class="proximamente" id="proximamente">
   <video class="prox-video" muted playsinline autoplay loop preload="metadata" poster="assets/img/bordado-golf-poster.webp" aria-hidden="true">
     <source src="assets/video/bordado-golf.webm?v=20261128" type="video/webm">
@@ -179,110 +137,161 @@
   </video>
   <div class="prox-shade" aria-hidden="true"></div>
   <div class="wrap prox-copy reveal">
-    <div class="plaque plaque-dark reveal" aria-hidden="true"><span class="plaque-n">V</span><span class="plaque-t">El Taller</span></div>
     <span class="prox-badge">Próximamente</span>
     <h2>Colección <em>privada</em>.</h2>
     <p>Polos de golf diseñados por Casa Woden, bordados en hilo dorado. Edición limitada: la ven primero los que estén en la lista privada.</p>
     <div class="ctas">
-      <a class="btn btn-cream js-wa-text" data-text="Hola Casa Woden, quiero sumarme a la lista privada de la nueva colección de golf." href="#" target="_blank" rel="noopener">Unirme a la lista privada</a>
+      <a class="btn btn-gold js-wa-text" data-text="Hola Casa Woden, quiero sumarme a la lista privada de la nueva colección de golf." href="#" target="_blank" rel="noopener">Unirme a la lista privada</a>
       <a href="#torneo" class="btn btn-line-light">Ver el torneo</a>
     </div>
   </div>
 </section>
 
-<!-- =========================================================
-     6. LOOKBOOK — comprar el look
-     ========================================================= -->
 <section class="lookbook" id="lookbook">
   <div class="wrap look-grid">
-    <figure class="look-photo arch reveal">
+    <figure class="look-photo reveal">
       <img src="assets/img/lookbook-polo.webp" alt="Hombre con polo de punto negro y chino beige junto a un auto clásico en una cancha de polo al atardecer" loading="lazy" width="1116" height="2000">
-      <a class="spot" href="#catalogo" data-cat="polos" style="left:76%;top:35%"><span>Polo de punto</span></a>
-      <a class="spot" href="#servicios" style="left:63%;top:39%"><span>Reloj automático</span></a>
-      <a class="spot" href="#catalogo" data-cat="pantalones" style="left:62%;top:62%"><span>Chino beige</span></a>
+      <a class="spot" href="#coleccion" data-cat="polos" style="left:76%;top:35%"><span>Polo de punto</span></a>
+      <a class="spot" href="#relojes" style="left:64%;top:37%"><span>Reloj automático</span></a>
+      <a class="spot" href="#coleccion" data-cat="pantalones" style="left:62%;top:62%"><span>Chino beige</span></a>
     </figure>
     <div class="look-copy reveal">
-      <div class="plaque reveal" aria-hidden="true"><span class="plaque-n">VI</span><span class="plaque-t">La Terraza</span></div>
-      <span class="eyebrow">Lookbook</span>
+      <span class="eyebrow">Lookbook · Temporada</span>
       <h2>Tarde de <em>polo</em>.</h2>
       <p class="lead">Polo de punto oscuro, chino claro y cuero marrón. Tocá los puntos de la foto para ver cada pieza.</p>
       <ul class="look-list">
-        <li><a href="#catalogo" data-cat="polos"><span>Polo de punto</span><small>Polos</small></a></li>
-        <li><a href="#catalogo" data-cat="pantalones"><span>Chino beige stretch</span><small>Pantalones</small></a></li>
-        <li><a href="#servicios"><span>Reloj automático</span><small>Woden Relojes</small></a></li>
+        <li><a href="#coleccion" data-cat="polos"><span>Polo de punto</span><small>Polos</small></a></li>
+        <li><a href="#coleccion" data-cat="pantalones"><span>Chino beige stretch</span><small>Pantalones</small></a></li>
+        <li><a href="#relojes"><span>Reloj automático</span><small>Woden Relojes</small></a></li>
       </ul>
-      <a href="#catalogo" class="btn btn-green" data-cat="polos">Comprar el look</a>
+      <a href="#coleccion" class="btn btn-solid js-cat-link" data-cat="polos">Comprar el look</a>
     </div>
   </div>
 </section>
 
-<!-- =========================================================
-     7. TORNEO
-     ========================================================= -->
-<section class="torneo" id="torneo">
+<section class="coleccion" id="coleccion">
   <div class="wrap">
-    <div class="plaque plaque-dark reveal" aria-hidden="true"><span class="plaque-n">VII</span><span class="plaque-t">El Club House</span></div>
+    <div class="head-row">
+      <div class="head">
+        <span class="eyebrow">Colección</span>
+        <h2>Disponible <em>ahora</em>.</h2>
+        <p class="lead">Piezas en stock, talles limitados. Elegí una categoría; las fotos cambian al pasar el mouse.</p>
+      </div>
+    </div>
+
+    <div class="cats" id="cats" role="tablist" aria-label="Categorías">
+      <button class="cat" data-cat="remeras" type="button"><span class="cat-name">Remeras</span><span class="cat-note">Algodón peinado, cortes limpios</span></button>
+      <button class="cat" data-cat="polos" type="button"><span class="cat-name">Polos</span><span class="cat-note">Piqué y punto</span></button>
+      <button class="cat" data-cat="camisas" type="button"><span class="cat-name">Camisas</span><span class="cat-note">Lino, Oxford, cuello Mao</span></button>
+      <button class="cat" data-cat="mallas" type="button"><span class="cat-name">Mallas</span><span class="cat-note">Secado rápido, corte sastrero</span></button>
+      <button class="cat" data-cat="pantalones" type="button"><span class="cat-name">Pantalones</span><span class="cat-note">Chinos stretch y sastreros</span></button>
+      <button class="cat" data-cat="jeans" type="button"><span class="cat-name">Jeans</span><span class="cat-note">Denim rígido y stretch</span></button>
+      <button class="cat" data-cat="camperas" type="button"><span class="cat-name">Camperas</span><span class="cat-note">Abrigo y entretiempo</span></button>
+      <button class="cat cat-sale" data-cat="liquidacion" type="button"><span class="cat-name">Liquidación</span><span class="cat-note">Últimas piezas por talle</span></button>
+    </div>
+
+    <div class="shelf" id="shelf">
+      <div class="shelf-head">
+        <h3 id="shelfTitle">Remeras</h3>
+        <span class="shelf-count" id="shelfCount"></span>
+      </div>
+      <div class="products" id="products"></div>
+    </div>
   </div>
+</section>
+
+<section class="torneo" id="torneo">
   <div class="wrap split">
-    <figure class="photo arch reveal"><img src="assets/img/linea-golf.webp" alt="Emblema de golf de Casa Woden bordado en hilo dorado" loading="lazy" width="1024" height="1024"></figure>
+    <figure class="photo reveal"><img src="assets/img/linea-golf.webp" alt="Emblema de golf de Casa Woden bordado en hilo dorado sobre piqué azul marino" loading="lazy" width="1024" height="1024"></figure>
     <div class="reveal">
       <span class="eyebrow">Marzo 2027 · Primera edición</span>
       <h2>Torneo de Golf <em>Casa Woden</em>.</h2>
-      <p>Una jornada de golf, encuentro y la presentación de los polos diseñados por Casa Woden.</p>
-      <div class="scorecard" role="table" aria-label="Recorrido del torneo">
-        <div class="sc-row sc-head" role="row"><span role="columnheader">Hoyo</span><span role="columnheader">Cuándo</span><span role="columnheader">Qué pasa</span></div>
-        <div class="sc-row" role="row"><span role="cell">1</span><span role="cell">Hoy</span><span role="cell">Pre-reserva de los polos y lista de jugadores</span></div>
-        <div class="sc-row" role="row"><span role="cell">9</span><span role="cell">Marzo</span><span role="cell">Torneo y presentación de la línea</span></div>
-        <div class="sc-row" role="row"><span role="cell">18</span><span role="cell">Después</span><span role="cell">Los polos se suman al catálogo</span></div>
-      </div>
+      <p>Una jornada de golf, networking y la presentación de los polos diseñados por Casa Woden, con nuestro emblema bordado en hilo dorado.</p>
+      <ol class="timeline">
+        <li><span class="t-when">Hoy</span><span class="t-what">Pre-reserva de los polos del lanzamiento y lista de jugadores.</span></li>
+        <li><span class="t-when">Marzo</span><span class="t-what">Torneo y presentación de la línea. Los inscriptos la ven primero.</span></li>
+        <li><span class="t-when">Después</span><span class="t-what">Los polos se suman a la colección online.</span></li>
+      </ol>
       <div class="ctas">
-        <a class="btn btn-cream js-wa-text" data-text="Hola Casa Woden, quiero participar del Torneo de Golf de marzo." href="#" target="_blank" rel="noopener">Quiero jugar el torneo</a>
-        <a class="btn btn-line-light js-wa-text" data-text="Hola Casa Woden, quiero pre-reservar un polo del lanzamiento." href="#" target="_blank" rel="noopener">Pre-reservar mi polo</a>
+        <a class="btn btn-solid js-wa-text" data-text="Hola Casa Woden, quiero participar del Torneo de Golf de marzo." href="#" target="_blank" rel="noopener">Quiero jugar el torneo</a>
+        <a class="btn btn-line js-wa-text" data-text="Hola Casa Woden, quiero pre-reservar un polo del lanzamiento." href="#" target="_blank" rel="noopener">Pre-reservar mi polo</a>
       </div>
     </div>
   </div>
 </section>
 
-<!-- =========================================================
-     8. SERVICIOS
-     ========================================================= -->
-<section class="servicios" id="servicios">
+<section class="metodo" id="metodo">
   <div class="wrap">
-    <div class="plaque reveal" aria-hidden="true"><span class="plaque-n">VIII</span><span class="plaque-t">El Salón</span></div>
-    <div class="intro reveal">
-      <span class="eyebrow">Servicios</span>
-      <h2>Más allá de la <em>prenda</em>.</h2>
+    <div class="head reveal">
+      <span class="eyebrow">El método Woden</span>
+      <h2>Treinta minutos.<br><em>Cero</em> vueltas.</h2>
+      <p class="lead">Tu agenda vale más que una tarde de vidrieras. La curaduría viene a vos.</p>
     </div>
-    <div class="serv-grid reveal">
-      <div><span class="serv-n">01</span><h3>Styling privado</h3><p>Llevamos una selección a tu oficina o tu casa. Probás, elegís y seguís con tu día.</p></div>
-      <div><span class="serv-n">02</span><h3>Empresas</h3><p>Jornadas en tu empresa y regalos ejecutivos para clientes y equipos.</p></div>
-      <div><span class="serv-n">03</span><h3>Woden Relojes</h3><p>Relojes automáticos seleccionados uno a uno, presentados en sesión privada.</p></div>
+    <ol class="steps reveal">
+      <li><span class="n">I</span><h3>Conversación</h3><p>Una llamada breve para entender tu agenda, tus códigos de vestimenta y los espacios donde tenés que destacar.</p></li>
+      <li><span class="n">II</span><h3>Curaduría</h3><p>Seleccionamos piezas y looks completos a tu medida. Solo lo que tiene sentido para vos.</p></li>
+      <li><span class="n">III</span><h3>Sesión privada</h3><p>Llevamos la selección a tu oficina o domicilio. Probás, elegís y seguís con tu día.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="relojes" id="relojes">
+  <div class="wrap split">
+    <div class="reveal">
+      <span class="eyebrow">Woden Relojes</span>
+      <h2>El tiempo como <em>declaración</em>.</h2>
+      <p>Relojes automáticos seleccionados uno a uno. Mecanismos que no necesitan batería, solo tu pulso.</p>
+      <ul class="list">
+        <li>Movimientos automáticos</li>
+        <li>Edición limitada por modelo</li>
+        <li>Presentación exclusiva en sesión privada</li>
+      </ul>
+      <a href="#cita" class="btn btn-solid">Ver la selección en privado</a>
+    </div>
+    <div class="reveal">
+      <div class="dial" id="dial" aria-hidden="true">
+        <div class="wm">WODEN</div>
+        <span class="hand h" id="hh"></span>
+        <span class="hand m" id="mh"></span>
+        <span class="hand s" id="sh"></span>
+        <span class="cap"></span>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- =========================================================
-     9. CONTACTO
-     ========================================================= -->
-<section class="contacto" id="contacto">
+<section id="empresas">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">Para empresas</span>
+      <h2>Trunk shows <em>corporativos</em>.</h2>
+      <p class="lead">Para directorios, estudios jurídicos y equipos gerenciales. Llevamos una edición curada a tu empresa durante una jornada.</p>
+    </div>
+    <div class="b2b reveal">
+      <div><h3>Jornada en tu empresa</h3><p>Instalamos un showroom privado en tu sala de reuniones. Tu equipo accede sin moverse de la oficina.</p></div>
+      <div><h3>Regalos ejecutivos</h3><p>Piezas y relojes seleccionados para clientes, socios y reconocimientos de fin de año.</p></div>
+      <div><h3>Imagen de equipo</h3><p>Asesoría de imagen para equipos que representan a la compañía frente a clientes e inversores.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="cita" id="cita">
   <div class="wrap reveal">
-    <div class="plaque reveal" aria-hidden="true"><span class="plaque-n">IX</span><span class="plaque-t">La Puerta</span></div>
     <img src="assets/img/logo-transparente.webp" alt="" aria-hidden="true" width="600" height="528">
     <span class="eyebrow">Showroom privado · Con cita previa</span>
-    <h2>Escribinos y <em>te asesoramos</em>.</h2>
-    <p>Bahía Blanca. Envíos a todo el país y 3 cuotas sin interés.</p>
+    <h2>Tu próxima sesión<br>empieza con <em>un mensaje</em>.</h2>
+    <p>Atendemos en Bahía Blanca, en tu oficina, en tu domicilio o en nuestro showroom privado.</p>
     <div class="ctas">
-      <a class="btn btn-green js-wa" href="https://wa.me/549XXXXXXXXXX" target="_blank" rel="noopener">Escribir por WhatsApp</a>
-      <a class="btn btn-line js-ig" href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a>
+      <a class="btn btn-gold js-wa" href="https://wa.me/549XXXXXXXXXX" target="_blank" rel="noopener">Agendar por WhatsApp</a>
+      <a class="btn btn-line-light js-ig" href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a>
     </div>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <span class="foot-brand">CASA WODEN · EST. MMXXVI</span>
-    <span>Elegancia clásica · Golf moderno</span>
-    <span>Argentina · © <span id="y">2026</span></span>
+    <span class="brand">CASA WODEN</span>
+    Argentina · Bahía Blanca · © <span id="y">2026</span>
   </div>
 </footer>
 
@@ -290,9 +299,8 @@
   <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z"/></svg>
 </a>
 
-<script defer src="lib/three.min.js?v=20261129b"></script>
-<script defer src="lib/logo-shape.js?v=20261129b"></script>
-<script defer src="lib/manifest.js?v=20261129b"></script>
-<script defer src="main.js?v=20261129b"></script>
+
+<script defer src="lib/manifest.js?v=20261128j"></script>
+<script defer src="main.js?v=20261128j"></script>
 </body>
 </html>
