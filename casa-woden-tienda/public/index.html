@@ -22,9 +22,10 @@
   --gut-l:max(16px,env(safe-area-inset-left,0px));
   --gut-r:max(16px,env(safe-area-inset-right,0px));
   --head-h:64px;
+  --rib:34px;           /* listón de Navidad fijo arriba */
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:calc(var(--head-h) + 40px)}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--head-h) + var(--rib) + 40px)}
 body{background:var(--paper);color:var(--ink);font-family:var(--text);font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img,video{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
@@ -45,21 +46,23 @@ section{padding-block:clamp(72px,10vw,140px)}
 
 /* Barra de avisos */
 .notice{background:var(--ink);color:var(--on-ink);text-align:center;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;height:34px;display:grid;place-items:center;position:relative;overflow:hidden;padding-left:var(--gut-l);padding-right:var(--gut-r)}
-.notice span{grid-area:1/1;opacity:0;transition:opacity .6s}
+.notice span{grid-area:1/1;opacity:0;transition:opacity .6s;position:relative;z-index:1}
 .notice span.on{opacity:1}
 /* Navidad: la barra de arriba es un listón rojo con filetes dorados */
-.notice.xmas{background:linear-gradient(180deg,#8e1a26,#6b0f1b);box-shadow:inset 0 2px 0 rgba(216,181,106,.75),inset 0 -2px 0 rgba(216,181,106,.75)}
-.notice.xmas::before,.notice.xmas::after{content:"";position:absolute;top:50%;width:min(14vw,140px);height:1px;background:linear-gradient(90deg,transparent,rgba(216,181,106,.7));pointer-events:none}
-.notice.xmas::before{left:max(16px,4vw)}
-.notice.xmas::after{right:max(16px,4vw);transform:scaleX(-1)}
+.notice.xmas{height:var(--rib);background:repeating-linear-gradient(115deg,rgba(255,255,255,.045) 0 7px,transparent 7px 14px),linear-gradient(180deg,#a51f2d 0%,#7f1220 55%,#650d18 100%);box-shadow:inset 0 2px 0 #d8b56a,inset 0 -2px 0 #d8b56a,0 2px 6px rgba(60,6,12,.25)}
+.notice.xmas .rib-bow{position:absolute;top:0;left:max(10px,3vw);height:100%;width:auto;z-index:2;filter:drop-shadow(0 1px 1px rgba(0,0,0,.3))}
+.notice.xmas .rib-bow.r{left:auto;right:max(10px,3vw)}
+.notice.xmas::before,.notice.xmas::after{content:"";position:absolute;left:0;right:0;height:0;border-top:1px dashed rgba(232,199,127,.55);pointer-events:none}
+.notice.xmas::before{top:5px}
+.notice.xmas::after{bottom:5px}
 .notice.xmas span b{color:#e8c77f;font-weight:600}
-@media(max-width:600px){.notice.xmas::before,.notice.xmas::after{display:none}}
+@media(max-width:600px){.notice.xmas{font-size:.6rem;letter-spacing:.16em}.notice.xmas .rib-bow{left:4px}.notice.xmas .rib-bow.r{right:4px}}
 .snow{position:fixed;inset:0;z-index:60;pointer-events:none;transition:opacity 1.6s}
 /* Banner de Navidad */
-.xmas-banner{padding-top:clamp(28px,5vw,64px)}
+.xmas-banner{padding-top:0}
 .xb-link{display:block;overflow:hidden}
 .xb-link img{display:block;width:100%;height:auto;transition:transform 1.2s var(--ease)}
-.xb-link:hover img{transform:scale(1.015)}
+.xb-link:hover img{transform:scale(1.01)}
 /* Tienda: stock, ofertas y colores */
 .badge.badge-out{background:var(--paper);color:var(--ink);border:1px solid var(--line)}
 .badge.badge-sale{background:#7a1c26}
@@ -620,7 +623,7 @@ header.scrolled{--head-h:64px}
 .hs-media canvas{display:block;width:100%;height:100%}
 .hs-copy a{pointer-events:auto}
 .hs-hint{display:none}
-.hs-garm{position:relative;display:grid;grid-template-columns:1fr;grid-template-rows:minmax(0,1fr);gap:4px;height:calc(100svh - 64px);min-height:520px;background:#030a16}
+.hs-garm{position:relative;display:grid;grid-template-columns:1fr;grid-template-rows:minmax(0,1fr);gap:4px;height:calc(100svh - 64px - var(--rib));min-height:520px;background:#030a16}
 .hs-fig{position:relative;margin:0;overflow:hidden;min-height:0}
 .hs-fig img{display:block;width:100%;height:100%;object-fit:cover}
 .hs-garm-copy{position:absolute;left:0;right:0;bottom:0;padding-block:clamp(56px,7vw,96px) clamp(24px,3.4vw,44px);color:var(--on-ink);background:linear-gradient(to top,rgba(3,10,22,.86),rgba(3,10,22,.5) 55%,rgba(3,10,22,0))}
@@ -634,7 +637,7 @@ header.scrolled{--head-h:64px}
 .hs-garm-copy .hero-actions .btn{white-space:nowrap}
 @media(max-width:420px){.hs-garm-copy .hero-actions{gap:14px 20px}.hs-garm-copy .hero-actions .tlink{font-size:.68rem}}
 .hs-js{height:230vh;height:230svh}
-.hs-js .hs-stick{position:sticky;top:calc(64px + env(safe-area-inset-top,0px));height:calc(100vh - 64px);height:calc(100svh - 64px);overflow:hidden}
+.hs-js .hs-stick{position:sticky;top:calc(64px + var(--rib) + env(safe-area-inset-top,0px));height:calc(100vh - 64px - var(--rib));height:calc(100svh - 64px - var(--rib));overflow:hidden}
 .hs-js .hs-logo{position:absolute;inset:0;z-index:2}
 .hs-js .hs-media{will-change:transform}
 .hs-js .hs-garm{position:absolute;inset:0;z-index:1;height:auto;min-height:0;visibility:hidden;pointer-events:none}
@@ -666,14 +669,15 @@ header.scrolled{--head-h:64px}
 }
 </style>
 
+<header id="top">
 <div class="notice xmas" aria-live="polite">
+  <svg class="rib-bow" viewBox="0 0 64 34" aria-hidden="true"><g id="ribBow"><path d="M32 17C24 6 10 5 8 11c-2 6 9 10 24 6zm0 0c8-11 22-12 24-6 2 6-9 10-24 6z" fill="#b3202f" stroke="#e8c77f" stroke-width="1.3"/><path d="M30 18l-9 15 6-2 3 3 2-16zm4 0l9 15-6-2-3 3-2-16z" fill="#9a1826" stroke="#e8c77f" stroke-width="1.1"/><circle cx="32" cy="17" r="4.2" fill="#c42a39" stroke="#e8c77f" stroke-width="1.3"/></g></svg>
   <span class="on"><b>Felices Fiestas</b> · Regalá Casa Woden</span>
   <span>3 cuotas sin interés</span>
   <span>Envíos a todo el país</span>
   <span>Showroom privado en Bahía Blanca, con cita previa</span>
+  <svg class="rib-bow r" viewBox="0 0 64 34" aria-hidden="true"><use href="#ribBow"/></svg>
 </div>
-
-<header id="top">
   <div class="wrap bar">
     <nav class="nav-l" aria-label="Principal">
       <a href="#coleccion">Colección</a>
@@ -741,7 +745,7 @@ header.scrolled{--head-h:64px}
   </section>
 
   <section class="xmas-banner" aria-label="Felices Fiestas">
-    <div class="wrap"><a class="xb-link" href="#tienda" aria-label="Feliz Navidad. Ver la colección"><picture><source media="(max-width:700px)" srcset="assets/img/banner-navidad-m.webp"><img src="assets/img/banner-navidad.webp" alt="Feliz Navidad, Casa Woden" width="2000" height="667" loading="lazy" decoding="async"></picture></a></div>
+    <div><a class="xb-link" href="#tienda" aria-label="Feliz Navidad. Ver la colección"><picture><source media="(max-width:700px)" srcset="assets/img/banner-navidad-m.webp"><img src="assets/img/banner-navidad.webp" alt="Feliz Navidad, Casa Woden" width="2000" height="667" loading="lazy" decoding="async"></picture></a></div>
   </section>
 
   <section class="featured" aria-label="Destacados">
