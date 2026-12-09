@@ -9,7 +9,7 @@
     "run_worker_first": ["/api/*", "/img/*", "/data/*"]
   },
   "kv_namespaces": [
-    { "binding": "TIENDA", "id": "a1445e12bd2946f186455b4f9f6695cb" }
+    { "binding": "TIENDA", "id": "14aa7dc54bbc49e7886baae08a4e71d6" }
   ],
   "observability": { "enabled": true }
 }
