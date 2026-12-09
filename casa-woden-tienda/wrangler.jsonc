@@ -1,0 +1,15 @@
+{
+  // Casa Woden: tienda con panel de administración
+  "name": "casa-woden",
+  "main": "src/worker.js",
+  "compatibility_date": "2025-10-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*", "/img/*", "/data/*"]
+  },
+  "kv_namespaces": [
+    { "binding": "TIENDA", "id": "a1445e12bd2946f186455b4f9f6695cb" }
+  ],
+  "observability": { "enabled": true }
+}

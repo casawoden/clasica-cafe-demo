@@ -1,0 +1,2148 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Casa Woden</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout: casa de sastrería editorial. Fotos a sangre, wordmark tipográfico centrado, mucho aire y un solo acento dorado. */
+:root{
+  color-scheme:light;
+  --paper:#f6f5f1;      /* fondo piedra clara */
+  --paper-2:#ecebe5;    /* bandas secundarias */
+  --ink:#0e1a2e;        /* azul marino tinta: texto y marca */
+  --ink-soft:#56607a;   /* texto secundario */
+  --line:rgba(14,26,46,.14);
+  --gold:#9c7a3c;       /* único acento, usado poco */
+  --on-ink:#f6f5f1;
+  --on-ink-soft:rgba(246,245,241,.72);
+  --display:"Cormorant Garamond","Cormorant",Garamond,"Times New Roman",serif;
+  --text:"Hanken Grotesk","Helvetica Neue",Arial,sans-serif;
+  --ease:cubic-bezier(.2,.7,.1,1);
+  --gut-l:max(16px,env(safe-area-inset-left,0px));
+  --gut-r:max(16px,env(safe-area-inset-right,0px));
+  --head-h:64px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--head-h) + 40px)}
+body{background:var(--paper);color:var(--ink);font-family:var(--text);font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:1.5px solid var(--gold);outline-offset:3px}
+.wrap{width:100%;max-width:1320px;margin-inline:auto;padding-left:var(--gut-l);padding-right:var(--gut-r)}
+.label{font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;font-weight:500}
+.muted{color:var(--ink-soft)}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.02;letter-spacing:-.005em;text-wrap:balance}
+h2{font-size:clamp(2.2rem,4.6vw,3.8rem)}
+h2 em,h1 em{font-style:italic}
+.tlink{display:inline-flex;align-items:center;gap:10px;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;font-weight:500;padding-bottom:6px;border-bottom:1px solid currentColor;transition:gap .3s var(--ease)}
+.tlink:hover{gap:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 26px;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;font-weight:500;background:var(--ink);color:var(--on-ink);transition:opacity .3s}
+.btn:hover{opacity:.86}
+.btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+section{padding-block:clamp(72px,10vw,140px)}
+
+/* Barra de avisos */
+.notice{background:var(--ink);color:var(--on-ink);text-align:center;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;height:34px;display:grid;place-items:center;position:relative;overflow:hidden;padding-left:var(--gut-l);padding-right:var(--gut-r)}
+.notice span{grid-area:1/1;opacity:0;transition:opacity .6s}
+.notice span.on{opacity:1}
+/* Navidad: la barra de arriba es un listón rojo con filetes dorados */
+.notice.xmas{background:linear-gradient(180deg,#8e1a26,#6b0f1b);box-shadow:inset 0 2px 0 rgba(216,181,106,.75),inset 0 -2px 0 rgba(216,181,106,.75)}
+.notice.xmas::before,.notice.xmas::after{content:"";position:absolute;top:50%;width:min(14vw,140px);height:1px;background:linear-gradient(90deg,transparent,rgba(216,181,106,.7));pointer-events:none}
+.notice.xmas::before{left:max(16px,4vw)}
+.notice.xmas::after{right:max(16px,4vw);transform:scaleX(-1)}
+.notice.xmas span b{color:#e8c77f;font-weight:600}
+@media(max-width:600px){.notice.xmas::before,.notice.xmas::after{display:none}}
+.snow{position:fixed;inset:0;z-index:60;pointer-events:none;transition:opacity 1.6s}
+/* Banner de Navidad */
+.xmas-banner{padding-top:clamp(28px,5vw,64px)}
+.xb-link{display:block;overflow:hidden}
+.xb-link img{display:block;width:100%;height:auto;transition:transform 1.2s var(--ease)}
+.xb-link:hover img{transform:scale(1.015)}
+/* Tienda: stock, ofertas y colores */
+.badge.badge-out{background:var(--paper);color:var(--ink);border:1px solid var(--line)}
+.badge.badge-sale{background:#7a1c26}
+.card.is-out .card-media>img{opacity:.5;filter:grayscale(.35)}
+s.was{display:block;font-size:.78rem;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+.pm-price s.was{display:inline;margin-left:8px;font-size:.62em}
+.swatches{display:flex;gap:12px;flex-wrap:wrap}
+.swatches button{width:34px;height:34px;border-radius:50%;border:1px solid rgba(14,26,46,.25)}
+.swatches button[aria-pressed="true"]{outline:1px solid var(--ink);outline-offset:3px}
+.sizes button:disabled{color:var(--ink-soft);opacity:.45;text-decoration:line-through;cursor:not-allowed}
+.ad-access{color:inherit;opacity:.55;border-bottom:1px solid transparent}
+.ad-access:hover{opacity:1;border-color:currentColor}
+/* Panel de administración */
+body.ad-lock{overflow:hidden}
+.ad-root{position:fixed;inset:0;z-index:300;background:var(--paper);color:var(--ink);overflow-y:auto;-webkit-overflow-scrolling:touch;font-size:15px}
+.ad-login{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;padding:48px var(--gut-r) 48px var(--gut-l);background:var(--ink);color:var(--on-ink)}
+.ad-login img{width:84px;opacity:.92}
+.ad-login .label{color:#d8b56a}
+.ad-login h1{font-size:clamp(2.4rem,5vw,3.4rem)}
+.ad-login p{max-width:440px;color:var(--on-ink-soft)}
+.ad-login .btn{background:var(--on-ink);color:var(--ink)}
+.ad-login .btn-ghost{background:transparent;color:var(--on-ink);border-color:rgba(246,245,241,.4)}
+.ad-login-actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+.ad-top{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:22px;flex-wrap:wrap;padding:calc(10px + env(safe-area-inset-top,0px)) var(--gut-r) 10px var(--gut-l);background:var(--ink);color:var(--on-ink)}
+.ad-brand{display:flex;align-items:center;gap:12px}
+.ad-brand img{width:34px}
+.ad-brand b{display:block;font-family:var(--display);font-size:1.15rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;line-height:1.1}
+.ad-brand span{font-size:.64rem;letter-spacing:.22em;text-transform:uppercase;color:#d8b56a}
+.ad-tabs{display:flex;gap:4px}
+.ad-tabs button{padding:10px 12px;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--on-ink-soft);border-bottom:2px solid transparent}
+.ad-tabs button[aria-current="true"]{color:var(--on-ink);border-color:#d8b56a}
+.ad-top-actions{margin-left:auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.ad-top .btn{background:var(--on-ink);color:var(--ink)}
+.ad-top .btn-ghost{background:transparent;color:var(--on-ink);border-color:rgba(246,245,241,.4)}
+.ad-top .btn:disabled{opacity:.35;cursor:default}
+.ad-top .tlink{color:var(--on-ink);font-size:.64rem;padding-bottom:3px}
+.ad-sm{min-height:40px;padding:0 16px;white-space:nowrap}
+.ad-pending,.ad-ok{font-size:.8rem;white-space:nowrap}
+.ad-pending{color:#e8c77f}
+.ad-pending::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#e8c77f;margin-right:8px;vertical-align:1px}
+.ad-ok{color:var(--on-ink-soft)}
+.ad-msg{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:5;transform:translate(-50%,16px);width:max-content;max-width:min(560px,calc(100% - 32px));padding:13px 18px;background:var(--ink);color:var(--on-ink);font-size:.9rem;line-height:1.45;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s var(--ease);box-shadow:0 12px 32px rgba(14,26,46,.22)}
+.ad-msg.on{opacity:1;transform:translate(-50%,0)}
+.ad-msg.err{background:#7a1c26}
+.ad-msg.info{background:#33405a}
+.ad-main{max-width:1240px;margin:0 auto;padding:30px var(--gut-r) 90px var(--gut-l)}
+.ad-main h1{font-size:clamp(2.1rem,4vw,2.9rem)}
+.ad-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.ad-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-bottom:22px}
+.ad-stat{background:#fff;padding:16px 18px;text-align:left;transition:background .2s}
+.ad-stat:hover{background:var(--paper)}
+.ad-stat b{display:block;font-family:var(--display);font-size:2.1rem;font-weight:500;line-height:1;font-variant-numeric:tabular-nums}
+.ad-stat span{font-size:.8rem;color:var(--ink-soft)}
+.ad-filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.ad-root input:not([type=checkbox]):not([type=color]):not([type=file]),.ad-root select,.ad-root textarea{width:100%;min-height:44px;padding:10px 12px;border:1px solid rgba(14,26,46,.2);border-radius:0;background:#fff;color:var(--ink);font:inherit;font-size:16px}
+.ad-root textarea{resize:vertical;line-height:1.5}
+.ad-filters input{flex:1 1 280px;width:auto}
+.ad-filters select{flex:0 1 220px;width:auto}
+.ad-root :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.ad-list{border:1px solid var(--line);background:#fff}
+.ad-row{display:grid;grid-template-columns:56px minmax(0,1fr) auto 120px;gap:18px;align-items:center;width:100%;padding:10px 18px;text-align:left;border-bottom:1px solid var(--line);transition:background .2s}
+.ad-row:last-child{border-bottom:0}
+.ad-row:hover{background:var(--paper)}
+.ad-row img,.ad-noimg{width:56px;height:70px;object-fit:cover;background:var(--paper-2)}
+.ad-noimg{display:flex;align-items:center;justify-content:center;text-align:center;font-size:.6rem;color:var(--ink-soft)}
+.ad-row-name b{display:block;font-weight:500;line-height:1.3}
+.ad-row-name small{font-size:.8rem;color:var(--ink-soft)}
+.ad-row-price{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ad-row-price s{display:block;font-size:.78rem;color:var(--ink-soft)}
+.ad-pill{justify-self:end;font-size:.74rem;padding:4px 10px;border-radius:999px;white-space:nowrap;background:#e4eee2;color:#2b5528}
+.ad-pill.low{background:#f6ead0;color:#74540e}
+.ad-pill.out{background:#f5dfe0;color:#8a1f2b}
+.ad-pill.draft{background:var(--paper-2);color:var(--ink-soft)}
+.ad-empty{padding:30px;text-align:center;color:var(--ink-soft)}
+.ad-ed-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px 20px;flex-wrap:wrap;margin-bottom:22px}
+.ad-ed-head .tlink{flex-basis:100%;width:fit-content;max-width:max-content}
+.ad-ed-head h1{flex:1 1 320px;min-width:0}
+.ad-ed-actions,.ad-ed-bottom{display:flex;gap:10px}
+.ad-ed-bottom{justify-content:flex-end;margin-top:20px}
+.ad-ed{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:20px;align-items:start}
+.ad-col{display:grid;gap:20px;min-width:0}
+.ad-card{display:grid;gap:14px;min-width:0;padding:22px;background:#fff;border:1px solid var(--line)}
+.ad-card h2{font-size:1.5rem}
+.ad-card h3{margin-top:10px;font-family:var(--text);font-size:.7rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase}
+.ad-field{display:grid;gap:6px}
+.ad-field>span{font-size:.84rem;font-weight:500}
+.ad-field small,.ad-note{font-size:.8rem;color:var(--ink-soft);line-height:1.45}
+.ad-check{display:flex;gap:10px;align-items:center;font-size:.9rem;cursor:pointer}
+.ad-check input{width:18px;height:18px;accent-color:var(--ink)}
+.ad-seg{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--ink)}
+.ad-seg button{min-height:42px;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase}
+.ad-seg button[aria-checked="true"]{background:var(--ink);color:var(--on-ink)}
+.ad-photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:12px}
+.ad-photos figure{position:relative;aspect-ratio:4/5;background:var(--paper-2)}
+.ad-photos figure img{width:100%;height:100%;object-fit:cover}
+.ad-main-tag{position:absolute;left:6px;top:6px;padding:3px 7px;background:var(--ink);color:var(--on-ink);font-size:.58rem;letter-spacing:.14em;text-transform:uppercase}
+.ad-photos figcaption{position:absolute;right:6px;bottom:6px;display:flex;gap:4px}
+.ad-photos figcaption button{width:30px;height:30px;background:rgba(255,255,255,.94);font-size:1.05rem;line-height:1}
+.ad-photos figcaption button:disabled{opacity:.35;cursor:default}
+.ad-photos .ad-note{grid-column:1/-1}
+.ad-upload{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;aspect-ratio:4/5;padding:10px;border:1px dashed rgba(14,26,46,.35);text-align:center;font-size:.86rem;cursor:pointer;transition:background .2s}
+.ad-upload:hover{background:var(--paper)}
+.ad-upload input{position:absolute;width:1px;height:1px;opacity:0}
+.ad-upload:focus-within{outline:2px solid var(--gold);outline-offset:2px}
+.ad-upload small{font-size:.7rem;color:var(--ink-soft)}
+.ad-chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ad-chip{display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:0 12px;border:1px solid var(--line);background:#fff;font-size:.82rem}
+.ad-chip:hover{border-color:var(--ink)}
+.ad-chip i{width:14px;height:14px;border-radius:50%;border:1px solid rgba(0,0,0,.15)}
+.ad-tchip{display:inline-flex;align-items:center;gap:2px;min-height:34px;padding:0 2px 0 12px;background:var(--ink);color:var(--on-ink);font-size:.85rem}
+.ad-tchip button{width:28px;height:30px;color:var(--on-ink-soft)}
+.ad-color{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:8px;align-items:center}
+.ad-color input[type=color]{width:44px;height:44px;padding:3px;border:1px solid var(--line);background:#fff}
+.ad-color>button,.ad-catrow button{width:44px;height:44px;border:1px solid var(--line);font-size:1.1rem}
+.ad-catrow button:disabled{opacity:.3;cursor:default}
+.ad-inline{display:flex;gap:8px}
+.ad-inline input{flex:1;min-width:0}
+.ad-inline .btn{white-space:nowrap}
+.ad-grid-wrap{overflow-x:auto;border:1px solid var(--line)}
+.ad-grid{width:100%;border-collapse:collapse;font-size:.85rem}
+.ad-grid th,.ad-grid td{padding:6px;border-bottom:1px solid var(--line);text-align:center}
+.ad-grid tr:last-child>*{border-bottom:0}
+.ad-grid thead th{background:var(--paper);font-size:.76rem;font-weight:600}
+.ad-grid tbody th{padding-left:14px;text-align:left;font-weight:500;white-space:nowrap}
+.ad-root .ad-grid input{width:64px!important;min-height:38px!important;padding:6px!important;text-align:center}
+.ad-tot{font-weight:600;font-variant-numeric:tabular-nums}
+.ad-grid-tools{display:flex;gap:18px;flex-wrap:wrap;align-items:center;font-size:.88rem}
+.ad-grid-tools .tlink{font-size:.62rem;padding-bottom:3px}
+.ad-danger{display:flex;flex-wrap:wrap;gap:10px}
+.ad-danger .btn{flex:1 1 auto}
+.ad-del{background:#7a1c26}
+.ad-catrow{display:grid;grid-template-columns:minmax(0,1fr) auto 44px 44px 44px;gap:8px;align-items:center}
+@media (max-width:900px){.ad-ed{grid-template-columns:minmax(0,1fr)}.ad-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){
+  .ad-top{gap:10px 16px;position:static}.ad-tabs{order:3;width:100%}.ad-top-actions{margin-left:0;width:100%;gap:8px}.ad-top-actions .btn{flex:1;padding:0 10px;letter-spacing:.14em}.ad-ok{display:none}
+  .ad-row{grid-template-columns:48px minmax(0,1fr) auto;gap:12px;padding:10px 12px}.ad-row img,.ad-noimg{width:48px;height:60px}.ad-row-price{display:none}
+  .ad-filters input,.ad-filters select{flex:1 1 100%}
+  .ad-catrow{grid-template-columns:minmax(0,1fr) 44px 44px 44px}.ad-catrow .muted{display:none}
+  .ad-card{padding:18px}.ad-ed-actions{display:none}.ad-ed-bottom{position:sticky;bottom:0;margin:0 calc(-1*var(--gut-l)) 0 calc(-1*var(--gut-r));padding:12px var(--gut-r) calc(12px + env(safe-area-inset-bottom,0px)) var(--gut-l);background:var(--paper);border-top:1px solid var(--line)}.ad-ed-bottom .btn{flex:1}
+}
+.ad-pw{display:grid;gap:10px;width:min(340px,100%);text-align:left;margin-top:6px}
+.ad-pw label{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--on-ink-soft)}
+.ad-root .ad-pw input{background:rgba(246,245,241,.06);border-color:rgba(246,245,241,.35);color:var(--on-ink)}
+.ad-pw-err{min-height:1.4em;font-size:.88rem;color:#f0b8bd}
+.ad-pw .ad-login-actions{justify-content:flex-start}
+.ad-pw .btn:disabled{opacity:.6}
+.ad-narrow{max-width:640px}
+.ad-test{color:var(--ink);border-bottom:1px solid currentColor;margin-left:6px}
+
+
+/* Cabecera: wordmark centrado */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:var(--paper);border-bottom:1px solid transparent;transition:border-color .3s}
+header.scrolled{border-color:var(--line)}
+.bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:var(--head-h)}
+.nav-l,.nav-r{display:flex;gap:clamp(14px,1.6vw,26px);align-items:center}
+@media(max-width:1180px){.nav-l a,.nav-r a,.nav-r button{letter-spacing:.12em}}
+.nav-r{justify-content:flex-end}
+.nav-l a,.nav-r a,.nav-r button{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;font-weight:500}
+.nav-l a{position:relative}
+.nav-l a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+.nav-l a:hover::after{transform:scaleX(1)}
+.wordmark{display:flex;flex-direction:column;align-items:center;line-height:1}
+.wordmark b{font-family:var(--display);font-weight:500;font-size:1.55rem;letter-spacing:.34em;padding-left:.34em}
+.wordmark small{display:flex;align-items:center;gap:10px;font-size:.55rem;letter-spacing:.42em;padding-left:.42em;text-transform:uppercase;color:var(--ink-soft);margin-top:6px}
+.wordmark small::before,.wordmark small::after{content:"";width:22px;height:1px;background:var(--line)}
+.bag-btn{display:inline-flex;align-items:center;gap:8px}
+.bag-count{min-width:20px;height:20px;border-radius:10px;background:var(--ink);color:var(--on-ink);font-size:.65rem;display:inline-grid;place-items:center;letter-spacing:0;padding:0 5px}
+.menu-btn{display:none;width:40px;height:40px;place-items:center}
+.menu-btn i{display:block;width:20px;height:1px;background:var(--ink);box-shadow:0 6px 0 var(--ink)}
+@media(max-width:900px){
+  .nav-l{display:none}.menu-btn{display:grid}
+  .nav-r .hide-sm{display:none}
+  .wordmark b{font-size:1.2rem;letter-spacing:.26em;padding-left:.26em}
+  .wordmark small{font-size:.5rem}
+}
+.drawer-nav{display:flex;flex-direction:column;gap:6px;padding-block:24px}
+.drawer-nav a{font-family:var(--display);font-size:2rem;line-height:1.3}
+
+/* Hero editorial: dos fotos a sangre */
+.hero{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--paper)}
+.hero figure{position:relative;overflow:hidden;aspect-ratio:4/5;max-height:calc(100svh - 34px - var(--head-h));max-width:100%;width:100%}
+.hero figure img{width:100%;height:100%;object-fit:cover;transform:scale(1.06);animation:settle 2.4s var(--ease) forwards}
+.hero figure:nth-child(2) img{animation-delay:.15s}
+@keyframes settle{to{transform:none}}
+.hero-copy{position:absolute;left:0;right:0;bottom:0;padding-block:clamp(28px,5vw,64px);color:var(--on-ink);background:linear-gradient(to top,rgba(8,14,26,.62),rgba(8,14,26,0));pointer-events:none}
+.hero-copy .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.hero-copy h1{font-size:clamp(2.8rem,7.4vw,6.8rem);max-width:12ch}
+.hero-copy .label{color:var(--on-ink-soft);display:block;margin-bottom:14px}
+.hero-actions{display:flex;gap:28px;pointer-events:auto;padding-bottom:10px}
+.hero-actions .tlink{color:var(--on-ink)}
+@media(max-width:760px){
+  .hero{grid-template-columns:1fr}
+  .hero figure:nth-child(2){display:none}
+  .hero figure{aspect-ratio:3/4}
+  .hero-actions{gap:22px}
+}
+@media(prefers-reduced-motion:reduce){.hero figure img{animation:none;transform:none}}
+
+/* Manifiesto */
+.manifest .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(32px,6vw,100px);align-items:start}
+.manifest .wrap > *{min-width:0}
+.manifest p.big{font-family:var(--display);font-size:clamp(1.7rem,3vw,2.6rem);line-height:1.2}
+.manifest p.big em{font-style:italic;color:var(--gold)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:44px;border-top:1px solid var(--line);padding-top:24px}
+.facts b{display:block;font-family:var(--display);font-size:1.7rem;font-weight:500}
+.facts span{font-size:.85rem;color:var(--ink-soft)}
+@media(max-width:860px){.manifest .wrap{grid-template-columns:1fr}.facts{grid-template-columns:1fr}}
+
+/* Categorías en tiras */
+.cats-strip{padding-top:0}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.tile{position:relative;overflow:hidden;aspect-ratio:3/4;max-width:100%;color:var(--on-ink);text-align:left}
+.tile img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.tile:hover img{transform:scale(1.05)}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(8,14,26,.55),rgba(8,14,26,0) 45%)}
+.tile span{position:absolute;left:20px;right:20px;bottom:18px;z-index:1;display:flex;justify-content:space-between;align-items:baseline}
+.tile b{font-family:var(--display);font-weight:400;font-size:clamp(1.6rem,2.4vw,2.2rem)}
+.tile i{font-style:normal;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase}
+@media(max-width:860px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Tienda */
+.shop-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:28px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:36px}
+.chip{height:36px;padding:0 16px;border:1px solid var(--line);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;transition:all .25s}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--on-ink);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 20px}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:680px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 12px}}
+.card{display:flex;flex-direction:column;gap:10px;min-width:0;text-align:left}
+.card-media,.tile{display:block;width:100%}
+.card-media{position:relative;aspect-ratio:3/4;max-width:100%;overflow:hidden;background:var(--paper-2)}
+.card-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .6s,transform 1s var(--ease)}
+.card-media img.alt{opacity:0}
+.card:hover .card-media img.alt{opacity:1}
+.card:hover .card-media img{transform:scale(1.03)}
+.card-media .ph{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:10px;font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft)}
+.card-media .ph img{position:static;width:54px;height:auto;opacity:.5}
+.quick{position:absolute;left:10px;right:10px;bottom:10px;background:var(--paper);color:var(--ink);height:40px;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;font-weight:500;opacity:0;transform:translateY(8px);transition:all .35s var(--ease)}
+.card:hover .quick,.card:focus-within .quick{opacity:1;transform:none}
+@media(hover:none){.quick{display:none}}
+.tag{position:absolute;left:10px;top:10px;font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;background:var(--paper);padding:4px 8px;color:var(--ink-soft)}
+.card h3{font-family:var(--text);font-size:.92rem;font-weight:500;line-height:1.3}
+.card .meta{display:flex;justify-content:space-between;gap:10px;font-size:.84rem;color:var(--ink-soft)}
+.card .price{color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* Lookbook */
+.look{background:var(--paper-2)}
+.look .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
+.look-photo{position:relative;aspect-ratio:4/5;max-width:100%;overflow:hidden}
+.look-photo img{width:100%;height:100%;object-fit:cover;object-position:62% 30%}
+.spot{position:absolute;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;background:var(--paper);display:grid;place-items:center;box-shadow:0 0 0 6px rgba(246,245,241,.3)}
+.spot::before{content:"+";font-size:1rem;line-height:1;color:var(--ink)}
+.spot span{position:absolute;left:36px;top:50%;transform:translateY(-50%);white-space:nowrap;background:var(--paper);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;padding:7px 10px;opacity:0;transition:opacity .3s;pointer-events:none}
+.spot:hover span,.spot:focus-visible span{opacity:1}
+.look-list{list-style:none;margin:28px 0 36px;border-top:1px solid var(--line)}
+.look-list button{width:100%;display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:18px 0;border-bottom:1px solid var(--line);text-align:left;transition:padding .3s var(--ease)}
+.look-list button:hover{padding-left:8px}
+.look-list b{font-family:var(--display);font-weight:400;font-size:1.5rem}
+.look-list small{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft)}
+@media(max-width:860px){.look .wrap{grid-template-columns:1fr}}
+
+/* Colección privada (video) */
+.private{position:relative;color:var(--on-ink);background:var(--ink);overflow:hidden;padding-block:0}
+.private video{width:100%;height:clamp(420px,70vh,720px);object-fit:cover;opacity:.62}
+.private .over{position:absolute;inset:0;display:flex;align-items:flex-end;padding-block:clamp(36px,6vw,80px)}
+.private h2{font-size:clamp(2.6rem,6vw,5.2rem);margin:14px 0 16px}
+.private p{color:var(--on-ink-soft);max-width:46ch;margin-bottom:28px}
+.private .btn{background:var(--on-ink);color:var(--ink)}
+.private .label{color:var(--on-ink-soft)}
+
+/* Servicios */
+.services-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:48px}
+.services{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.service{display:flex;flex-direction:column;gap:14px;min-width:0}
+.service figure{aspect-ratio:4/5;max-width:100%;overflow:hidden;background:var(--paper-2)}
+.service figure img{width:100%;height:100%;object-fit:cover}
+.service h3{font-size:1.9rem}
+.service p{color:var(--ink-soft);font-size:.92rem}
+@media(max-width:860px){.services{grid-template-columns:1fr}}
+
+/* Torneo */
+.tour{border-top:1px solid var(--line)}
+.tour .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
+.tour figure{aspect-ratio:1/1;max-width:100%;overflow:hidden}
+.tour figure img{width:100%;height:100%;object-fit:cover}
+.steps{list-style:none;margin:28px 0 36px;display:grid;gap:0;border-top:1px solid var(--line)}
+.steps li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.steps .when{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:500;padding-top:3px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+@media(max-width:860px){.tour .wrap{grid-template-columns:1fr}}
+
+/* Cita */
+.appt{background:var(--ink);color:var(--on-ink);text-align:center}
+video::-webkit-media-controls,video::-webkit-media-controls-start-playback-button,video::-webkit-media-controls-panel{display:none!important;-webkit-appearance:none;opacity:0}
+.appt img{height:auto;width:64px;margin:0 auto 22px;opacity:.9}
+.appt h2{margin:14px auto 18px;max-width:16ch}
+.appt p{color:var(--on-ink-soft);max-width:48ch;margin:0 auto 32px}
+.appt .label{color:var(--on-ink-soft)}
+.appt .ctas{justify-content:center}
+.appt .btn{background:var(--on-ink);color:var(--ink)}
+.appt .btn-ghost{background:transparent;color:var(--on-ink);border-color:var(--on-ink-soft)}
+
+/* Pie con wordmark gigante */
+footer{padding-top:clamp(56px,8vw,96px);overflow:hidden}
+.foot{display:grid;grid-template-columns:1.4fr repeat(3,minmax(0,1fr));gap:32px;padding-bottom:48px}
+.foot h4{font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;font-weight:500;margin-bottom:14px}
+.foot ul{list-style:none;display:grid;gap:8px;font-size:.9rem;color:var(--ink-soft)}
+.foot ul a:hover{color:var(--ink)}
+.foot p{color:var(--ink-soft);font-size:.9rem;max-width:34ch}
+@media(max-width:860px){.foot{grid-template-columns:1fr 1fr}.foot > div:first-child{grid-column:1/-1}}
+.giant{font-family:var(--display);font-weight:500;font-size:clamp(2.4rem,12.5vw,13rem);letter-spacing:.06em;line-height:.8;text-align:center;white-space:nowrap;color:var(--ink);padding-top:8px}
+.legal{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-block:18px;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
+
+/* Panel lateral: ficha y bolsa */
+.scrim{position:fixed;inset:0;z-index:90;background:rgba(8,14,26,.45);opacity:0;pointer-events:none;transition:opacity .35s}
+.scrim.on{opacity:1;pointer-events:auto}
+.panel{position:fixed;top:0;right:0;bottom:0;z-index:100;width:min(520px,100%);background:var(--paper);transform:translateX(100%);transition:transform .5s var(--ease);display:flex;flex-direction:column;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);padding-right:env(safe-area-inset-right,0px)}
+.panel.on{transform:none}
+.panel-head{display:flex;justify-content:space-between;align-items:center;height:var(--head-h);padding-inline:24px;border-bottom:1px solid var(--line);flex:none}
+.panel-x{width:40px;height:40px;font-size:1.6rem;line-height:1}
+.panel-body{overflow:auto;padding:24px;display:flex;flex-direction:column;gap:18px;flex:1}
+.pm-main{aspect-ratio:4/5;max-width:100%;background:var(--paper-2);overflow:hidden}
+.pm-main img{width:100%;height:100%;object-fit:cover}
+.pm-main img.ph{width:30%;height:auto;object-fit:contain;margin:auto;opacity:.6}
+.pm-thumbs{display:flex;gap:8px}
+.pm-thumbs button{width:60px;aspect-ratio:3/4;overflow:hidden;border:1px solid transparent}
+.pm-thumbs button[aria-current="true"]{border-color:var(--ink)}
+.pm-thumbs img{width:100%;height:100%;object-fit:cover}
+.pm-name{font-family:var(--display);font-size:2.2rem;line-height:1.05}
+.pm-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:.88rem}
+.sizes{display:flex;gap:8px;flex-wrap:wrap}
+.sizes button{min-width:48px;height:44px;border:1px solid var(--line);font-size:.85rem}
+.sizes button[aria-pressed="true"]{background:var(--ink);color:var(--on-ink);border-color:var(--ink)}
+.specs{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 20px;font-size:.88rem;border-top:1px solid var(--line);padding-top:16px}
+.specs dt{color:var(--ink-soft)}
+.panel-foot{padding:16px 24px 20px;border-top:1px solid var(--line);display:grid;gap:10px;flex:none}
+.panel-foot .btn{width:100%}
+.panel-foot small{text-align:center;color:var(--ink-soft);font-size:.78rem}
+.bag-item{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:14px;align-items:center;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.bag-item .th{aspect-ratio:3/4;background:var(--paper-2);overflow:hidden}
+.bag-item .th img{width:100%;height:100%;object-fit:cover}
+.bag-item b{font-weight:500;font-size:.92rem;display:block}
+.bag-item span{font-size:.8rem;color:var(--ink-soft)}
+.bag-item button{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);text-decoration:underline}
+.empty{color:var(--ink-soft);padding:24px 0}
+
+/* Botón WhatsApp flotante */
+.wa{position:fixed;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:60;width:52px;height:52px;border-radius:50%;background:var(--ink);display:grid;place-items:center;box-shadow:0 10px 30px rgba(14,26,46,.25)}
+.wa svg{width:24px;height:24px;fill:var(--on-ink)}
+
+/* Intro con el video del logo */
+.intro{position:fixed;inset:0;z-index:200;background:#070d18;display:grid;place-items:center;transition:opacity .9s var(--ease),visibility .9s}
+.intro.out{opacity:0;visibility:hidden}
+.intro video{width:100%;height:100%;object-fit:cover}
+@media(max-aspect-ratio:1/1){.intro video{object-fit:contain}}
+.intro-skip{position:absolute;right:calc(20px + env(safe-area-inset-right,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));color:var(--on-ink);font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;border-bottom:1px solid var(--on-ink-soft);padding-bottom:4px}
+
+/* Logo sobre el wordmark */
+.wordmark .mark{width:auto;height:30px;margin-bottom:6px;transition:height .3s var(--ease),margin .3s}
+header.scrolled .wordmark .mark{height:0;margin-bottom:0}
+:root{--head-h:92px}
+header.scrolled{--head-h:64px}
+.bar{transition:height .3s var(--ease)}
+
+/* ===== Landing de Colección ===== */
+.col-hero{position:relative;overflow:hidden;padding-block:clamp(28px,4vw,56px) 36px;text-align:center}
+.col-copy{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center}
+.emblem3d{width:clamp(96px,11vw,150px);aspect-ratio:246/240;perspective:700px;margin-bottom:18px}
+.emblem3d{transition:transform .6s var(--ease)}
+.emblem3d .spin{position:relative;width:100%;height:100%;transform-style:preserve-3d;animation:sway3d 7s ease-in-out infinite}
+.emblem3d img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 10px 14px rgba(14,26,46,.22))}
+@keyframes sway3d{0%,100%{transform:rotateY(-18deg)}50%{transform:rotateY(18deg)}}
+.col-badge{display:inline-flex;align-items:center;gap:12px;min-height:38px;padding:0 4px;font-family:var(--display);font-style:italic;font-size:1.15rem;color:var(--ink)}
+.col-badge::before,.col-badge::after{content:"";width:34px;height:1px;background:var(--gold)}
+.col-title{font-size:clamp(2.6rem,6.4vw,5.8rem);margin-top:18px;display:flex;flex-direction:column;align-items:center}
+.col-title span{display:block}
+.col-sub{max-width:52ch;margin:18px auto 0;color:var(--ink-soft);font-size:1.05rem;line-height:1.55}
+.reel{position:relative;z-index:1;margin-top:clamp(12px,2vw,28px);cursor:grab;touch-action:pan-y;overflow:hidden;-webkit-user-select:none;user-select:none;height:440px}
+.reel.dragging{cursor:grabbing}
+.rcard{position:absolute;left:0;top:0;overflow:hidden;will-change:transform,clip-path;background:var(--paper-2);color:#fff;display:block}
+.rcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;opacity:0;transition:opacity .6s}
+.rcard img.ok{opacity:1}
+.rcard::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(8,14,26,.5),rgba(8,14,26,0) 40%);pointer-events:none}
+.rcard .rlab{position:absolute;left:12px;right:10px;bottom:12px;z-index:1;display:flex;align-items:center;gap:8px;font-size:.74rem;letter-spacing:.06em;text-align:left;line-height:1.2}
+.rcard .dot{flex:none;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.28);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:grid;place-items:center;font-size:1rem;line-height:1}
+.cta-wrap{position:relative;z-index:2;display:flex;justify-content:center;margin-top:18px}
+.col-ring{display:inline-grid;place-items:center;padding:7px;border:1.5px dashed var(--ink);border-radius:999px;transition:transform .3s var(--ease)}
+.col-ring:hover{transform:scale(1.03)}
+.col-ring .btn{border-radius:999px;min-height:58px;padding:0 34px}
+.note{position:absolute;z-index:3;font-family:var(--display);font-style:italic;font-weight:500;color:var(--gold);line-height:1;pointer-events:none}
+.note svg{position:absolute;fill:none;stroke:var(--gold);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.note path{stroke-dasharray:420;stroke-dashoffset:420;animation:draw 1.6s ease 1.5s forwards}
+.note span{display:block;animation:fadeIn .8s ease 1.3s both}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.note-a{right:max(24px,calc(50% - 640px));top:clamp(120px,15vw,220px);font-size:clamp(26px,2.4vw,34px);transform:rotate(12deg)}
+.note-a svg{left:-40px;top:66px;width:90px;height:150px}
+.note-b{right:calc(50% + 150px);top:-6px;font-size:26px;transform:rotate(-14deg);white-space:nowrap;text-align:right}
+.note-b svg{left:72px;top:40px;width:90px;height:46px}
+.doodle{position:absolute;left:max(20px,calc(50% - 470px));top:clamp(280px,26vw,360px);width:46px;z-index:2}
+.doodle svg{width:100%;fill:none;stroke:var(--gold);stroke-width:3;stroke-linecap:round}
+.doodle path{stroke-dasharray:60;stroke-dashoffset:60;animation:draw .8s ease 1.4s forwards}
+.col-hero .e1,.col-hero .e2,.col-hero .e3,.col-hero .e4,.col-hero .e5,.col-hero .e6,.col-hero .e7{animation:enter 1s var(--ease) both}
+.col-hero .e2{animation-name:pop;animation-delay:.15s}
+.col-hero .e3{animation-name:blurUp;animation-delay:.3s}
+.col-hero .e4{animation-name:blurUp;animation-delay:.45s}
+.col-hero .e5{animation-delay:.65s}
+.col-hero .e6{animation-delay:.85s}
+.col-hero .e7{animation-name:pop;animation-delay:1.05s}
+@keyframes enter{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
+@keyframes blurUp{from{opacity:0;transform:translateY(.4em);filter:blur(8px)}to{opacity:1;transform:none;filter:blur(0)}}
+@media(max-width:820px){
+  .note-a,.doodle{display:none}
+  .col-badge{font-size:1rem;text-align:center}
+  .col-badge::before,.col-badge::after{width:18px}
+  .rcard .rlab span:last-child{display:none}
+  .note-b{right:auto;left:50%;top:auto;bottom:calc(100% + 4px);transform:translateX(-50%) rotate(-6deg);text-align:center}
+  .note-b svg{display:none}
+  .cta-wrap{margin-top:52px}
+  .col-title{font-size:clamp(38px,10vw,56px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .col-hero [class*="e"],.note span{animation:none!important}
+  .note path,.doodle path{animation:none;stroke-dashoffset:0}
+  .emblem3d .spin{animation:none;transform:rotateY(-20deg)}
+}
+
+/* ===== Quiénes somos ===== */
+.ab-hero{padding-bottom:clamp(40px,6vw,80px)}
+.ab-split{padding-top:0}
+.ab-split .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
+.ab-split figure{aspect-ratio:4/5;max-width:100%;overflow:hidden}
+.ab-split figure img{width:100%;height:100%;object-fit:cover;object-position:62% 30%}
+.ab-split h2{margin:12px 0 20px}
+.ab-split p{margin-bottom:14px;max-width:48ch}
+.ab-method{background:var(--paper-2)}
+.ab-method h2{margin-top:12px}
+.ab-steps{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin-top:48px}
+.ab-steps li{border-top:1px solid var(--ink);padding-top:20px}
+.ab-steps .n{font-family:var(--display);font-size:2.6rem;color:var(--gold);line-height:1}
+.ab-steps h3{font-size:1.8rem;margin:12px 0 8px}
+.ab-do h2{margin:12px 0 40px}
+.ab-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.ab-grid a{display:flex;flex-direction:column;gap:10px;padding:28px 22px;background:var(--paper);min-width:0;transition:background .3s}
+.ab-grid a:hover{background:var(--paper-2)}
+.ab-grid b{font-family:var(--display);font-weight:400;font-size:1.6rem}
+.ab-grid span{font-size:.9rem}
+.ab-grid i{font-style:normal;margin-top:auto;padding-top:12px;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase}
+@media(max-width:860px){.ab-split .wrap,.ab-steps{grid-template-columns:1fr}.ab-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.ab-grid{grid-template-columns:1fr}}
+
+/* Hero final con el video del logo */
+.end-hero{position:relative;background:#070d18;color:var(--on-ink);padding-block:0;overflow:hidden}
+.end-hero video{width:100%;height:clamp(360px,80vh,820px);object-fit:cover}
+.end-copy{position:absolute;left:0;right:0;bottom:0;padding-block:24px}
+.end-copy .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;color:var(--on-ink-soft)}
+.end-copy .tlink{color:var(--on-ink)}
+/* Video del logo a la izquierda del manifiesto */
+.manifest-video{position:relative;aspect-ratio:4/5;max-width:100%;overflow:hidden;background:#070d18}
+.manifest-video video{width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.manifest-video figcaption{position:absolute;left:16px;bottom:14px;color:var(--on-ink-soft);font-size:.66rem;letter-spacing:.22em;text-transform:uppercase}
+
+/* Reloj minimalista */
+.clock-band{display:flex;flex-direction:column;align-items:center;gap:14px;padding-block:8px 40px}
+.clock{width:min(132px,36vw);aspect-ratio:1;border-radius:50%;border:1px solid var(--ink);position:relative}
+.clock .tick{position:absolute;left:50%;top:6px;width:1px;height:8px;margin-left:-.5px;background:var(--ink);transform-origin:50% calc(min(132px,36vw)/2 - 7px)}
+.clock .h,.clock .m,.clock .s{position:absolute;left:50%;bottom:50%;transform-origin:50% 100%;border-radius:1px}
+.clock .h{width:2px;height:26%;margin-left:-1px;background:var(--ink)}
+.clock .m{width:1px;height:38%;margin-left:-.5px;background:var(--ink)}
+.clock .s{width:1px;height:42%;margin-left:-.5px;background:var(--gold)}
+.clock::after{content:"";position:absolute;left:50%;top:50%;width:5px;height:5px;margin:-2.5px;border-radius:50%;background:var(--gold)}
+.clock-band small{font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+
+/* Aparición suave (visible por defecto) */
+.rise{animation:rise .9s var(--ease) both}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.rise{animation:none}html{scroll-behavior:auto}}
+
+/* ===== Conversión: confianza, destacados, escasez, toques grandes ===== */
+.trust{padding-block:0;border-bottom:1px solid var(--line);background:var(--paper)}
+.trust-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.trust-row div{padding:22px 18px;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:4px;min-width:0}
+.trust-row div:first-child{border-left:0;padding-left:0}
+.trust-row b{font-family:var(--display);font-weight:500;font-size:1.25rem;line-height:1.1}
+.trust-row span{font-size:.84rem;color:var(--ink-soft)}
+@media(max-width:860px){.trust-row{grid-template-columns:1fr 1fr}.trust-row div{padding:16px 12px}.trust-row div:nth-child(3){border-left:0;padding-left:0}.trust-row div:nth-child(n+3){border-top:1px solid var(--line)}}
+.featured{padding-top:clamp(48px,7vw,96px)}
+.cuotas{display:block;font-size:.8rem;color:var(--ink-soft);margin-top:2px}
+.card .meta{align-items:flex-start}
+.card .price-box{text-align:right;white-space:nowrap}
+.badge{position:absolute;left:10px;top:10px;z-index:2;font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;background:var(--ink);color:var(--on-ink);padding:5px 9px}
+.shop-cta{display:inline-flex;align-items:center;min-height:40px;padding:0 18px;background:var(--ink);color:var(--on-ink)!important}
+.pm-price{font-family:var(--display);font-size:1.9rem;line-height:1}
+.pm-cuotas{font-size:.9rem;color:var(--ink-soft)}
+.pm-pay{display:grid;gap:4px;padding:14px 16px;border:1px solid var(--line);background:var(--paper-2)}
+.pm-scarce{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:500}
+@media(max-width:760px){
+  .chip{height:44px}
+  .tlink{padding-block:12px}
+  .foot ul a{display:inline-block;padding:10px 0}
+  .intro-skip{padding:14px 6px}
+  .nav-r a,.nav-r button,.menu-btn{min-height:44px;min-width:44px}
+  .look-list button{padding-block:16px}
+  .sizes button{min-width:52px;height:48px}
+  .spot{width:40px;height:40px;margin:-20px 0 0 -20px}
+}
+/* La marca del golf: tarjeta de video en 3D */
+.golf3d{position:relative;background:var(--ink);color:var(--on-ink);overflow:hidden}
+.g-bigword{position:absolute;right:-6%;top:52%;translate:0 -50%;font-family:var(--display);font-weight:500;font-size:clamp(8rem,24vw,22rem);letter-spacing:.08em;line-height:1;color:transparent;-webkit-text-stroke:1px rgba(216,181,106,.13);pointer-events:none;white-space:nowrap;will-change:transform}
+@media(max-width:860px){.g-bigword{right:auto;left:50%;top:38%;translate:-50% -50%}}
+/* Menú: en una línea; debajo de 1180px pasa al menú hamburguesa */
+.nav-l a{white-space:nowrap}
+.bar{column-gap:28px}
+@media(max-width:1100px){.nav-l{display:none}.menu-btn{display:grid}}
+.g-grid{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,100px);align-items:center}
+.g-copy{min-width:0}
+.g-copy .label{color:var(--on-ink-soft)}
+.g-copy h2{margin:14px 0 18px;color:var(--on-ink)}
+.g-copy h2 em{color:#d8b56a}
+.g-copy p{color:var(--on-ink-soft);max-width:44ch}
+.g-points{list-style:none;margin:28px 0 34px;border-top:1px solid rgba(246,245,241,.16)}
+.g-points li{display:grid;grid-template-columns:170px minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid rgba(246,245,241,.16)}
+.g-points b{font-family:var(--display);font-weight:500;font-size:1.25rem;color:#d8b56a;line-height:1.2}
+.g-points span{color:var(--on-ink-soft);font-size:.92rem}
+.g-ctas{display:flex;align-items:center;gap:28px;flex-wrap:wrap}
+.g-btn{background:var(--on-ink);color:var(--ink)}
+.golf3d .tlink{color:var(--on-ink)}
+.g-stage{perspective:1400px;display:flex;justify-content:center;padding:30px 40px}
+.g-card{position:relative;width:min(360px,70vw);aspect-ratio:3/5;max-width:100%;transform-style:preserve-3d;transform:rotateY(var(--ry,-14deg)) rotateX(var(--rx,4deg));will-change:transform}
+.g-media{position:absolute;inset:0;overflow:hidden;background:#1b2416;box-shadow:0 40px 80px rgba(0,0,0,.5)}
+.g-media video{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.g-frame{position:absolute;inset:-20px;border:1px solid rgba(216,181,106,.6);transform:translateZ(-70px);pointer-events:none}
+.g-emblem{position:absolute;right:14px;top:12px;width:62px;height:auto;transform:translateZ(55px);filter:drop-shadow(0 6px 10px rgba(0,0,0,.55));pointer-events:none}
+.g-tag{position:absolute;z-index:2;display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:44px;padding:10px 16px;background:rgba(246,245,241,.96);color:var(--ink);font-family:var(--display);font-size:1.15rem;line-height:1.1;text-align:left;box-shadow:0 16px 34px rgba(0,0,0,.35);transition:background .3s}
+.g-tag:hover{background:#fff}
+.g-tag small{font-family:var(--text);font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft)}
+.g-tag::after{content:"+";position:absolute;right:-11px;top:-11px;width:24px;height:24px;border-radius:50%;background:#d8b56a;color:var(--ink);font-family:var(--text);font-size:.95rem;line-height:1;display:grid;place-items:center}
+.g-tag-a{left:-40px;top:20%;transform:translateZ(80px)}
+.g-tag-b{right:-36px;top:60%;transform:translateZ(100px)}
+@media(max-width:860px){
+  .g-grid{grid-template-columns:1fr}
+  .g-stage{order:-1;padding:20px 28px 10px}
+  .g-card{width:min(280px,66vw)}
+  .g-tag-a{left:-24px}.g-tag-b{right:-22px}
+  .g-points li{grid-template-columns:1fr;gap:2px}
+}
+
+/* Hero con el video del logo girando */
+/* Hero: el logo queda quieto, gira con el scroll y se funde en degradé hacia las prendas */
+.hs{position:relative;padding:0;background:#030a16;color:var(--on-ink)}
+.hs-stick{position:relative;background:#030a16}
+.hs-logo{position:relative;background:#030a16;pointer-events:none}
+.hs-media{width:100%;max-width:1600px;aspect-ratio:16/9;max-height:calc(100svh - 34px - var(--head-h) - 170px);margin-inline:auto;background:#030a16 url(assets/hero-seq2/d00.webp) center/contain no-repeat;transform-origin:50% 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent),linear-gradient(#000 97.5%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent),linear-gradient(#000 97.5%,transparent);mask-composite:intersect}
+.hs-media canvas{display:block;width:100%;height:100%}
+.hs-copy a{pointer-events:auto}
+.hs-hint{display:none}
+.hs-garm{position:relative;display:grid;grid-template-columns:1fr;grid-template-rows:minmax(0,1fr);gap:4px;height:calc(100svh - 64px);min-height:520px;background:#030a16}
+.hs-fig{position:relative;margin:0;overflow:hidden;min-height:0}
+.hs-fig img{display:block;width:100%;height:100%;object-fit:cover}
+.hs-garm-copy{position:absolute;left:0;right:0;bottom:0;padding-block:clamp(56px,7vw,96px) clamp(24px,3.4vw,44px);color:var(--on-ink);background:linear-gradient(to top,rgba(3,10,22,.86),rgba(3,10,22,.5) 55%,rgba(3,10,22,0))}
+.hs-fig picture{display:block;width:100%;height:100%}
+.hs-fig::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(3,10,22,.35),rgba(3,10,22,0) 18%);pointer-events:none}
+.hs-garm-copy .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.hs-garm-copy .label{color:var(--on-ink-soft);display:block;margin-bottom:14px}
+.hs-garm-copy h2{font-size:clamp(1.9rem,3.3vw,3.4rem);line-height:1.05;color:var(--on-ink);max-width:16ch;margin:0}
+.hs-garm-copy h2 em{color:#d8b56a}
+.hs-garm-copy .hero-actions{align-items:center}
+.hs-garm-copy .hero-actions .btn{white-space:nowrap}
+@media(max-width:420px){.hs-garm-copy .hero-actions{gap:14px 20px}.hs-garm-copy .hero-actions .tlink{font-size:.68rem}}
+.hs-js{height:230vh;height:230svh}
+.hs-js .hs-stick{position:sticky;top:calc(64px + env(safe-area-inset-top,0px));height:calc(100vh - 64px);height:calc(100svh - 64px);overflow:hidden}
+.hs-js .hs-logo{position:absolute;inset:0;z-index:2}
+.hs-js .hs-media{will-change:transform}
+.hs-js .hs-garm{position:absolute;inset:0;z-index:1;height:auto;min-height:0;visibility:hidden;pointer-events:none}
+.hs-js.is-open .hs-garm{pointer-events:auto}
+.hs-js .hs-garm-copy{opacity:0;visibility:hidden}
+.hs-js .hs-fig img{transform:scale(1.08);will-change:transform}
+.hs-js .hs-hint{position:absolute;right:clamp(16px,3vw,44px);bottom:clamp(84px,13svh,130px);display:flex;flex-direction:column;align-items:center;gap:12px;color:var(--on-ink-soft);font-size:.66rem;letter-spacing:.26em;text-transform:uppercase}
+.hs-hint span{writing-mode:vertical-rl}
+.hs-hint i{display:block;width:1px;height:46px;background:linear-gradient(#d8b56a,rgba(216,181,106,0));transform-origin:50% 0;animation:hsline 2.2s var(--ease) infinite}
+@media(prefers-reduced-motion:reduce){.hs-hint i{animation:none}}
+@keyframes hsline{0%{transform:scaleY(0);opacity:1}60%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
+@media(max-width:760px){
+  .hs-media{max-height:none;background-image:url(assets/hero-seq2/m00.webp);-webkit-mask-image:linear-gradient(#000 97.5%,transparent);mask-image:linear-gradient(#000 97.5%,transparent)}
+  .hs-garm{grid-template-columns:1fr}
+  .hs-fig img{object-position:50% 40%}
+  .hs-garm-copy .label{display:none}
+}
+.hv-copy{text-align:center;padding-block:clamp(14px,2.4vw,28px) clamp(36px,5vw,60px)}
+.hv-copy .label{color:var(--on-ink-soft);display:block;margin-bottom:12px}
+.hv-copy h1{font-size:clamp(2.4rem,5.4vw,4.8rem);color:var(--on-ink)}
+.hv-copy h1 em{color:#d8b56a}
+.hv-actions{display:flex;justify-content:center;align-items:center;gap:28px;flex-wrap:wrap;margin-top:24px}
+.hv-btn{background:var(--on-ink);color:var(--ink)}
+.hv-actions .tlink{color:var(--on-ink)}
+@media(max-width:760px){.hv-actions{gap:18px}}
+@media(max-width:480px){
+  .shop-cta{padding:0 10px;font-size:.6rem;letter-spacing:.1em;min-height:40px}
+  .wordmark b{font-size:1.05rem;letter-spacing:.2em;padding-left:.2em}
+}
+</style>
+
+<div class="notice xmas" aria-live="polite">
+  <span class="on"><b>Felices Fiestas</b> · Regalá Casa Woden</span>
+  <span>3 cuotas sin interés</span>
+  <span>Envíos a todo el país</span>
+  <span>Showroom privado en Bahía Blanca, con cita previa</span>
+</div>
+
+<header id="top">
+  <div class="wrap bar">
+    <nav class="nav-l" aria-label="Principal">
+      <a href="#coleccion">Colección</a>
+      <a href="#lookbook">Lookbook</a>
+      <a href="#privada">Colección privada</a>
+      <a href="#nosotros">Quiénes somos</a>
+    </nav>
+    <button class="menu-btn" type="button" id="menuBtn" aria-label="Abrir menú"><i></i></button>
+    <a href="#top" class="wordmark" aria-label="Casa Woden, inicio"><img class="mark" src="assets/img/emblema-transparente.webp" alt="" width="246" height="240"><b>CASA WODEN</b><small>Argentina</small></a>
+    <div class="nav-r">
+      <a href="#cita" class="hide-sm">Sesión privada</a>
+      <a href="#tienda" class="shop-cta">Comprar</a>
+    </div>
+  </div>
+</header>
+
+<main id="home">
+  <section class="hs" aria-label="Casa Woden">
+    <script>document.currentScript.parentNode.classList.add("hs-js")</script>
+    <div class="hs-stick">
+      <div class="hs-logo">
+        <div class="hs-media"><canvas role="img" aria-label="Logo de Casa Woden"></canvas></div>
+        <div class="hv-copy hs-copy">
+          <div class="wrap">
+            <span class="label">Primavera · Verano 2027</span>
+            <h1>Presencia, <em>curada</em>.</h1>
+            <div class="hv-actions">
+              <a class="btn hv-btn" href="#coleccion">Ver la colección</a>
+              <a class="tlink" href="#cita">Agendar sesión</a>
+            </div>
+          </div>
+        </div>
+        <div class="hs-hint" aria-hidden="true"><span>Deslizá</span><i></i></div>
+      </div>
+      <div class="hs-garm">
+        <figure class="hs-fig">
+          <picture>
+            <source media="(max-width:760px)" srcset="assets/img/golf-hero-m.webp">
+            <img src="assets/img/golf-hero-d.webp" alt="Logo dorado de Casa Woden Golf sobre una cancha de golf al amanecer, con un roble, la bandera y un búnker" decoding="async">
+          </picture>
+        </figure>
+        <div class="hs-garm-copy">
+          <div class="wrap">
+            <div>
+              <span class="label">Casa Woden Golf</span>
+              <h2>Elegancia clásica, <em>golf moderno</em>.</h2>
+            </div>
+            <div class="hero-actions">
+              <a class="btn hv-btn" href="#coleccion">Comprar ahora</a>
+              <a class="tlink" href="#golf">Ver la línea golf <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="trust" aria-label="Por qué comprar en Casa Woden">
+    <div class="wrap trust-row">
+      <div><b>3 cuotas sin interés</b><span>Pagás con Mercado Pago en la tienda online.</span></div>
+      <div><b>Envíos a todo el país</b><span>Despachamos desde Bahía Blanca.</span></div>
+      <div><b>Cambios en 30 días</b><span>Si el talle no va, lo cambiamos.</span></div>
+      <div><b>Edición limitada</b><span>Pocas unidades por modelo, sin reposición.</span></div>
+    </div>
+  </section>
+
+  <section class="xmas-banner" aria-label="Felices Fiestas">
+    <div class="wrap"><a class="xb-link" href="#tienda" aria-label="Feliz Navidad. Ver la colección"><picture><source media="(max-width:700px)" srcset="assets/img/banner-navidad-m.webp"><img src="assets/img/banner-navidad.webp" alt="Feliz Navidad, Casa Woden" width="2000" height="667" loading="lazy" decoding="async"></picture></a></div>
+  </section>
+
+  <section class="featured" aria-label="Destacados">
+    <div class="wrap">
+      <div class="shop-head">
+        <div>
+          <span class="label muted">Destacados</span>
+          <h2>Lo más <em>elegido</em>.</h2>
+        </div>
+        <a class="tlink" href="#tienda">Ver las <span id="pieceCount">52</span> piezas <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="grid" id="homeGrid"></div>
+    </div>
+  </section>
+
+  <section class="manifest">
+    <div class="wrap">
+      <span class="label muted">Casa Woden · Bahía Blanca</span>
+      <div>
+        <p class="big">Indumentaria masculina clásica para quien no tiene tiempo de buscarla. Elegimos cada pieza, la llevamos a tu oficina y armamos el look con vos. <em>Elegancia clásica, golf moderno.</em></p>
+        <div class="facts">
+          <div><b>30 min</b><span>Una sesión de prueba en tu oficina o tu casa.</span></div>
+          <div><b>3 cuotas</b><span>Sin interés, con envío a todo el país.</span></div>
+          <div><b>Edición limitada</b><span>Pocos talles por modelo, sin reposición.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cats-strip" aria-label="Categorías">
+    <div class="tiles">
+      <button class="tile" type="button" data-go="polos"><img src="assets/img/polos-percha.webp" alt="" loading="lazy"><span><b>Polos</b><i>Ver</i></span></button>
+      <button class="tile" type="button" data-go="camisas"><img src="assets/img/camisa-mao.webp" alt="" loading="lazy" style="object-position:50% 20%"><span><b>Camisas</b><i>Ver</i></span></button>
+      <button class="tile" type="button" data-go="pantalones"><img src="assets/img/chino-beige.webp" alt="" loading="lazy"><span><b>Pantalones</b><i>Ver</i></span></button>
+      <button class="tile" type="button" data-go="sweaters"><img src="assets/tienda/sweater-irlandes-d3hnb-1.webp" alt="" loading="lazy"><span><b>Sweaters</b><i>Ver</i></span></button>
+    </div>
+  </section>
+
+
+  <section class="golf3d" id="golf" aria-label="Casa Woden Golf">
+    <div class="g-bigword" aria-hidden="true">GOLF</div>
+    <div class="wrap g-grid">
+      <div class="g-copy">
+        <span class="label">Casa Woden Golf</span>
+        <h2>La marca del <em>golf</em>.</h2>
+        <p>Ropa pensada para jugar 18 hoyos y seguir en el club house sin cambiarte. Elegancia clásica, golf moderno.</p>
+        <ul class="g-points">
+          <li><b>Polo Wotan</b><span>Punto de 60% algodón y 40% viscosa, con botones metalizados y puños en mangas y cintura.</span></li>
+          <li><b>Pantalones de vestir</b><span>Calce sastrero que sirve para el green y para la oficina.</span></li>
+          <li><b>Primera edición</b><span>La línea golf se presenta en el torneo de marzo de 2027.</span></li>
+        </ul>
+        <div class="g-ctas">
+          <a class="btn g-btn" href="#tienda" data-go="polos">Ver los polos</a>
+          <a class="tlink" href="#torneo">El torneo <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <div class="g-stage">
+        <div class="g-card" id="gCard">
+          <div class="g-frame" aria-hidden="true"></div>
+          <div class="g-media">
+            <video muted playsinline autoplay loop preload="metadata" poster="assets/img/golf-woden-poster.jpg" aria-label="Golfista con polo negro y pantalón gris en la cancha">
+              <source src="assets/video/golf-woden.webm" type="video/webm">
+              <source src="assets/video/golf-woden.mp4" type="video/mp4">
+            </video>
+          </div>
+          <img class="g-emblem" src="assets/img/emblema-transparente.webp" alt="" aria-hidden="true" width="246" height="240">
+          <button class="g-tag g-tag-a" type="button" data-open="polo-wotan-negro1"><small>Polo</small>Wotan Negro</button>
+          <button class="g-tag g-tag-b" type="button" data-open="pantalon-de-vestir-carpo-d2yx5"><small>Pantalón</small>Carpo</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="look" id="lookbook">
+    <div class="wrap">
+      <figure class="look-photo">
+        <img src="assets/img/lookbook-polo.webp" alt="Polo de punto negro, chino beige y reloj automático en una tarde de polo" loading="lazy">
+        <button class="spot" type="button" data-open="polo-wotan-negro1" style="left:76%;top:35%"><span>Polo Wotan Negro</span></button>
+        <button class="spot" type="button" data-open="pantalon-chino-de-lino" style="left:62%;top:62%"><span>Pantalón chino de lino</span></button>
+      </figure>
+      <div>
+        <span class="label muted">Lookbook</span>
+        <h2>Tarde de <em>polo</em>.</h2>
+        <p class="muted" style="max-width:44ch;margin-top:16px">Polo de punto oscuro, chino claro y cuero marrón. Tocá cada pieza para ver la ficha.</p>
+        <ul class="look-list">
+          <li><button type="button" data-open="polo-wotan-negro1"><b>Polo Wotan Negro</b><small>Polos</small></button></li>
+          <li><button type="button" data-open="pantalon-chino-de-lino"><b>Pantalón chino de lino</b><small>Pantalones</small></button></li>
+          <li><button type="button" data-open="polo-wotan-natural"><b>Polo Wotan Natural</b><small>Polos</small></button></li>
+        </ul>
+        <a class="btn" href="#tienda" data-go="polos">Ver todos los polos</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="private" id="privada" aria-label="Colección privada">
+    <video muted playsinline autoplay loop preload="metadata" poster="assets/img/bordado-golf-poster.webp" aria-hidden="true">
+      <source src="assets/video/bordado-golf.mp4" type="video/mp4">
+      <source src="assets/video/bordado-golf.webm" type="video/webm">
+    </video>
+    <div class="over">
+      <div class="wrap">
+        <span class="label">Próximamente · Edición limitada</span>
+        <h2>Colección <em>privada</em>.</h2>
+        <p>Polos de golf diseñados por Casa Woden, con el emblema bordado en hilo dorado. La ven primero quienes estén en la lista.</p>
+        <a class="btn" href="https://ig.me/m/CASAWODEN" target="_blank" rel="noopener">Sumarme por Instagram</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="servicios">
+    <div class="wrap">
+      <div class="services-head">
+        <div>
+          <span class="label muted">Servicios</span>
+          <h2>La tienda va <em>a vos</em>.</h2>
+        </div>
+        <a class="tlink" href="#cita">Agendar una sesión <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="services">
+        <article class="service">
+          <figure><img src="assets/img/showroom-rack.webp" alt="Percha con camisas y polos en el showroom" loading="lazy"></figure>
+          <h3>Sesión privada</h3>
+          <p>Una llamada corta, elegimos piezas a tu medida y las llevamos a tu oficina o tu casa. Probás, elegís y seguís con tu día.</p>
+        </article>
+        <article class="service">
+          <figure><img src="assets/img/polos-percha.webp" alt="Polos de piqué colgados" loading="lazy"></figure>
+          <h3>Empresas</h3>
+          <p>Showroom de un día en tu empresa, regalos ejecutivos y asesoría de imagen para equipos que representan a la compañía.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="tour" id="torneo">
+    <div class="wrap">
+      <figure><img src="assets/img/linea-golf.webp" alt="Emblema de golf de Casa Woden bordado en hilo dorado sobre piqué azul marino" loading="lazy"></figure>
+      <div>
+        <span class="label muted">Marzo 2027 · Primera edición</span>
+        <h2>Torneo de golf <em>Casa Woden</em>.</h2>
+        <p class="muted" style="margin-top:16px;max-width:46ch">Una jornada de golf y la presentación de los polos de la línea, con el emblema bordado.</p>
+        <ol class="steps">
+          <li><span class="when">Hoy</span><span>Pre-reserva de polos y lista de jugadores.</span></li>
+          <li><span class="when">Marzo</span><span>Torneo y presentación. Los inscriptos ven la línea primero.</span></li>
+          <li><span class="when">Después</span><span>Los polos se suman a la tienda.</span></li>
+        </ol>
+        <div class="ctas">
+          <a class="btn" href="https://ig.me/m/CASAWODEN" target="_blank" rel="noopener">Quiero jugar</a>
+          <a class="btn btn-ghost" href="https://ig.me/m/CASAWODEN" target="_blank" rel="noopener">Pre-reservar polo</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="appt" id="cita">
+    <div class="wrap">
+      <img src="assets/img/emblema-transparente.webp" alt="" width="246" height="240">
+      <span class="label">Showroom privado · Con cita previa</span>
+      <h2>Tu próxima sesión empieza con <em>un mensaje</em>.</h2>
+      <p>Atendemos en Bahía Blanca: en tu oficina, en tu casa o en el showroom.</p>
+      <div class="ctas">
+        <a class="btn" href="https://ig.me/m/CASAWODEN" target="_blank" rel="noopener">Escribinos por Instagram</a>
+        <a class="btn btn-ghost" href="https://woden2.mitiendanube.com/" target="_blank" rel="noopener">Ir a la tienda online</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="end-hero" aria-label="Casa Woden">
+    <video muted playsinline autoplay loop preload="metadata" poster="assets/img/intro-poster.jpg" aria-hidden="true"><source src="assets/video/logo-woden.mp4" type="video/mp4"></video>
+    <div class="end-copy">
+      <div class="wrap">
+        <span class="label">Elegancia clásica · Golf moderno</span>
+        <a class="tlink" href="#coleccion">Ver la colección <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<main id="coleccion" hidden>
+  <section class="col-hero" aria-label="Colección">
+    <div class="note note-a" aria-hidden="true">
+      <span>Nueva<br>temporada</span>
+      <svg viewBox="0 0 140 240"><path d="M40 10 C 120 40, 130 120, 60 225"/><path d="M44 208 L 60 226 L 78 210"/></svg>
+    </div>
+    <div class="wrap col-copy">
+      <div class="emblem3d e1" id="emblem3d" aria-hidden="true"><div class="spin" id="emblemSpin"></div></div>
+      <span class="col-badge e2">Primavera · Verano 2027 · Edición limitada</span>
+      <h1 class="col-title"><span class="e3">La colección,</span><span class="e4"><em>pieza por pieza</em>.</span></h1>
+      <p class="col-sub e5">Polos, camisas, sweaters, camperas y pantalones elegidos uno por uno, con pocos talles por modelo. Deslizá las piezas, tocá la que te guste y armá tu selección.</p>
+    </div>
+    <div class="reel e6" id="reel" aria-label="Piezas de la colección"></div>
+    <div class="cta-wrap e7">
+      <div class="note note-b" aria-hidden="true">
+        <span>3 cuotas<br>sin interés</span>
+        <svg viewBox="0 0 120 60"><path d="M6 40 C 40 52, 80 46, 108 24"/><path d="M92 20 L 110 22 L 104 40"/></svg>
+      </div>
+      <a class="col-ring" href="#tienda"><span class="btn">Ver todas las piezas</span></a>
+    </div>
+  </section>
+
+  <section id="tienda" style="padding-top:clamp(40px,6vw,80px)">
+    <div class="wrap">
+      <div class="shop-head">
+        <div>
+          <span class="label muted">Colección</span>
+          <h2>Disponible <em>ahora</em>.</h2>
+        </div>
+        <p class="muted" style="max-width:40ch">Piezas en stock con pocos talles. Tocá la que te guste, elegí el talle y pagá con Mercado Pago en 1 pago o 3 cuotas sin interés.</p>
+      </div>
+      <div class="chips" id="chips" role="group" aria-label="Filtrar por categoría"></div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+</main>
+
+<main id="nosotros" hidden>
+  <section class="col-hero ab-hero" aria-label="Quiénes somos">
+    <div class="wrap col-copy">
+      <div class="emblem3d e1" aria-hidden="true"><div class="spin"><img src="assets/img/emblema-transparente.webp" alt=""></div></div>
+      <span class="col-badge e2">Bahía Blanca · Argentina</span>
+      <h1 class="col-title"><span class="e3">Quiénes</span><span class="e4"><em>somos</em>.</span></h1>
+      <p class="col-sub e5">Somos Casa Woden. Nos dedicamos a la elegancia de la indumentaria clásica y al golf moderno, para hombres que tienen la agenda llena y quieren vestirse bien sin perder tiempo.</p>
+    </div>
+  </section>
+
+  <section class="ab-split">
+    <div class="wrap">
+      <figure><img src="assets/img/lookbook-polo.webp" alt="Polo negro y chino beige en una tarde de polo" loading="lazy"></figure>
+      <div>
+        <span class="label muted">Nuestra idea</span>
+        <h2>Elegancia clásica. <em>Golf moderno.</em></h2>
+        <p class="muted">Elegimos cada pieza una por una: polos de piqué y de punto, camisas de lino, chinos stretch y remeras de algodón. Pocas unidades por modelo y nada de relleno.</p>
+        <p class="muted">En lugar de que recorras vidrieras, la curaduría va a vos: a tu oficina, a tu casa o al showroom privado en Bahía Blanca.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ab-method" id="metodo">
+    <div class="wrap">
+      <span class="label muted">El método Woden</span>
+      <h2>Treinta minutos. <em>Cero vueltas.</em></h2>
+      <ol class="ab-steps">
+        <li><span class="n">I</span><h3>Conversación</h3><p class="muted">Una llamada breve para entender tu agenda, tus códigos de vestimenta y los lugares donde tenés que destacar.</p></li>
+        <li><span class="n">II</span><h3>Curaduría</h3><p class="muted">Seleccionamos piezas y looks completos a tu medida. Solo lo que tiene sentido para vos.</p></li>
+        <li><span class="n">III</span><h3>Sesión privada</h3><p class="muted">Llevamos la selección a tu oficina o tu casa. Probás, elegís y seguís con tu día.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="ab-do">
+    <div class="wrap">
+      <span class="label muted">Lo que hacemos</span>
+      <h2>Una casa, <em>tres formas</em> de vestirte.</h2>
+      <div class="ab-grid">
+        <a href="#coleccion"><b>Colección</b><span class="muted">Piezas en stock con pocos talles.</span><i>Ver la colección →</i></a>
+        <a href="#privada"><b>Colección privada</b><span class="muted">Polos de golf con el emblema bordado en hilo dorado.</span><i>Sumarme a la lista →</i></a>
+        <a href="#torneo"><b>Torneo de golf</b><span class="muted">Primera edición en marzo de 2027.</span><i>Ver el torneo →</i></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <h4>Casa Woden</h4>
+        <p>Indumentaria masculina clásica y línea golf. Bahía Blanca, Argentina. Envíos a todo el país.</p>
+      </div>
+      <div><h4>Tienda</h4><ul><li><a href="#tienda" data-go="polos">Polos</a></li><li><a href="#tienda" data-go="camisas">Camisas</a></li><li><a href="#tienda" data-go="pantalones">Pantalones</a></li><li><a href="#tienda" data-go="sweaters">Sweaters</a></li></ul></div>
+      <div><h4>Servicios</h4><ul><li><a href="#cita">Sesión privada</a></li><li><a href="#servicios">Empresas</a></li><li><a href="#torneo">Torneo de golf</a></li></ul></div>
+      <div><h4>Ayuda</h4><ul><li>3 cuotas sin interés</li><li>Envíos a todo el país</li><li>Cambios dentro de los 30 días</li><li><a href="https://instagram.com/CASAWODEN" target="_blank" rel="noopener">Instagram @casawoden</a></li></ul></div>
+    </div>
+  </div>
+  <div class="clock-band">
+    <div class="clock" id="clock" role="img" aria-label="Hora en Bahía Blanca"><i class="h"></i><i class="m"></i><i class="s"></i></div>
+    <small id="clockTxt">Bahía Blanca</small>
+  </div>
+  <div class="giant" aria-hidden="true">CASA WODEN</div>
+  <div class="wrap legal"><span>© <span id="y">2026</span> Casa Woden</span><span>Bahía Blanca · Argentina · <a href="#admin" class="ad-access" data-admin>Acceso</a></span></div>
+</footer>
+
+
+
+<div class="ad-root" id="admin" role="dialog" aria-modal="true" aria-label="Administración de Casa Woden" hidden></div>
+<div class="scrim" id="scrim"></div>
+<aside class="panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="panelTitle" hidden>
+  <div class="panel-head"><span class="label" id="panelTitle"></span><button class="panel-x" type="button" id="panelX" aria-label="Cerrar">×</button></div>
+  <div class="panel-body" id="panelBody"></div>
+  <div class="panel-foot" id="panelFoot"></div>
+</aside>
+
+<script>
+(function () {
+  "use strict";
+  /* ==========================================================
+     DATOS DE CASA WODEN — editá acá y la página se actualiza sola.
+     precio: número en pesos, o null para "Consultar".
+     foto: ruta a la imagen, o null. ejemplo: true = pieza de muestra.
+     ========================================================== */
+  var DATA = {
+    contact: {
+      whatsapp: "549XXXXXXXXXX",
+      whatsappText: "Hola Casa Woden, quiero agendar una sesión privada.",
+      instagram: "https://instagram.com/CASAWODEN"
+    },
+    categories: [
+      { id: "polos", name: "Polos" }, { id: "camisas", name: "Camisas" }, { id: "sweaters", name: "Sweaters" },
+      { id: "camperas", name: "Camperas" }, { id: "pantalones", name: "Pantalones y bermudas" }, { id: "buzos", name: "Buzos" }
+    ],
+    // Productos en stock de la tienda online (woden2.mitiendanube.com).
+    products: [
+      {"cat": "polos", "slug": "polo-balder-gris1", "name": "Polo wotan Gris", "detail": "Talle XXL", "desc": "Descubrí el Polo Wotan, una prenda que combina sofisticación y comodidad para quienes valoran un estilo cuidado y contemporáneo. Este polo se destaca por sus botones metalizados, que aportan un toque único y moderno, realzando su estética elegante. Con una caída increíble, el Polo Wotan se adapta perfectamente al cuerpo, ofreciendo un ajuste cómodo y favorecedor.", "talles": ["XXL"], "colores": [], "material": "60% algodón y 40% viscosas", "precio": 56000, "foto": "assets/tienda/polo-balder-gris1-1.webp", "url": "https://woden2.mitiendanube.com/productos/polo-balder-gris1/", "foto2": "assets/tienda/polo-balder-gris1-2.webp"},
+      {"cat": "polos", "slug": "polo-wotan-natural", "name": "Polo Wotan Natural", "detail": "Talle XL", "desc": "Descubrí el Polo Wotan, una prenda que combina sofisticación y comodidad para quienes valoran un estilo cuidado y contemporáneo. Este polo se destaca por sus botones metalizados, que aportan un toque único y moderno, realzando su estética elegante. Con una caída increíble, el Polo Wotan se adapta perfectamente al cuerpo, ofreciendo un ajuste cómodo y favorecedor.", "talles": ["XL"], "colores": [], "material": "60% algodón y 40% viscosas", "precio": 56000, "foto": "assets/tienda/polo-wotan-natural-1.webp", "url": "https://woden2.mitiendanube.com/productos/polo-wotan-natural/", "foto2": "assets/tienda/polo-wotan-natural-2.webp"},
+      {"cat": "polos", "slug": "polo-wotan-negro1", "name": "Polo Wotan Negro", "detail": "Talle XL", "desc": "Descubrí el Polo Wotan, una prenda que combina sofisticación y comodidad para quienes valoran un estilo cuidado y contemporáneo. Este polo se destaca por sus botones metalizados, que aportan un toque único y moderno, realzando su estética elegante. Con una caída increíble, el Polo Wotan se adapta perfectamente al cuerpo, ofreciendo un ajuste cómodo y favorecedor.", "talles": ["XL"], "colores": [], "material": "60% algodón y 40% viscosas", "precio": 56000, "foto": "assets/tienda/polo-wotan-negro1-1.webp", "url": "https://woden2.mitiendanube.com/productos/polo-wotan-negro1/", "foto2": "assets/tienda/polo-wotan-negro1-2.webp"},
+      {"cat": "polos", "slug": "polo-beige-jc5te", "name": "Polo beige", "detail": "Beige · Negro", "desc": "Polo Tejido de punto", "talles": ["M", "XL"], "colores": ["Beige", "Negro"], "precio": 49000, "foto": "assets/tienda/polo-beige-jc5te-1.webp", "url": "https://woden2.mitiendanube.com/productos/polo-beige-jc5te/", "foto2": "assets/tienda/polo-beige-jc5te-2.webp"},
+      {"cat": "polos", "slug": "polo-balder-camel", "name": "Polo Balder - Camel", "detail": "Talle XL", "desc": "Nuestra chomba de punto fino está diseñada para quienes valoran los detalles. Gracias a su composición premium de 80% viscosa, ofrece una caída sedosa y una sensación de frescura inigualable al tacto, mientras que el 20% de poliamida garantiza que la prenda mantenga su forma original lavado tras lavado.", "talles": ["XL"], "colores": [], "precio": 47000, "foto": "assets/tienda/polo-balder-camel-1.webp", "url": "https://woden2.mitiendanube.com/productos/polo-balder-camel/"},
+      {"cat": "polos", "slug": "polo-balder-marino", "name": "Polo Balder - Marino", "detail": "Talle XL", "desc": "Nuestra chomba de punto fino está diseñada para quienes valoran los detalles. Gracias a su composición premium de 80% viscosa, ofrece una caída sedosa y una sensación de frescura inigualable al tacto, mientras que el 20% de poliamida garantiza que la prenda mantenga su forma original lavado tras lavado.", "talles": ["XL"], "colores": [], "precio": 47000, "foto": "assets/tienda/polo-balder-marino-1.webp", "url": "https://woden2.mitiendanube.com/productos/polo-balder-marino/", "foto2": "assets/tienda/polo-balder-marino-2.webp"},
+      {"cat": "polos", "slug": "polo-deportivo-1ivsq", "name": "Polo Deportivo", "detail": "Blanco · Negro · Azul", "desc": "Polo deportivo: elegancia y funcionalidad para tu estilo activo Descubrí nuestro polo deportivo, diseñado para ofrecer un equilibrio perfecto entre confort y sofisticación. Confeccionado en tejidos de alta calidad, garantiza transpirabilidad y durabilidad durante toda tu actividad física.", "talles": ["S", "M", "XL", "XXL"], "colores": ["Blanco", "Negro", "Azul"], "precio": 39900, "foto": "assets/tienda/polo-deportivo-1ivsq-1.webp", "url": "https://woden2.mitiendanube.com/productos/polo-deportivo-1ivsq/", "foto2": "assets/tienda/polo-deportivo-1ivsq-2.webp"},
+      {"cat": "polos", "slug": "remera-nomandia-con-bordes-ribeteados-1x8jp", "name": "Remera Nomandia con bordes ribeteados", "detail": "Gris · Natural · Negro", "desc": "Remeras con cuello redondo y bordes ribeteados: estilo y comodidad para tu día a día Descubrí estas remeras con cuello redondo y bordes ribeteados, una prenda esencial para sumar a tu guardarropa. Confeccionadas con materiales suaves y duraderos, ofrecen un calce cómodo que se adapta a tu cuerpo sin ajustarlo. Su diseño clásico y detalles cuidados las hacen ideales para looks casuales y urbanos.", "talles": ["S", "M", "L", "XXL"], "colores": ["Gris", "Natural", "Negro", "Beige"], "precio": 39000, "foto": "assets/tienda/remera-nomandia-con-bordes-ribeteados-1x8jp-1.webp", "url": "https://woden2.mitiendanube.com/productos/remera-nomandia-con-bordes-ribeteados-1x8jp/", "foto2": "assets/tienda/remera-nomandia-con-bordes-ribeteados-1x8jp-2.webp"},
+      {"cat": "polos", "slug": "remera-polo-relaxed-essential-7l1qr", "name": "Remera Polo Relaxed Essential", "detail": "Negro · Marrón · Azul", "desc": "Remera Polo Relaxed Essential: comodidad y estilo en una prenda clásica. Un diseño relajado, ideal para un look casual y sofisticado. Confeccionada en materiales suaves y resistentes, ofrece un calce cómodo que se adapta a tu cuerpo sin ajustarlo. Perfecta para el día a día o salidas informales.", "talles": ["S", "L", "XXL"], "colores": ["Negro", "Marrón", "Azul", "3XL"], "precio": 39000, "foto": "assets/tienda/remera-polo-relaxed-essential-7l1qr-1.webp", "url": "https://woden2.mitiendanube.com/productos/remera-polo-relaxed-essential-7l1qr/", "foto2": "assets/tienda/remera-polo-relaxed-essential-7l1qr-2.webp"},
+      {"cat": "polos", "slug": "chomba-doble-vivo", "name": "Chomba Doble Vivo", "detail": "Talle M", "desc": "", "talles": ["M"], "colores": [], "precio": 35500, "foto": "assets/tienda/chomba-doble-vivo-1.webp", "url": "https://woden2.mitiendanube.com/productos/chomba-doble-vivo/"},
+      {"cat": "polos", "slug": "chomba-peinada", "name": "Chomba Peinada", "detail": "Talle M", "desc": "", "talles": ["M"], "colores": [], "precio": 35500, "foto": "assets/tienda/chomba-peinada-1.webp", "url": "https://woden2.mitiendanube.com/productos/chomba-peinada/"},
+      {"cat": "polos", "slug": "chomba-algodon", "name": "Chomba Algodón", "detail": "Blanco · Gris", "desc": "", "talles": ["M"], "colores": ["Blanco", "Gris"], "precio": 35000, "foto": "assets/tienda/chomba-algodon-1.webp", "url": "https://woden2.mitiendanube.com/productos/chomba-algodon/", "foto2": "assets/tienda/chomba-algodon-2.webp"},
+      {"cat": "polos", "slug": "chomba-aqua", "name": "Chomba Aqua", "detail": "Talle XL", "desc": "", "talles": ["XL"], "colores": [], "precio": 35000, "foto": "assets/tienda/chomba-aqua-1.webp", "url": "https://woden2.mitiendanube.com/productos/chomba-aqua/"},
+      {"cat": "polos", "slug": "chomba-celeste-con-vivo", "name": "Chomba celeste con vivo", "detail": "Talle S", "desc": "Chomba fil a fil", "talles": ["S"], "colores": [], "precio": 35000, "foto": "assets/tienda/chomba-celeste-con-vivo-1.webp", "url": "https://woden2.mitiendanube.com/productos/chomba-celeste-con-vivo/", "foto2": "assets/tienda/chomba-celeste-con-vivo-2.webp"},
+      {"cat": "polos", "slug": "chomba-jersey-marino", "name": "Chomba jersey Marino", "detail": "Talle S", "desc": "Chomba de algodón jersey", "talles": ["S"], "colores": [], "precio": 35000, "foto": "assets/tienda/chomba-jersey-marino-1.webp", "url": "https://woden2.mitiendanube.com/productos/chomba-jersey-marino/"},
+      {"cat": "polos", "slug": "chomba-jersey-negro", "name": "Chomba jersey Negro", "detail": "Talle XL", "desc": "Con un diseño clásico y versátil, es la prenda ideal para ocasiones casuales o salidas informales. Material: Algodón jersey muy liviano Uso: Día a día, salidas casuales, verano y primavera", "talles": ["XL"], "colores": [], "precio": 35000, "foto": "assets/tienda/chomba-jersey-negro-1.webp", "url": "https://woden2.mitiendanube.com/productos/chomba-jersey-negro/"},
+      {"cat": "polos", "slug": "chomba-jersey-pistacho", "name": "Chomba jersey - Pistacho", "detail": "Talle M", "desc": "Con un diseño clásico y versátil, es la prenda ideal para ocasiones casuales o salidas informales. Material: Algodón jersey muy liviano Uso: Día a día, salidas casuales, verano y primavera", "talles": ["M"], "colores": [], "precio": 35000, "foto": "assets/tienda/chomba-jersey-pistacho-1.webp", "url": "https://woden2.mitiendanube.com/productos/chomba-jersey-pistacho/"},
+      {"cat": "polos", "slug": "chomba-jersey", "name": "Chomba jersey", "detail": "Talles L, XXL", "desc": "Con un diseño clásico y versátil, es la prenda ideal para ocasiones casuales o salidas informales. Material: Algodón jersey muy liviano Uso: Día a día, salidas casuales, verano y primavera", "talles": ["L", "XXL"], "colores": [], "precio": 35000, "foto": "assets/tienda/chomba-jersey-1.webp", "url": "https://woden2.mitiendanube.com/productos/chomba-jersey/"},
+      {"cat": "polos", "slug": "chomba-vivo-grey", "name": "Chomba Vivo Grey", "detail": "Talle XL", "desc": "Con puño en la cintura y brazos", "talles": ["XL"], "colores": [], "precio": 35000, "foto": "assets/tienda/chomba-vivo-grey-1.webp", "url": "https://woden2.mitiendanube.com/productos/chomba-vivo-grey/"},
+      {"cat": "camisas", "slug": "camisa-venecia", "name": "Camisa Venecia", "detail": "AZUL PETROLEO · BEIGE", "desc": "100% lino con botones de coco", "talles": ["M", "L"], "colores": ["AZUL PETROLEO", "BEIGE"], "precio": 69000, "foto": "assets/tienda/camisa-venecia-1.webp", "url": "https://woden2.mitiendanube.com/productos/camisa-venecia/", "foto2": "assets/tienda/camisa-venecia-2.webp"},
+      {"cat": "camisas", "slug": "camisa-cuello-mao", "name": "Camisa Cuello Mao", "detail": "Talle XXL", "desc": "Camisa cuello mao de lino", "talles": ["XXL"], "colores": [], "precio": 68900, "foto": "assets/tienda/camisa-cuello-mao-1.webp", "url": "https://woden2.mitiendanube.com/productos/camisa-cuello-mao/", "foto2": "assets/tienda/camisa-cuello-mao-2.webp"},
+      {"cat": "camisas", "slug": "camisa-italia", "name": "Camisa Italia", "detail": "ARENA", "desc": "Nuestra camisa italia combina un corte recto y holgado con la distinción del cuello italiano. Confeccionada en lino puro, ofrece una textura suave y fresca, ideal para quienes buscan un estilo formal sin perder la comodidad. Una prenda versátil y atemporal, perfecta para cualquier ocasión.", "talles": ["XXL"], "colores": ["ARENA"], "precio": 68900, "foto": "assets/tienda/camisa-italia-1.webp", "url": "https://woden2.mitiendanube.com/productos/camisa-italia/", "foto2": "assets/tienda/camisa-italia-2.webp"},
+      {"cat": "camisas", "slug": "camisa-de-lino-classic-tiza", "name": "Camisa de lino Classic tiza", "detail": "Talle 38", "desc": "Confeccionada en lino premiun y rayón. Su diseño clásico y corte impecable permiten un look formal o casual, adaptándose a cualquier ocasión. Perfecta para quienes buscan una prenda versátil y de calidad, que garantice estilo y confort durante todo el año.", "talles": ["38"], "colores": [], "material": "Lino y Rayón", "precio": 59600, "foto": "assets/tienda/camisa-de-lino-classic-tiza-1.webp", "url": "https://woden2.mitiendanube.com/productos/camisa-de-lino-classic-tiza/", "foto2": "assets/tienda/camisa-de-lino-classic-tiza-2.webp"},
+      {"cat": "camisas", "slug": "camisa-cabo", "name": "Camisa cabo", "detail": "Talle XXL", "desc": "Algodón y poliéster con botones de coco", "talles": ["XXL"], "colores": [], "precio": 59500, "foto": "assets/tienda/camisa-cabo-1.webp", "url": "https://woden2.mitiendanube.com/productos/camisa-cabo/"},
+      {"cat": "camisas", "slug": "camisa-sun", "name": "Camisa Sun", "detail": "Talle M", "desc": "Confeccionada en lino rústico con rayas, la Camisa Sun ofrece comodidad y frescura para tus días más cálidos. Su tejido natural y diseño clásico la hacen ideal para looks casuales y formales. Su corte relajado y detalles cuidados garantizan una prenda versátil y duradera, perfecta para el clima argentino.", "talles": ["M"], "colores": [], "precio": 59000, "foto": "assets/tienda/camisa-sun-1.webp", "url": "https://woden2.mitiendanube.com/productos/camisa-sun/"},
+      {"cat": "camisas", "slug": "camisa-tejida1", "name": "Camisa Tejida", "detail": "Talle M", "desc": "", "talles": ["M"], "colores": [], "precio": 57000, "foto": "assets/tienda/camisa-tejida1-1.webp", "url": "https://woden2.mitiendanube.com/productos/camisa-tejida1/"},
+      {"cat": "sweaters", "slug": "sweater-cuello-redondo-beige-u5otc", "name": "Sweater Lana merino", "detail": "Talles M, XXL", "desc": "Sweater cuello redondo Beige: Sofisticación y comodidad en lana Merino 100% Descubrí un clásico reinventado con nuestro Sweater cuello redondo Beige, confeccionado en lana 100% Merino, que ofrece una textura suave y un abrigo excepcional. Su tono neutro y diseño atemporal lo convierten en la pieza ideal para complementar tu vestuario con elegancia y calidez.", "talles": ["M", "XXL"], "colores": [], "precio": 140000, "foto": "assets/tienda/sweater-cuello-redondo-beige-u5otc-1.webp", "url": "https://woden2.mitiendanube.com/productos/sweater-cuello-redondo-beige-u5otc/", "foto2": "assets/tienda/sweater-cuello-redondo-beige-u5otc-2.webp"},
+      {"cat": "sweaters", "slug": "sweater-escote-v-beige-g2v72", "name": "Sweater escote V (Beige)", "detail": "Talle S", "desc": "", "talles": ["S"], "colores": [], "precio": 49000, "foto": "assets/tienda/sweater-escote-v-beige-g2v72-1.webp", "url": "https://woden2.mitiendanube.com/productos/sweater-escote-v-beige-g2v72/", "foto2": "assets/tienda/sweater-escote-v-beige-g2v72-2.webp"},
+      {"cat": "sweaters", "slug": "sweater-escote-v-negro-wk368", "name": "Sweater escote V (Negro)", "detail": "Talles M, XXL", "desc": "Sweater escote V liso y suavizado: elegancia y comodidad en cada detalle Este sweater negro presenta un escote en V que realza la figura con sutileza y sofisticación. Su tejido liso y suavizado ofrece una textura delicada al tacto, ideal para quienes buscan una prenda elegante y confortable. Perfecto para combinar en múltiples ocasiones, este sweater es una pieza esencial para tu guardarropa de otoño e invierno.", "talles": ["M", "XXL"], "colores": [], "precio": 49000, "foto": "assets/tienda/sweater-escote-v-negro-wk368-1.webp", "url": "https://woden2.mitiendanube.com/productos/sweater-escote-v-negro-wk368/", "foto2": "assets/tienda/sweater-escote-v-negro-wk368-2.webp"},
+      {"cat": "sweaters", "slug": "polera-gris-topo-15o6t", "name": "Polera Gris Topo", "detail": "Gris", "desc": "Descubrí la polera elegante que combina un diseño sobrio con un corte impecable. Su tono gris topo aporta versatilidad y distinción, ideal para ocasiones formales o encuentros especiales. Confeccionada en materiales de alta calidad, garantiza comodidad y un ajuste perfecto. Consultá talles disponibles y elevá tu estilo con esta prenda esencial y refinada.", "talles": ["S", "L"], "colores": ["Gris"], "precio": 45000, "foto": "assets/tienda/polera-gris-topo-15o6t-1.webp", "url": "https://woden2.mitiendanube.com/productos/polera-gris-topo-15o6t/", "foto2": "assets/tienda/polera-gris-topo-15o6t-2.webp"},
+      {"cat": "sweaters", "slug": "sweater-medio-cierre-pitucon-stbu0", "name": "Sweater Medio cierre Tramado", "detail": "Talles S, XL, XXL", "desc": "", "talles": ["S", "XL", "XXL"], "colores": [], "precio": 45000, "foto": "assets/tienda/sweater-medio-cierre-pitucon-stbu0-1.webp", "url": "https://woden2.mitiendanube.com/productos/sweater-medio-cierre-pitucon-stbu0/", "foto2": "assets/tienda/sweater-medio-cierre-pitucon-stbu0-2.webp"},
+      {"cat": "sweaters", "slug": "sweater-escote-v-marino-183a9", "name": "Sweater escote V (Marino)", "detail": "Talle S", "desc": "Sweater escote en V Melange", "talles": ["S"], "colores": [], "precio": 42500, "foto": "assets/tienda/sweater-escote-v-marino-183a9-1.webp", "url": "https://woden2.mitiendanube.com/productos/sweater-escote-v-marino-183a9/", "foto2": "assets/tienda/sweater-escote-v-marino-183a9-2.webp"},
+      {"cat": "sweaters", "slug": "sweater-escote-v-verde-mr9z7", "name": "Sweater escote V (Verde)", "detail": "Talles S, M", "desc": "", "talles": ["S", "M"], "colores": [], "precio": 42500, "foto": "assets/tienda/sweater-escote-v-verde-mr9z7-1.webp", "url": "https://woden2.mitiendanube.com/productos/sweater-escote-v-verde-mr9z7/", "foto2": "assets/tienda/sweater-escote-v-verde-mr9z7-2.webp"},
+      {"cat": "sweaters", "slug": "sweater-irlandes-d3hnb", "name": "Sweater Irlandés", "detail": "Gris", "desc": "Descubrí la elegancia de nuestro Sweater Irlandés, confeccionado con un delicado tramado en 8 que resalta únicamente en el torso, mientras que los brazos y la parte trasera permanecen lisos, aportando un contraste sutil y sofisticado.", "talles": ["S", "XL"], "colores": ["Gris"], "precio": 42000, "foto": "assets/tienda/sweater-irlandes-d3hnb-1.webp", "url": "https://woden2.mitiendanube.com/productos/sweater-irlandes-d3hnb/", "foto2": "assets/tienda/sweater-irlandes-d3hnb-2.webp"},
+      {"cat": "sweaters", "slug": "sweater-medio-cierre-chocolate-1cb1w", "name": "Sweater Medio cierre Camel", "detail": "Talles S, XL", "desc": "Sweater Medio Cierre Camel: Estilo y Confort al Cuerpo Descubrí la elegancia sutil de nuestro sweater medio cierre en tono camel melange, diseñado para ajustarse delicadamente al cuerpo. Su textura lisa y acabado impecable lo convierten en una prenda esencial para quienes buscan sofisticación y comodidad en cada detalle.", "talles": ["S", "XL"], "colores": [], "precio": 40000, "foto": "assets/tienda/sweater-medio-cierre-chocolate-1cb1w-1.webp", "url": "https://woden2.mitiendanube.com/productos/sweater-medio-cierre-chocolate-1cb1w/", "foto2": "assets/tienda/sweater-medio-cierre-chocolate-1cb1w-2.webp"},
+      {"cat": "sweaters", "slug": "sweater-medio-cierre-trama-beige-1ej5g", "name": "Sweater Medio cierre Trama Beige", "detail": "Talle S", "desc": "Este sweater liso melange se adapta al cuerpo gracias a su tejido de hilo elástico, permitiendo usar un talle menos o más según tu tipo de cuerpo. Ideal para quienes buscan una prenda ajustada y confortable. Recomendamos consultar por talle y modelo para ofrecerte la mejor asesoría y que elijas la opción que mejor te quede.", "talles": ["S"], "colores": [], "precio": 40000, "foto": "assets/tienda/sweater-medio-cierre-trama-beige-1ej5g-1.webp", "url": "https://woden2.mitiendanube.com/productos/sweater-medio-cierre-trama-beige-1ej5g/", "foto2": "assets/tienda/sweater-medio-cierre-trama-beige-1ej5g-2.webp"},
+      {"cat": "sweaters", "slug": "sweater-liso-6qlz1", "name": "Sweater Liso", "detail": "Plata · Azul · Gris", "desc": "Descubrí el Sweater Liso, una prenda esencial con cuello redondo y puño en la cintura que aporta un ajuste cómodo y estilizado. Su diseño liso y sencillo lo convierte en la opción perfecta para combinar con diferentes estilos y prendas durante la media estación. Confeccionado con materiales suaves y de calidad, este sweater garantiza confort y calidez sin sobrecargar tu look.", "talles": ["L", "XL", "XXL"], "colores": ["Plata", "Azul", "Gris", "3XL"], "precio": 39000, "foto": "assets/tienda/sweater-liso-6qlz1-1.webp", "url": "https://woden2.mitiendanube.com/productos/sweater-liso-6qlz1/", "foto2": "assets/tienda/sweater-liso-6qlz1-2.webp"},
+      {"cat": "camperas", "slug": "campera-de-chenille-xxa2l", "name": "Campera Chenille frizado Azul Petroleo", "detail": "Talle XL", "desc": "Campera Chenille Frizado: Abrigo y Elegancia en una Sola Prenda Descubrí la campera de vestir confeccionada en chenille frizado, un tejido que garantiza calidez y suavidad. Su diseño pensado para quienes buscan estilo y confort la convierte en la opción ideal para los días fríos. Perfecta para eventos formales o salidas casuales, esta campera es una prenda muy abrigada que no sacrifica el estilo.", "talles": ["XL"], "colores": [], "precio": 68000, "foto": "assets/tienda/campera-de-chenille-xxa2l-1.webp", "url": "https://woden2.mitiendanube.com/productos/campera-de-chenille-xxa2l/", "foto2": "assets/tienda/campera-de-chenille-xxa2l-2.webp"},
+      {"cat": "camperas", "slug": "campera-de-hilo-14ig0", "name": "Campera de Hilo", "detail": "Beige · Plata · Celeste", "desc": "Descubrí la campera de tejido con cierre que combina funcionalidad y diseño. Su tejido suave y flexible se adapta perfectamente a tu cuerpo, brindando calidez sin perder movilidad. Ideal para complementar tu look casual o para esos días de clima variable. Además, su cierre práctico te permite regular la temperatura con facilidad. Consultá por talles disponibles para encontrar la que mejor se ajuste a vos.", "talles": ["M", "L", "XL", "XXL"], "colores": ["Beige", "Plata", "Celeste", "Negro"], "precio": 48800, "foto": "assets/tienda/campera-de-hilo-14ig0-1.webp", "url": "https://woden2.mitiendanube.com/productos/campera-de-hilo-14ig0/", "foto2": "assets/tienda/campera-de-hilo-14ig0-2.webp"},
+      {"cat": "camperas", "slug": "campera-imperio-cuello-alto-beige-upgcj", "name": "Campera Imperio Cuello Alto (Beige)", "detail": "Talle S", "desc": "Último talle en S", "talles": ["S"], "colores": [], "precio": 48000, "foto": "assets/tienda/campera-imperio-cuello-alto-beige-upgcj-1.webp", "url": "https://woden2.mitiendanube.com/productos/campera-imperio-cuello-alto-beige-upgcj/", "foto2": "assets/tienda/campera-imperio-cuello-alto-beige-upgcj-2.webp"},
+      {"cat": "camperas", "slug": "campera-imperio-cuello-alto-negro-sdkno", "name": "Campera Imperio Cuello Alto", "detail": "Talle XXL", "desc": "Es un modelo elegante con una doble trama mangas lisas", "talles": ["XXL"], "colores": [], "precio": 48000, "foto": "assets/tienda/campera-imperio-cuello-alto-negro-sdkno-1.webp", "url": "https://woden2.mitiendanube.com/productos/campera-imperio-cuello-alto-negro-sdkno/", "foto2": "assets/tienda/campera-imperio-cuello-alto-negro-sdkno-2.webp"},
+      {"cat": "camperas", "slug": "campera-imperio-cuello-mao-chocolate-mou9g", "name": "Campera Imperio Cuello Mao (Chocolate)", "detail": "Talle L", "desc": "Campera Imperio Cuello Mao (Chocolate): elegancia y sofisticación atemporal Descubrí la campera con cuello mao tramado, una prenda que destaca por su diseño refinado y textura única. El tono chocolate aporta calidez y versatilidad, ideal para quienes buscan un estilo sobrio y distinguido. Confeccionada con materiales de alta calidad, ofrece comodidad y un ajuste impecable para cualquier ocasión formal o casual.", "talles": ["L"], "colores": [], "precio": 48000, "foto": "assets/tienda/campera-imperio-cuello-mao-chocolate-mou9g-1.webp", "url": "https://woden2.mitiendanube.com/productos/campera-imperio-cuello-mao-chocolate-mou9g/", "foto2": "assets/tienda/campera-imperio-cuello-mao-chocolate-mou9g-2.webp"},
+      {"cat": "pantalones", "slug": "jean-mom-celeste", "name": "Jean Mom Celeste", "detail": "Talles 44, 48", "desc": "Corte mom, realizado con tela rígida. Tiene un tono celeste gastado, y es cómodo y suelto, ideal para usar todos los días. Puede combinar muy bien con remeras de algodón y zapatillas, para un outfit casual y canchero. El tono de la prenda puede variar levemente, dependiendo de la luz al momento de tomar la foto. Recomendamos lavarlo con agua fría, sin centifugar, para un mayor cuidado de la prenda.", "talles": ["44", "48"], "colores": [], "precio": 79000, "foto": "assets/tienda/jean-mom-celeste-1.webp", "url": "https://woden2.mitiendanube.com/productos/jean-mom-celeste/", "foto2": "assets/tienda/jean-mom-celeste-2.webp"},
+      {"cat": "pantalones", "slug": "vaquero-tiro-alto-qt2rn", "name": "Jean tiro alto", "detail": "Talles 40, 44", "desc": "Pantalón de mezclilla talle alto: estilo y comodidad para tu día a día Este pantalón de mezclilla talle alto combina un diseño moderno con un calce cómodo que realza tu figura sin ajustarte en exceso. Su tejido resistente y versátil es ideal para looks casuales y urbanos. Perfecto para renovar tu guardarropa con una prenda esencial y atemporal.", "talles": ["40", "44"], "colores": [], "precio": 79000, "foto": "assets/tienda/vaquero-tiro-alto-qt2rn-1.webp", "url": "https://woden2.mitiendanube.com/productos/vaquero-tiro-alto-qt2rn/", "foto2": "assets/tienda/vaquero-tiro-alto-qt2rn-2.webp"},
+      {"cat": "pantalones", "slug": "pantalon-de-vestir-carpo-d2yx5", "name": "Pantalón de Vestir Carpo", "detail": "Negro · Gris · Marrón", "desc": "Pantalón de Vestir Carpo: sofisticación y comodidad para la media estación Descubrí el Pantalón de Vestir Carpo, una prenda elegante confeccionada en tela stretch que ofrece un movimiento natural y una caída a plomo impecable. Su diseño pensado para la media estación combina funcionalidad y estilo, ideal para quienes buscan un pantalón de vestir con un calce cómodo y sofisticado.", "talles": ["38", "40", "42", "46", "48", "50"], "colores": ["Negro", "Gris", "Marrón", "Azul"], "precio": 74800, "foto": "assets/tienda/pantalon-de-vestir-carpo-d2yx5-1.webp", "url": "https://woden2.mitiendanube.com/productos/pantalon-de-vestir-carpo-d2yx5/", "foto2": "assets/tienda/pantalon-de-vestir-carpo-d2yx5-2.webp"},
+      {"cat": "pantalones", "slug": "pantalon-vestir-ostara-corte-sastre-tvfsz", "name": "Pantalón Ostara", "detail": "Marino · Camel · Negro", "desc": "Pantalón Vestir Ostara: elegancia y comodidad en perfecta armonía. Este modelo tailored no es un pantalón slim; su calce balanceado se adapta suavemente a tu cuerpo sin ajustar, ofreciendo un confort superior. Versátil y atemporal, es la elección ideal para quienes buscan un estilo sofisticado que perdure. Consultá talles disponibles y encontrá el pantalón que realzará tu look con distinción .", "talles": ["38", "40", "42", "44", "46", "48", "50"], "colores": ["Marino", "Camel", "Negro", "Gris", "Beige"], "precio": 74800, "foto": "assets/tienda/pantalon-vestir-ostara-corte-sastre-tvfsz-1.webp", "url": "https://woden2.mitiendanube.com/productos/pantalon-vestir-ostara-corte-sastre-tvfsz/", "foto2": "assets/tienda/pantalon-vestir-ostara-corte-sastre-tvfsz-2.webp"},
+      {"cat": "pantalones", "slug": "pantalon-chino-de-lino", "name": "Pantalón chino de lino", "detail": "Beige · Marino · Natural", "desc": "Pantalón corte chino de lino", "talles": ["44", "46", "48", "50"], "colores": ["Beige", "Marino", "Natural"], "precio": 69000, "foto": "assets/tienda/pantalon-chino-de-lino-1.webp", "url": "https://woden2.mitiendanube.com/productos/pantalon-chino-de-lino/", "foto2": "assets/tienda/pantalon-chino-de-lino-2.webp"},
+      {"cat": "pantalones", "slug": "bermuda-de-lino-tiza-negro", "name": "Bermuda de Lino Tiza Negro", "detail": "Talle 42", "desc": "Tipo jogger, con elástico en la cintura y cordones, dos bolsillos y uno con cierre invisible", "talles": ["42"], "colores": [], "precio": 55000, "foto": "assets/tienda/bermuda-de-lino-tiza-negro-1.webp", "url": "https://woden2.mitiendanube.com/productos/bermuda-de-lino-tiza-negro/"},
+      {"cat": "pantalones", "slug": "bermuda-de-lino-vison", "name": "Bermuda de Lino - Vison", "detail": "Talle 50", "desc": "Tipo jogger, con elástico en la cintura y cordones, dos bolsillos y uno con cierre invisible", "talles": ["50"], "colores": [], "precio": 55000, "foto": "assets/tienda/bermuda-de-lino-vison-1.webp", "url": "https://woden2.mitiendanube.com/productos/bermuda-de-lino-vison/"},
+      {"cat": "pantalones", "slug": "pantalon-de-lino-relax", "name": "Pantalón de lino Relax", "detail": "Azul marino · Negro", "desc": "En tinte negro y tinte azul marino", "talles": ["42"], "colores": ["Azul marino", "Negro"], "precio": null, "foto": "assets/tienda/pantalon-de-lino-relax-1.webp", "url": "https://woden2.mitiendanube.com/productos/pantalon-de-lino-relax/", "foto2": "assets/tienda/pantalon-de-lino-relax-2.webp"},
+      {"cat": "buzos", "slug": "buzo-paddington-station-umcn1", "name": "Buzo Paddington Station", "detail": "Talle L", "desc": "Buzo con estampa Paddington Station: Estilo y comodidad para tu día a día Descubrí este buzo único, confeccionado con materiales de alta calidad que garantizan suavidad y abrigo. Su diseño con estampa exclusiva de Paddington Station aporta un toque moderno y divertido a tu look casual. Perfecto para acompañarte en las jornadas frescas de Argentina, combina estilo y confort en una sola prenda.", "talles": ["L"], "colores": [], "precio": 42000, "foto": "assets/tienda/buzo-paddington-station-umcn1-1.webp", "url": "https://woden2.mitiendanube.com/productos/buzo-paddington-station-umcn1/", "foto2": "assets/tienda/buzo-paddington-station-umcn1-2.webp"},
+      {"cat": "buzos", "slug": "buzo-winter-cardens-1vus9", "name": "Buzo Winter Cardens", "detail": "Talle L", "desc": "Buzo : Estilo y comodidad para tu día a día Descubrí este buzo único, confeccionado con materiales de alta calidad que garantizan suavidad y abrigo. Su diseño con estampa exclusiva de Winter aporta un toque moderno y divertido a tu look casual. Perfecto para acompañarte en las jornadas frescas de Argentina, combina estilo y confort en una sola prenda. Ideal para quienes buscan calidad y personalidad en cada detalle.", "talles": ["L"], "colores": [], "precio": 42000, "foto": "assets/tienda/buzo-winter-cardens-1vus9-1.webp", "url": "https://woden2.mitiendanube.com/productos/buzo-winter-cardens-1vus9/", "foto2": "assets/tienda/buzo-winter-cardens-1vus9-2.webp"}
+    ]
+  };
+  window.__BRAND__ = DATA;
+
+  var $ = function (s, c) { return (c || document).querySelector(s); };
+  var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+  /* Catálogo: lo que se edita en el panel de administración (#admin) y se guarda en data/catalogo.json.
+     Si ese archivo todavía no existe, se arma con los productos de arriba (1 unidad por talle y color). */
+  var PICK = ["polo-wotan-negro1", "polo-wotan-natural", "polo-balder-marino", "camisa-italia", "sweater-irlandes-d3hnb", "campera-imperio-cuello-mao-chocolate-mou9g", "pantalon-de-vestir-carpo-d2yx5", "sweater-cuello-redondo-beige-u5otc"];
+  var HEX = { negro: "#16181c", blanco: "#f4f2ec", "azul marino": "#1d2a44", marino: "#1d2a44", azul: "#2f4f86", "azul petroleo": "#1f4a57", celeste: "#a9c4dc", gris: "#8b8e93", plata: "#c4c6c9", beige: "#d8c6a5", arena: "#d9c7a2", natural: "#e9e0cc", camel: "#b0804c", chocolate: "#5a3b2a", "marrón": "#6b4a33", marron: "#6b4a33", verde: "#4c5e40", "bordó": "#6d1d27", vison: "#b8a58c" };
+  function title(s) { s = String(s || "").trim(); return s === s.toUpperCase() ? s.toLowerCase().replace(/(^|\s)\S/g, function (m) { return m.toUpperCase(); }) : s; }
+  function fromLegacy(d) {
+    return { version: 2, categories: d.categories.map(function (c) { return { id: c.id, name: c.name }; }), products: d.products.map(function (p, i) {
+      var cols = (p.colores || []).filter(function (n) { return !/^\d?X*[SML]$|^\d?XL$/i.test(n); }).map(function (n) { n = title(n); return { nombre: n, hex: HEX[n.toLowerCase()] || "#999999" }; });
+      var st = {}; (cols.length ? cols.map(function (c) { return c.nombre; }) : [""]).forEach(function (c) { (p.talles || []).forEach(function (t) { st[c + "|" + t] = 1; }); });
+      return { id: p.slug || ("x" + i), name: p.name, cat: p.cat, desc: p.desc || "", material: p.material || "", calce: p.calce || "", cuidados: p.cuidados || "", sku: "",
+        precio: p.precio || null, precioAntes: null, estado: "activo", destacado: PICK.indexOf(p.slug) >= 0, etiqueta: "",
+        fotos: [p.foto, p.foto2].filter(Boolean), colores: cols, talles: (p.talles || []).slice(), stock: st, url: p.url || "" };
+    }) };
+  }
+  function waNumber(s) {                        // "291 15 452-6643" o "+54 9 291 4526643" -> "5492914526643"
+    var d = String(s || "").replace(/\D/g, "");
+    if (!d) return "";
+    d = d.replace(/^00/, "").replace(/^54/, "").replace(/^9(?=\d{10,})/, "").replace(/^0/, "");
+    if (d.length === 12) { for (var i = 2; i <= 4; i++) if (d.substr(i, 2) === "15") { d = d.slice(0, i) + d.slice(i + 2); break; } }
+    return d.length === 10 ? "549" + d : "";
+  }
+  function okHex(h) { return /^#[0-9a-f]{6}$/i.test(h || "") ? h : "#999999"; }
+  function okUrl(u) { return /^https:\/\//i.test(u || "") ? u : ""; }
+  function okImg(u) { return /^(https:\/\/|\/_blob\/|\/img\/|assets\/)/i.test(u || "") ? u : ""; }
+  function toView(p) {
+    var names = (p.colores || []).map(function (c) { return c.nombre; }), cs = names.length ? names : [""], st = p.stock || {}, tot = 0, avail = [];
+    (p.talles || []).forEach(function (t) { var n = 0; cs.forEach(function (c) { n += +st[c + "|" + t] || 0; }); tot += n; if (n > 0) avail.push(t); });
+    var v = {}; for (var k in p) v[k] = p[k];
+    v.fotos = (p.fotos || []).map(okImg).filter(Boolean); v.foto = v.fotos[0] || null; v.foto2 = v.fotos[1] || null;
+    v.colorNames = names; v.total = tot; v.avail = avail; v.agotado = tot <= 0; v.url = okUrl(p.url);
+    v.oferta = p.precio && p.precioAntes > p.precio ? Math.round((1 - p.precio / p.precioAntes) * 100) : 0;
+    v.detail = names.length > 1 ? names.join(" · ") : avail.length === 1 ? "Talle " + avail[0] : avail.length > 3 ? "Talles " + avail[0] + " al " + avail[avail.length - 1] : avail.length ? "Talles " + avail.join(" · ") : names[0] || "";
+    return v;
+  }
+  var CAT = fromLegacy(DATA), BASE = CAT, P = [];
+  var byId = function (id) { return P.filter(function (p) { return p.id === id; })[0]; };
+  var catName = function (id) { var c = CAT.categories.filter(function (c) { return c.id === id; })[0]; return c ? c.name : ""; };
+  var money = function (n) { try { return new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 0 }).format(n); } catch (_) { return "$ " + n; } };
+  function wa(text) { return "https://wa.me/" + DATA.contact.whatsapp + "?text=" + encodeURIComponent(text || DATA.contact.whatsappText); }
+
+  /* Enlaces de contacto */
+  $$(".js-wa").forEach(function (a) { a.href = wa(a.dataset.text); });
+  $$(".js-ig").forEach(function (a) { a.href = DATA.contact.instagram; });
+  $("#y").textContent = new Date().getFullYear();
+
+  /* Intro: solo en la primera visita, máximo 3,5 s; se salta tocando la pantalla */
+  (function () {
+    var box = $("#intro"), v = $("#introVideo"), done = false, seen = false;
+    if (!box || !v) return;
+    try { seen = localStorage.getItem("cw-intro") === "1"; localStorage.setItem("cw-intro", "1"); } catch (_) {}
+    function end() { if (done) return; done = true; box.classList.add("out"); setTimeout(function () { box.hidden = true; }, 950); }
+    if (seen || matchMedia("(prefers-reduced-motion: reduce)").matches) { box.hidden = true; return; }
+    box.addEventListener("click", end);
+    addEventListener("keydown", function (e) { if (e.key === "Escape") end(); });
+    v.addEventListener("ended", end);
+    $("#introSkip").addEventListener("click", end);
+    v.muted = true; v.playsInline = true; v.setAttribute("playsinline", ""); v.setAttribute("webkit-playsinline", "");
+    var p = v.play(); if (p && p.catch) p.catch(function () { setTimeout(end, 2500); });
+    box.addEventListener("touchstart", function () { if (v.paused && !done) v.play().catch(function () {}); }, { passive: true });
+    setTimeout(end, 3500);
+  })();
+
+  /* Videos de fondo: arrancan solos y se reintentan si el teléfono los frena (por ejemplo, modo ahorro de batería en iPhone) */
+  (function () {
+    var vids = $$("video").filter(function (v) { return v.id !== "introVideo"; });
+    vids.forEach(function (v) {
+      v.muted = true; v.defaultMuted = true; v.playsInline = true;
+      v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.setAttribute("webkit-playsinline", "");
+      v.removeAttribute("controls"); v.disablePictureInPicture = true;
+    });
+    function tryAll() { vids.forEach(function (v) { if (v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } }); }
+    tryAll();
+    addEventListener("load", tryAll);
+    ["touchstart", "pointerdown", "scroll", "keydown"].forEach(function (ev) { addEventListener(ev, tryAll, { passive: true, once: true }); });
+    document.addEventListener("visibilitychange", function () { if (!document.hidden) tryAll(); });
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting && e.target.paused) { var p = e.target.play(); if (p && p.catch) p.catch(function () {}); } }); });
+      vids.forEach(function (v) { io.observe(v); });
+    }
+  })();
+
+  /* Reloj minimalista con la hora de Argentina */
+  (function () {
+    var c = $("#clock"); if (!c) return;
+    for (var i = 0; i < 12; i++) { var t = document.createElement("span"); t.className = "tick"; t.style.transform = "rotate(" + (i * 30) + "deg)"; c.appendChild(t); }
+    var h = $(".h", c), m = $(".m", c), s = $(".s", c), txt = $("#clockTxt");
+    function tick() {
+      var parts = {};
+      try { new Intl.DateTimeFormat("en-GB", { timeZone: "America/Argentina/Buenos_Aires", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }).formatToParts(new Date()).forEach(function (p) { parts[p.type] = +p.value; }); }
+      catch (_) { var d = new Date(); parts = { hour: d.getHours(), minute: d.getMinutes(), second: d.getSeconds() }; }
+      var hh = parts.hour % 12, mm = parts.minute, ss = parts.second;
+      h.style.transform = "rotate(" + (hh * 30 + mm * .5) + "deg)";
+      m.style.transform = "rotate(" + (mm * 6 + ss * .1) + "deg)";
+      s.style.transform = "rotate(" + (ss * 6) + "deg)";
+      txt.textContent = "Bahía Blanca · " + String(parts.hour).padStart(2, "0") + ":" + String(mm).padStart(2, "0");
+    }
+    tick(); setInterval(tick, 1000);
+  })();
+
+  /* Avisos rotativos */
+  var notes = $$(".notice span"), ni = 0;
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) setInterval(function () { notes[ni].classList.remove("on"); ni = (ni + 1) % notes.length; notes[ni].classList.add("on"); }, 3800);
+
+  /* Cabecera con línea al bajar */
+  var head = $("header");
+  addEventListener("scroll", function () { head.classList.toggle("scrolled", scrollY > 10); }, { passive: true });
+
+  /* Tienda con filtros */
+  var current = "todo";
+  function card(p) {
+    var media = p.foto
+      ? '<img src="' + esc(p.foto) + '" alt="' + esc(p.name) + '" loading="lazy">' + (p.foto2 ? '<img class="alt" src="' + esc(p.foto2) + '" alt="" loading="lazy">' : "")
+      : '<span class="ph"><img src="assets/img/emblema-transparente.webp" alt="">Foto próximamente</span>';
+    var badge = p.agotado ? '<span class="badge badge-out">Agotado</span>'
+      : p.etiqueta ? '<span class="badge">' + esc(p.etiqueta) + "</span>"
+      : p.oferta ? '<span class="badge badge-sale">−' + p.oferta + "%</span>"
+      : p.avail.length === 1 ? '<span class="badge">Último talle</span>' : "";
+    return '<article class="card' + (p.agotado ? " is-out" : "") + '"><button type="button" class="card-media" data-open="' + esc(p.id) + '" aria-label="Ver ' + esc(p.name) + '">' + media +
+      badge + '<span class="quick">' + (p.agotado ? "Ver detalle" : "Ver y comprar") + '</span></button>' +
+      '<h3>' + esc(p.name) + '</h3><div class="meta"><span>' + esc(p.detail) + '</span><span class="price-box"><span class="price">' + (p.precio ? money(p.precio) : "Consultar") + '</span>' +
+      (p.oferta ? '<s class="was">' + money(p.precioAntes) + "</s>" : "") +
+      (p.precio && !p.agotado ? '<span class="cuotas">3 x ' + money(Math.round(p.precio / 3)) + '</span>' : "") + '</span></div></article>';
+  }
+  function inStockFirst(a, b) { return (a.agotado ? 1 : 0) - (b.agotado ? 1 : 0); }
+  function render(cat) {
+    if (cat !== "todo" && !CAT.categories.some(function (c) { return c.id === cat; })) cat = "todo";
+    current = cat;
+    var items = (cat === "todo" ? P.slice() : P.filter(function (p) { return p.cat === cat; })).sort(inStockFirst);
+    $("#grid").innerHTML = items.length ? items.map(card).join("") : '<p class="empty">Todavía no hay piezas cargadas en ' + esc(catName(cat)) + '.</p>';
+    $$(".chip").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.cat === cat ? "true" : "false"); });
+  }
+  function chips() {
+    $("#chips").innerHTML = '<button class="chip" type="button" data-cat="todo">Lo nuevo</button>' + CAT.categories.map(function (c) { return '<button class="chip" type="button" data-cat="' + esc(c.id) + '">' + esc(c.name) + "</button>"; }).join("");
+  }
+  function home() {
+    var items = P.filter(function (p) { return p.destacado; }).sort(inStockFirst);
+    if (items.length < 4) items = items.concat(P.filter(function (p) { return !p.destacado && !p.agotado && p.foto; })).slice(0, 4);
+    if ($("#homeGrid")) $("#homeGrid").innerHTML = items.slice(0, 8).map(card).join("");
+    if ($("#pieceCount")) $("#pieceCount").textContent = P.length;
+  }
+  function applyCatalog(cat) {
+    CAT = cat;
+    P = cat.products.filter(function (p) { return p.estado !== "borrador"; }).map(toView);
+    chips(); render(current); home();
+  }
+  $("#chips").addEventListener("click", function (e) { var b = e.target.closest(".chip"); if (b) render(b.dataset.cat); });
+  applyCatalog(CAT);
+  function validCatalog(c) { return c && Array.isArray(c.products) && Array.isArray(c.categories); }
+  try {
+    fetch("data/catalogo.json", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (c) {
+      if (!validCatalog(c)) return;
+      BASE = c;
+      var a = $("#admin"); if (a && !a.hidden) return;      // con el panel abierto manda lo que se está editando
+      applyCatalog(c);
+    }).catch(function () {});
+  } catch (_) {}
+  window.__CW__ = {
+    esc: esc, money: money, waNumber: waNumber,
+    getCatalog: function () { return JSON.parse(JSON.stringify(BASE)); },
+    applyCatalog: function (c) { applyCatalog(JSON.parse(JSON.stringify(c))); },
+    setBase: function (c) { BASE = JSON.parse(JSON.stringify(c)); applyCatalog(JSON.parse(JSON.stringify(c))); }
+  };
+  /* Dos vistas: inicio y la landing de Colección (#coleccion) */
+  var views = { home: $("#home"), coleccion: $("#coleccion"), nosotros: $("#nosotros") }, view = null, colOn = false, pendingScroll = null;
+  function viewFor(h) {
+    if (h === "#coleccion" || h === "#tienda") return "coleccion";
+    if (h === "#nosotros" || h === "#metodo") return "nosotros";
+    return "home";
+  }
+  function route() {
+    var h = location.hash, want = viewFor(h);
+    if (want !== view) {
+      view = want; colOn = want === "coleccion";
+      Object.keys(views).forEach(function (k) { views[k].hidden = k !== want; });
+      $$(".nav-l a").forEach(function (a) { a.removeAttribute("aria-current"); if (a.getAttribute("href") === "#" + want) a.setAttribute("aria-current", "page"); });
+      if (colOn) startReel();
+      if (h === "#" + want || !h || h === "#top") scrollTo(0, 0);
+    }
+    var target = pendingScroll || (h && h !== "#coleccion" && h !== "#nosotros" && h !== "#top" ? h : null); pendingScroll = null;
+    if (target) { var el = $(target); if (el) setTimeout(function () { el.scrollIntoView({ behavior: "smooth" }); }, 30); }
+  }
+  addEventListener("hashchange", route);
+  $$("[data-go]").forEach(function (el) {
+    el.addEventListener("click", function (e) {
+      e.preventDefault(); render(el.dataset.go);
+      if (location.hash === "#tienda") $("#tienda").scrollIntoView({ behavior: "smooth" });
+      else location.hash = "#tienda";
+    });
+  });
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a || a.hasAttribute("data-go")) return;
+    var h = a.getAttribute("href");
+    if (h === location.hash && h.length > 1) { e.preventDefault(); var el = $(h === "#coleccion" || h === "#nosotros" ? "#top" : h); if (el) el.scrollIntoView({ behavior: "smooth" }); }
+  });
+
+  /* Logo en 3D: capas apiladas que le dan espesor dorado */
+  (function () {
+    var spin = $("#emblemSpin"); if (!spin) return;
+    spin.innerHTML = '<img src="assets/img/emblema-transparente.webp" alt="">';
+    var box = $("#emblem3d");
+    addEventListener("pointermove", function (e) {
+      if (!colOn) return;
+      var x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
+      box.style.transform = "rotateX(" + (-y * 18) + "deg) rotateZ(" + (x * 4) + "deg)";
+    }, { passive: true });
+  })();
+
+  /* Carrusel curvo arrastrable (como el interior de un cilindro) */
+  var reelStarted = false;
+  function startReel() {
+    if (reelStarted) return; reelStarted = true;
+    var reel = $("#reel"); if (!reel) return;
+    var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var pool = P.filter(function (p) { return p.foto; });
+    var extra = [{ foto: "assets/img/lookbook-polo.webp", name: "Lookbook", id: null }, { foto: "assets/img/bordado-golf-poster.webp", name: "Línea golf", id: "polo-wotan-natural" }, { foto: "assets/img/chino-detalle.webp", name: "Pantalón chino de lino", id: "pantalon-chino-de-lino" }];
+    var items = pool.map(function (p) { return { foto: p.foto, name: p.name + (p.detail ? " · " + p.detail.split("·")[0].trim() : ""), id: p.id }; }).concat(extra).slice(0, 10);
+    reel.innerHTML = items.map(function (it) {
+      return '<a class="rcard" href="#tienda"' + (it.id ? ' data-pid="' + esc(it.id) + '"' : "") + '><img src="' + esc(it.foto) + '" alt="" draggable="false"><span class="rlab"><span class="dot" aria-hidden="true">+</span><span>' + esc(it.name) + "</span></span></a>";
+    }).join("");
+    var cards = $$(".rcard", reel);
+    $$("img", reel).forEach(function (im) { if (im.complete) im.classList.add("ok"); else im.addEventListener("load", function () { im.classList.add("ok"); }); });
+
+    var PITCH = 196, N = cards.length, LOOP = N * PITCH, AUTO = reduce ? 0 : 50;
+    var FW, C, R, u, W, off = 0, vel = 0, dragging = false, lastX = 0, lastT = 0, moved = 0, visible = true;
+    function measure() {
+      W = reel.clientWidth;
+      if (W <= 820) { u = 250 / 440; FW = W / u; } else { FW = 1440; u = W / FW; }
+      C = FW / 2; R = C - 14;
+      reel.style.height = (440 * u) + "px";
+    }
+    function corner(p, a, b, r) {
+      var ax = a[0] - p[0], ay = a[1] - p[1], bx = b[0] - p[0], by = b[1] - p[1];
+      var la = Math.hypot(ax, ay) || 1, lb = Math.hypot(bx, by) || 1;
+      return [[p[0] + ax / la * r, p[1] + ay / la * r], [p[0] + bx / lb * r, p[1] + by / lb * r]];
+    }
+    function quad(pts, r) {
+      var d = "";
+      for (var k = 0; k < 4; k++) {
+        var p = pts[k], c = corner(p, pts[(k + 3) % 4], pts[(k + 1) % 4], r);
+        d += (k ? "L" : "M") + c[0][0].toFixed(1) + " " + c[0][1].toFixed(1) + "Q" + p[0].toFixed(1) + " " + p[1].toFixed(1) + " " + c[1][0].toFixed(1) + " " + c[1][1].toFixed(1);
+      }
+      return "path('" + d + "Z')";
+    }
+    function layout() {
+      for (var i = 0; i < N; i++) {
+        var el = cards[i], t = ((i * PITCH + off) % LOOP + LOOP) % LOOP - LOOP / 2;
+        var x = C + t * (1 + 0.083 * Math.pow(t / R, 2)), d = Math.abs(x - C) / R;
+        var w = 170 + 48 * d * d, xl = x - w / 2, xr = x + w / 2;
+        if (xr < -40 || xl > FW + 40) { el.style.visibility = "hidden"; continue; }
+        el.style.visibility = "visible";
+        var hl = 280 + 92 * Math.pow(Math.min(Math.abs(xl - C) / R, 1.2), 2.6), hr = 280 + 92 * Math.pow(Math.min(Math.abs(xr - C) / R, 1.2), 2.6);
+        var H = Math.max(hl, hr), yc = 220 - 12 * d * d, wp = w * u, Hp = H * u;
+        el.style.width = wp + "px"; el.style.height = Hp + "px";
+        el.style.transform = "translate(" + (xl * u).toFixed(1) + "px," + ((yc - H / 2) * u).toFixed(1) + "px)";
+        el.style.clipPath = quad([[0, (H - hl) / 2 * u], [wp, (H - hr) / 2 * u], [wp, (H + hr) / 2 * u], [0, (H + hl) / 2 * u]], 15 * u);
+      }
+    }
+    reel.addEventListener("pointerdown", function (e) { dragging = true; moved = 0; vel = 0; lastX = e.clientX; lastT = performance.now(); reel.classList.add("dragging"); try { reel.setPointerCapture(e.pointerId); } catch (_) {} });
+    reel.addEventListener("pointermove", function (e) {
+      if (!dragging) return;
+      var now = performance.now(), dx = (e.clientX - lastX) / u, dt = Math.max((now - lastT) / 1000, 0.001);
+      off += dx; moved += Math.abs(dx); vel = 0.8 * vel + 0.2 * (dx / dt); lastX = e.clientX; lastT = now;
+    });
+    function release() { dragging = false; reel.classList.remove("dragging"); }
+    ["pointerup", "pointercancel", "lostpointercapture"].forEach(function (ev) { reel.addEventListener(ev, release); });
+    reel.addEventListener("dragstart", function (e) { e.preventDefault(); });
+    cards.forEach(function (el) {
+      el.addEventListener("click", function (e) {
+        e.preventDefault(); e.stopPropagation();
+        if (moved > 6) return;
+        if (el.dataset.pid) openProduct(el.dataset.pid); else location.hash = "#lookbook";
+      });
+    });
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }).observe(reel);
+    addEventListener("resize", function () { measure(); layout(); });
+    measure(); layout();
+    var clock = document.documentElement.animate ? document.documentElement.animate([], { duration: 1e9 }) : null;
+    var prev = clock ? clock.currentTime : performance.now();
+    (function tick() {
+      requestAnimationFrame(tick);
+      var now = clock ? clock.currentTime : performance.now(), dt = Math.min(Math.max((now - prev) / 1000, 0), 0.05); prev = now;
+      if (!visible || !colOn) return;
+      if (!dragging) { off += vel * dt; vel *= Math.pow(0.05, dt); off -= AUTO * dt; }
+      layout();
+    })();
+  }
+
+  /* Panel lateral */
+  var panel = $("#panel"), scrim = $("#scrim"), lastFocus = null;
+  function openPanel(title) {
+    lastFocus = document.activeElement;
+    $("#panelTitle").textContent = title; panel.hidden = false;
+    requestAnimationFrame(function () { panel.classList.add("on"); scrim.classList.add("on"); });
+    document.body.style.overflow = "hidden"; setTimeout(function () { $("#panelX").focus(); }, 60);
+  }
+  function closePanel() {
+    panel.classList.remove("on"); scrim.classList.remove("on"); document.body.style.overflow = "";
+    setTimeout(function () { panel.hidden = true; if (lastFocus) lastFocus.focus(); }, 450);
+  }
+  $("#panelX").addEventListener("click", closePanel); scrim.addEventListener("click", closePanel);
+  addEventListener("keydown", function (e) { if (e.key === "Escape" && !panel.hidden) closePanel(); });
+
+  function openProduct(id) {
+    var p = byId(id); if (!p) return;
+    var fotos = p.fotos.slice(0, 8), cols = p.colores || [], color = cols.length === 1 ? cols[0].nombre : null, size = null;
+    function qty(t) { var cs = color != null ? [color] : (p.colorNames.length ? p.colorNames : [""]), n = 0; cs.forEach(function (c) { n += +(p.stock || {})[c + "|" + t] || 0; }); return n; }
+    if (p.avail.length === 1) size = p.avail[0];
+    var specs = [["Material", p.material], ["Calce", p.calce], ["Cuidados", p.cuidados], ["Código", p.sku]].filter(function (r) { return r[1]; });
+    $("#panelBody").innerHTML =
+      '<div class="pm-main">' + (fotos.length ? '<img id="pmImg" src="' + esc(fotos[0]) + '" alt="' + esc(p.name) + '">' : '<img class="ph" src="assets/img/emblema-transparente.webp" alt="">') + "</div>" +
+      (fotos.length > 1 ? '<div class="pm-thumbs">' + fotos.map(function (f, i) { return '<button type="button" data-i="' + i + '" aria-current="' + (i === 0) + '" aria-label="Foto ' + (i + 1) + '"><img src="' + esc(f) + '" alt=""></button>'; }).join("") + "</div>" : "") +
+      '<div><h2 class="pm-name">' + esc(p.name) + '</h2></div>' +
+      '<div class="pm-pay"><span class="pm-price">' + (p.precio ? money(p.precio) : "Precio a consultar") + (p.oferta ? ' <s class="was">' + money(p.precioAntes) + "</s>" : "") + '</span>' +
+      (p.precio && !p.agotado ? '<span class="pm-cuotas">3 cuotas sin interés de <b>' + money(Math.round(p.precio / 3)) + '</b> · o 1 pago</span>' : "") + "</div>" +
+      (p.agotado ? '<span class="pm-scarce">Sin stock por ahora</span>' : p.avail.length === 1 ? '<span class="pm-scarce">Último talle disponible</span>' : "") +
+      '<p class="muted">' + esc(p.desc || p.detail) + "</p>" +
+      (cols.length ? '<div><span class="label" style="display:block;margin-bottom:10px">Color' + (cols.length > 1 ? ': <span id="pmColor" class="muted">elegí uno</span>' : ": " + esc(cols[0].nombre)) + '</span><div class="swatches">' +
+        cols.map(function (c) { return '<button type="button" data-c="' + esc(c.nombre) + '" aria-pressed="' + (c.nombre === color) + '" aria-label="' + esc(c.nombre) + '" title="' + esc(c.nombre) + '" style="background:' + okHex(c.hex) + '"></button>'; }).join("") + "</div></div>" : "") +
+      '<div><span class="label" style="display:block;margin-bottom:10px">Talle</span>' + (p.talles && p.talles.length ? '<div class="sizes" id="pmSizes"></div>'
+        : '<p class="muted" style="font-size:.88rem">Consultanos los talles disponibles.</p>') + "</div>" +
+      (specs.length ? '<dl class="specs">' + specs.map(function (r) { return "<dt>" + esc(r[0]) + "</dt><dd>" + esc(r[1]) + "</dd>"; }).join("") + "</dl>" : "");
+    function sizes() {
+      var box = $("#pmSizes"); if (!box) return;
+      if (size && !qty(size)) size = null;
+      box.innerHTML = p.talles.map(function (t) { var n = qty(t); return '<button type="button" data-t="' + esc(t) + '" aria-pressed="' + (t === size) + '"' + (n ? "" : ' disabled aria-label="Talle ' + esc(t) + ' sin stock"') + ">" + esc(t) + "</button>"; }).join("");
+    }
+    function foot() {
+      var f = $("#panelFoot"), n = waNumber((CAT.ajustes || {}).whatsapp);
+      var needSize = p.talles && p.talles.length && !size, needColor = cols.length > 1 && !color;
+      function link(msg) { return n ? "https://wa.me/" + n + "?text=" + encodeURIComponent(msg) : "https://ig.me/m/CASAWODEN"; }
+      var via = n ? "WhatsApp" : "Instagram";
+      if (p.agotado) {
+        f.innerHTML = '<a class="btn" href="' + esc(link("Hola Casa Woden! Me avisan cuando vuelva a entrar " + p.name + "?")) + '" target="_blank" rel="noopener">Avisame cuando vuelva</a>' +
+          '<small>Escribinos por ' + via + ' y te avisamos cuando entre de nuevo tu talle.</small>';
+        return;
+      }
+      if (!p.agotado && (needSize || needColor)) {
+        f.innerHTML = '<button class="btn" type="button" disabled>' + (needColor ? "Elegí un color" : "Elegí tu talle") + '</button>' +
+          '<small>' + (n ? "Después te abrimos WhatsApp con tu pedido ya escrito para coordinar el pago y el envío." : "Después nos escribís por Instagram para coordinar el pago y el envío.") + '</small>';
+        return;
+      }
+      var msg = "Hola Casa Woden! Quiero comprar:\n• " + p.name + (size ? "\n• Talle: " + size : "") + (color ? "\n• Color: " + color : "") +
+        (p.precio ? "\n• Precio: " + money(p.precio) : "") + "\n¿Cómo seguimos con el pago y el envío?";
+      f.innerHTML = '<a class="btn" href="' + esc(link(msg)) + '" target="_blank" rel="noopener">Comprar por ' + via + '</a>' +
+        '<small>Coordinamos el pago (Mercado Pago, transferencia o 3 cuotas sin interés) y el envío a todo el país. Cambios en 30 días.</small>';
+    }
+    sizes(); foot();
+    $("#panelBody").onclick = function (e) {
+      var b = e.target.closest("button"); if (!b || !$("#panelBody").contains(b)) return;
+      if (b.closest(".pm-thumbs")) { $("#pmImg").src = fotos[+b.dataset.i]; $$(".pm-thumbs button", panel).forEach(function (o) { o.setAttribute("aria-current", o === b); }); }
+      else if (b.dataset.c != null) { color = b.dataset.c; $$(".swatches button", panel).forEach(function (o) { o.setAttribute("aria-pressed", o === b); }); var pc = $("#pmColor"); if (pc) { pc.textContent = color; pc.className = ""; } sizes(); foot(); }
+      else if (b.dataset.t != null && !b.disabled) { size = b.dataset.t; sizes(); foot(); }
+    };
+    openPanel(catName(p.cat));
+  }
+  document.addEventListener("click", function (e) { var t = e.target.closest && e.target.closest("[data-open]"); if (t) { e.preventDefault(); openProduct(t.dataset.open); } });
+
+  /* Menú en celular */
+  $("#menuBtn").addEventListener("click", function () {
+    $("#panelBody").innerHTML = '<nav class="drawer-nav"><a href="#coleccion">Colección</a><a href="#golf">Golf</a><a href="#lookbook">Lookbook</a><a href="#privada">Colección privada</a><a href="#nosotros">Quiénes somos</a><a href="#servicios">Servicios</a><a href="#torneo">Torneo</a><a href="#cita">Sesión privada</a></nav>';
+    $("#panelFoot").innerHTML = '<a class="btn" href="#tienda">Ver la colección</a><a class="btn btn-ghost" href="https://ig.me/m/CASAWODEN" target="_blank" rel="noopener">Escribinos por Instagram</a>';
+    $$(".drawer-nav a", panel).forEach(function (a) {
+      a.addEventListener("click", function () {
+        var h = a.getAttribute("href");
+        closePanel();
+        // el panel bloquea el scroll mientras está abierto: bajamos a la sección cuando termina de cerrarse
+        setTimeout(function () { var el = $(h); if (el && !el.closest("[hidden]")) el.scrollIntoView({ behavior: "smooth" }); }, 480);
+      });
+    });
+    openPanel("Menú");
+  });
+
+  route();
+})();
+</script>
+
+<script>
+/* La marca del golf: la tarjeta gira en 3D con el scroll y se inclina con el mouse */
+(function () {
+  "use strict";
+  var sec = document.getElementById("golf"), card = document.getElementById("gCard");
+  if (!sec || !card) return;
+  var word = sec.querySelector(".g-bigword");
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var mx = 0, my = 0, tx = 0, ty = 0, visible = true;
+  sec.addEventListener("pointermove", function (e) {
+    var r = card.getBoundingClientRect();
+    mx = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width - 0.5) * 2));
+    my = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height - 0.5) * 2));
+  }, { passive: true });
+  sec.addEventListener("pointerleave", function () { mx = 0; my = 0; });
+  if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }, { rootMargin: "120px" }).observe(sec);
+  function progress() {
+    var r = sec.getBoundingClientRect();
+    return Math.min(Math.max((innerHeight - r.top) / (innerHeight + r.height), 0), 1);
+  }
+  (function frame() {
+    requestAnimationFrame(frame);
+    if (!visible) return;
+    var p = progress();
+    tx += (mx - tx) * 0.08; ty += (my - ty) * 0.08;
+    var ry = (reduce ? -10 : -24 + p * 36) + tx * 9;     // gira de -24° a +12° mientras pasa la sección
+    var rx = 4 - ty * 7 - (reduce ? 0 : (p - 0.5) * 6);
+    card.style.setProperty("--ry", ry.toFixed(2) + "deg");
+    card.style.setProperty("--rx", rx.toFixed(2) + "deg");
+    if (word && !reduce) word.style.transform = "translateX(" + ((0.5 - p) * 24).toFixed(2) + "%)";
+  })();
+})();
+</script>
+
+<script>
+/* Hero: el logo queda quieto hasta que bajás. Con la rueda gira (48 cuadros, a velocidad pareja y con
+   deslizamiento suave) y, mientras queda de canto, sube en degradé el segundo hero: la cancha con el
+   logo de Casa Woden Golf */
+(function () {
+  "use strict";
+  var sec = document.querySelector(".hs");
+  if (!sec) return;
+  var media = sec.querySelector(".hs-media"), cv = media.querySelector("canvas"), ctx = cv.getContext("2d");
+  var live = sec.classList.contains("hs-js");
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var stick = sec.querySelector(".hs-stick"), logo = sec.querySelector(".hs-logo"), copy = sec.querySelector(".hs-copy"),
+      hint = sec.querySelector(".hs-hint"), garm = sec.querySelector(".hs-garm"),
+      gcopy = sec.querySelector(".hs-garm-copy"), gimgs = [].slice.call(sec.querySelectorAll(".hs-fig img"));
+  var ANG = [0.0, 0.0, 0.0494, 0.0699, 0.0782, 0.0989, 0.1049, 0.131, 0.14, 0.1605, 0.1717, 0.1921, 0.2046, 0.2221, 0.2384, 0.2585, 0.2773, 0.295, 0.3117, 0.3334, 0.3484, 0.37, 0.3888, 0.4084, 0.4288, 0.4499, 0.473, 0.4939, 0.5181, 0.5401, 0.564, 0.5872, 0.6109, 0.6352, 0.66, 0.6842, 0.7101, 0.7355, 0.7604, 0.786, 0.8122, 0.8391, 0.8648, 0.8921, 0.9183, 0.9453, 0.9731, 1.0];                               // giro de cada cuadro, de 0 (de frente) a 1 (de canto)
+  var EDGE = ANG.length - 1;
+  var T_ROT = [0.03, 0.44], T_ZOOM = [0.03, 0.44], T_FADE = [0.32, 0.7], T_GONE = [0.3, 0.46], T_COPY = [0.62, 0.82];
+  var BG = "#030a16";
+  var frames = [], ok = [], set = "", drawnKey = "", raf = 0, vis = true, lastP = -1, stickTop = 64, small = false, started = false;
+  var cur = -1, lastT = 0;
+  function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+  function seg(p, r) { return clamp((p - r[0]) / (r[1] - r[0])); }
+  function ease(x) { return x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; }
+  function smooth(x) { return x * x * (3 - 2 * x); }
+  function load(i) {
+    if (frames[i]) return;
+    var im = new Image();
+    im.decoding = "async";
+    im.onload = function () { ok[i] = true; req(); };
+    im.src = "assets/hero-seq2/" + set + (i < 10 ? "0" : "") + i + ".webp";
+    frames[i] = im;
+  }
+  function start() {                                // se piden ya, de lo general a lo fino
+    if (started || !set) return;
+    started = true;
+    load(0);
+    if (!live) return;
+    load(EDGE);
+    [16, 8, 4, 2, 1].forEach(function (s) { for (var i = 0; i <= EDGE; i += s) load(i); });
+  }
+  function size() {
+    var w = media.offsetWidth, h = media.offsetHeight;
+    if (!w || !h) return false;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+    small = innerWidth <= 760;
+    if (!set) { set = cv.width > 1000 ? "d" : "m"; start(); }
+    stickTop = parseFloat(getComputedStyle(stick).top) || 64;
+    drawnKey = ""; lastP = -1;
+    return true;
+  }
+  function nearest(i) {
+    if (ok[i]) return i;
+    for (var d = 1; d <= EDGE; d++) {
+      if (i - d >= 0 && ok[i - d]) return i - d;
+      if (i + d <= EDGE && ok[i + d]) return i + d;
+    }
+    return -1;
+  }
+  function frameAt(u) {                             // giro pedido -> cuadro (con fracción)
+    if (u <= 0) return 0;
+    if (u >= 1) return EDGE;
+    var j = 0;
+    while (j < EDGE - 1 && ANG[j + 1] < u) j++;
+    var a = ANG[j], b = ANG[j + 1];
+    return j + (b > a ? clamp((u - a) / (b - a)) : 1);
+  }
+  function rect() {                                 // el cuadro 16:9 contenido en el lienzo
+    var cw = cv.width, ch = cv.height, s = Math.min(cw / 1280, ch / 720), dw = 1280 * s, dh = 720 * s;
+    return [(cw - dw) / 2, (ch - dh) / 2, dw, dh];
+  }
+  function paint(p) {
+    var r = rect(), cw = cv.width, ch = cv.height;
+    var x = frameAt(seg(p, T_ROT)), b0 = Math.floor(x), k0 = nearest(b0), fr = x - b0, k1 = Math.min(EDGE, b0 + 1);
+    if (k0 < 0) return;
+    if (k0 !== b0 || fr < 0.04 || !ok[k1] || k1 === k0) k1 = -1;
+    var key = "f" + k0 + (k1 >= 0 ? "_" + Math.round(fr * 16) : "");
+    if (key === drawnKey) return;
+    drawnKey = key;
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = BG; ctx.fillRect(0, 0, cw, ch);
+    ctx.drawImage(frames[k0], r[0], r[1], r[2], r[3]);
+    if (k1 >= 0) {                                  // fundido entre cuadros vecinos: el giro no salta
+      ctx.globalAlpha = Math.round(fr * 16) / 16;
+      ctx.drawImage(frames[k1], r[0], r[1], r[2], r[3]);
+      ctx.globalAlpha = 1;
+    }
+  }
+  function progress() {
+    var r = sec.getBoundingClientRect(), dist = r.height - stick.offsetHeight;
+    return dist > 0 ? clamp((stickTop - r.top) / dist) : 0;
+  }
+  function render(p) {
+    paint(p);
+    if (p === lastP) return;
+    lastP = p;
+    var c = seg(p, [0.03, 0.16]);                   // el texto inicial se retira
+    copy.style.opacity = (1 - c).toFixed(3);
+    copy.style.transform = c && !reduce ? "translate3d(0," + (-28 * c).toFixed(1) + "px,0)" : "";
+    copy.style.visibility = c >= 1 ? "hidden" : "";
+    hint.style.opacity = (1 - seg(p, [0, 0.05])).toFixed(3);
+    var sc = reduce ? 1 : 1 + ease(seg(p, T_ZOOM)) * (small ? 0.5 : 0.16);
+    media.style.transform = sc === 1 ? "" : "scale(" + sc.toFixed(4) + ")";
+    var v = seg(p, T_FADE), a = -35 + v * 135;      // degradé que sube y deja ver el segundo hero
+    var m = v > 0 ? "linear-gradient(to top,transparent " + a.toFixed(2) + "%,#000 " + (a + 35).toFixed(2) + "%)" : "";
+    logo.style.webkitMaskImage = m; logo.style.maskImage = m;
+    var gone = seg(p, T_GONE);                       // el logo que gira se apaga al quedar de canto
+    media.style.opacity = gone ? (1 - smooth(gone)).toFixed(3) : "";
+    logo.style.visibility = v >= 1 || gone >= 1 ? "hidden" : "";
+    garm.style.visibility = v > 0 ? "visible" : "";
+    var gz = reduce ? "1" : (1.08 - 0.08 * ease(seg(p, [T_FADE[0], 1]))).toFixed(4);
+    gimgs.forEach(function (im) { im.style.transform = "scale(" + gz + ")"; });
+    var t2 = seg(p, T_COPY);                        // aparece el texto del segundo hero
+    gcopy.style.opacity = t2.toFixed(3);
+    gcopy.style.transform = reduce ? "" : "translate3d(0," + (24 * (1 - t2)).toFixed(1) + "px,0)";
+    gcopy.style.visibility = t2 > 0 ? "visible" : "";
+    sec.classList.toggle("is-open", t2 > 0.5);
+  }
+  function tick(now) {                              // la animación sigue a la rueda con un deslizamiento suave
+    raf = 0;
+    if (!cv.width && !size()) return;
+    if (!live) { paint(0); return; }
+    var target = progress();
+    if (cur < 0) cur = target;
+    var dt = lastT ? Math.min(0.064, (now - lastT) / 1000) : 1 / 60;
+    cur += (target - cur) * (1 - Math.exp(-dt * 9));
+    if (Math.abs(target - cur) < 0.0003) { cur = target; lastT = 0; } else { lastT = now; req(); }
+    render(cur);
+  }
+  function req() { if (!raf) raf = requestAnimationFrame(tick); }
+  if ("IntersectionObserver" in window) new IntersectionObserver(function (es) {
+    var was = vis;
+    vis = es[0].isIntersecting;
+    if (vis) { if (!was) cur = -1; size(); req(); }
+  }, { rootMargin: "200px 0px" }).observe(sec);
+  if (live) addEventListener("scroll", function () { if (vis) req(); }, { passive: true });
+  addEventListener("resize", function () { if (size()) req(); });
+  size(); req();
+})();
+</script>
+
+<script>
+/* Navidad: caen copos de nieve unos segundos al entrar y después se apagan solos */
+(function () {
+  "use strict";
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var cv = document.createElement("canvas"), ctx = cv.getContext("2d");
+  if (!ctx) return;
+  cv.className = "snow"; cv.setAttribute("aria-hidden", "true");
+  document.body.appendChild(cv);
+  var W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2), flakes = [], t0 = 0, SPAWN = 6000, END = 10500;
+  function size() { W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+  size(); addEventListener("resize", size);
+  var N = Math.round(Math.min(110, Math.max(45, W / 13)));
+  function flake(top) {
+    var r = 1 + Math.random() * 2.6, star = Math.random() < 0.22;
+    return { x: Math.random() * W, y: top ? -10 - Math.random() * H * 0.6 : Math.random() * -40, r: star ? r + 3 : r,
+             vy: 0.5 + r * 0.32 + Math.random() * 0.4, sway: Math.random() * 6.28, sw: 0.4 + Math.random() * 0.8,
+             a: 0.55 + Math.random() * 0.4, star: star, rot: Math.random() * 6.28 };
+  }
+  for (var i = 0; i < N; i++) flakes.push(flake(true));
+  function drawStar(f) {
+    ctx.save(); ctx.translate(f.x, f.y); ctx.rotate(f.rot);
+    ctx.strokeStyle = "rgba(255,255,255," + f.a + ")"; ctx.lineWidth = 1.1; ctx.beginPath();
+    for (var k = 0; k < 3; k++) { var an = k * Math.PI / 3; ctx.moveTo(-Math.cos(an) * f.r, -Math.sin(an) * f.r); ctx.lineTo(Math.cos(an) * f.r, Math.sin(an) * f.r); }
+    ctx.stroke(); ctx.restore();
+  }
+  function frame(now) {
+    if (!t0) t0 = now;
+    var el = now - t0;
+    ctx.clearRect(0, 0, W, H);
+    var alive = 0;
+    for (var i = 0; i < flakes.length; i++) {
+      var f = flakes[i];
+      f.y += f.vy; f.sway += 0.012 * f.sw; f.x += Math.sin(f.sway) * 0.45; f.rot += 0.004;
+      if (f.y > H + 12) { if (el < SPAWN) { flakes[i] = flake(false); } continue; }
+      alive++;
+      if (f.star) drawStar(f);
+      else { ctx.fillStyle = "rgba(255,255,255," + f.a + ")"; ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.283); ctx.fill(); }
+    }
+    if (el > END - 1600) cv.style.opacity = "0";
+    if (el < END && alive) requestAnimationFrame(frame); else cv.remove();
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+<script>
+/* Panel de administración de Casa Woden: entra solo la cuenta dueña de la página (claude.ai).
+   Productos con fotos, precio y precio anterior, colores, talles y stock por color y talle.
+   "Publicar cambios" guarda data/catalogo.json y la tienda se actualiza para todos. */
+(function () {
+  "use strict";
+  var CW = window.__CW__, root = document.getElementById("admin");
+  if (!CW || !root) return;
+  var esc = CW.esc, money = CW.money;
+  var q1 = function (s) { return root.querySelector(s); }, qa = function (s) { return [].slice.call(root.querySelectorAll(s)); };
+  var TALLES = [["Letras", ["XS", "S", "M", "L", "XL", "XXL", "XXXL"]], ["Camisas", ["38", "40", "42", "44", "46", "48"]], ["Pantalón", ["38", "40", "42", "44", "46", "48", "50", "52", "54"]], ["Único", ["Único"]]];
+  var COLORES = [["Negro", "#16181c"], ["Blanco", "#f4f2ec"], ["Marino", "#1d2a44"], ["Azul", "#2f4f86"], ["Celeste", "#a9c4dc"], ["Gris", "#8b8e93"], ["Beige", "#d8c6a5"], ["Natural", "#e9e0cc"], ["Camel", "#b0804c"], ["Chocolate", "#5a3b2a"], ["Verde", "#4c5e40"], ["Bordó", "#6d1d27"]];
+  var ETIQUETAS = ["", "Nuevo", "Últimas unidades", "Edición limitada", "Oferta", "Más vendido"];
+  var DRAFT_KEY = "cw-admin-borrador";
+  var S = { cat: null, dirty: false, tab: "productos", q: "", fcat: "", fest: "", ed: null, edIdx: -1, confirmDel: false, msg: null, busy: false, assets: null, artifact: null, who: null, isOpen: false };
+
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+  function colorsOf(p) { return p.colores && p.colores.length ? p.colores.map(function (c) { return c.nombre; }) : [""]; }
+  function sk(c, t) { return (c || "") + "|" + t; }
+  function stockOf(p, c, t) { return +((p.stock || {})[sk(c, t)]) || 0; }
+  function total(p) { var s = 0; colorsOf(p).forEach(function (c) { (p.talles || []).forEach(function (t) { s += stockOf(p, c, t); }); }); return s; }
+  function slug(s) { return String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60) || "item"; }
+  function uid(base, list) { var id = slug(base), n = 2, ids = list.map(function (x) { return x.id; }); var out = id; while (ids.indexOf(out) >= 0) out = id + "-" + n++; return out; }
+  function catName(id) { var c = (S.cat.categories || []).filter(function (c) { return c.id === id; })[0]; return c ? c.name : "Sin categoría"; }
+  function saveDraft() { try { localStorage.setItem(DRAFT_KEY, JSON.stringify({ t: Date.now(), cat: S.cat })); } catch (_) {} }
+  function dropDraft() { try { localStorage.removeItem(DRAFT_KEY); } catch (_) {} }
+  function markDirty() { S.dirty = true; saveDraft(); CW.applyCatalog(S.cat); }
+  function flash(text, kind) { S.msg = { text: text, kind: kind || "ok" }; paintMsg(); clearTimeout(flash.t); flash.t = setTimeout(function () { S.msg = null; paintMsg(); }, kind === "err" ? 9000 : 4000); }
+  function paintMsg() { var m = q1(".ad-msg"); if (!m) return; m.textContent = S.msg ? S.msg.text : ""; m.className = "ad-msg" + (S.msg ? " on " + S.msg.kind : ""); }
+
+  /* ---------- acceso ---------- */
+  function capability(name) {
+    try { return window.claude && window.claude.use ? window.claude.use(name) : Promise.resolve(null); } catch (_) { return Promise.resolve(null); }
+  }
+  /* En Cloudflare no existe window.claude: el acceso es con contraseña y el catálogo se guarda en el servidor (/api). */
+  function isServer() { return !(window.claude && window.claude.use); }
+  function api(path, opts) {
+    opts = opts || {}; opts.headers = Object.assign({ "X-CW": "1" }, opts.headers || {}); opts.credentials = "same-origin";
+    return fetch(path, opts).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (j) {
+        if (!r.ok) { var e = new Error(j.code || "upstream_error"); e.code = r.status === 401 && path !== "/api/login" ? "session" : (j.code || "upstream_error"); throw e; }
+        return j;
+      });
+    });
+  }
+  function serverOpen() {
+    root.innerHTML = '<div class="ad-login"><img src="assets/img/emblema-transparente.webp" alt=""><p class="ad-wait">Verificando acceso…</p></div>';
+    api("/api/me").then(function (j) {
+      if (!j.ok) return pwLogin(j.configured === false ? "Todavía no está configurada la contraseña de administración en Cloudflare." : "");
+      S.who = { server: true };
+      S.artifact = { publish: function (files) { return api("/api/catalog", { method: "PUT", headers: { "content-type": "application/json" }, body: files["data/catalogo.json"].content }); } };
+      S.assets = { upload: function (blob) { return api("/api/upload", { method: "POST", headers: { "content-type": blob.type || "image/webp" }, body: blob }); } };
+      start();
+    }, function () { login(null); });
+  }
+  function pwLogin(err) {
+    root.innerHTML = '<div class="ad-login"><img src="assets/img/emblema-transparente.webp" alt=""><span class="label">Casa Woden</span><h1>Administración</h1>' +
+      '<form class="ad-pw" id="adPwForm"><label for="adPw">Contraseña</label><input id="adPw" type="password" autocomplete="current-password" required>' +
+      '<p class="ad-pw-err" role="alert">' + esc(err || "") + '</p>' +
+      '<div class="ad-login-actions"><button type="submit" class="btn">Entrar</button><button type="button" class="btn btn-ghost" data-a="close">Volver a la tienda</button></div></form></div>';
+    var i = q1("#adPw"); if (i) i.focus();
+  }
+  function doLogin(pw) {
+    var b = q1('#adPwForm [type="submit"]'); if (b) { b.disabled = true; b.textContent = "Entrando…"; }
+    api("/api/login", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ password: pw }) }).then(serverOpen, function (e) {
+      pwLogin(e.code === "bad_password" ? "Contraseña incorrecta." : e.code === "rate_limited" ? "Demasiados intentos. Esperá 15 minutos y probá de nuevo." : e.code === "not_configured" ? "Todavía no está configurada la contraseña de administración en Cloudflare." : "No se pudo entrar. Probá de nuevo.");
+    });
+  }
+  function open() {
+    S.isOpen = true; root.hidden = false; document.body.classList.add("ad-lock");
+    if (isServer()) return serverOpen();
+    root.innerHTML = '<div class="ad-login"><img src="assets/img/emblema-transparente.webp" alt=""><p class="ad-wait">Verificando acceso…</p></div>';
+    var done = false, timer = setTimeout(function () { if (!done) { done = true; login(null); } }, 12000);
+    capability("user").then(function (u) {
+      if (done) return;
+      if (!u) { done = true; clearTimeout(timer); return login(null); }
+      return Promise.resolve(u.canEdit()).then(function (ok) {
+        if (done) return; done = true; clearTimeout(timer);
+        if (!ok) return login(u);
+        S.who = u;
+        return Promise.all([capability("artifact"), capability("assets")]).then(function (r) { S.artifact = r[0]; S.assets = r[1]; start(); });
+      });
+    }).catch(function () { if (!done) { done = true; clearTimeout(timer); login(null); } });
+  }
+  function close() {
+    S.isOpen = false; root.hidden = true; root.innerHTML = ""; document.body.classList.remove("ad-lock");
+    if (location.hash === "#admin") history.replaceState(null, "", location.pathname + location.search);
+  }
+  function login(u) {
+    root.innerHTML = '<div class="ad-login"><img src="assets/img/emblema-transparente.webp" alt="">' +
+      '<span class="label">Casa Woden</span><h1>Administración</h1>' +
+      (u ? '<p>Esta cuenta no tiene permiso para editar la tienda. Entrá con la cuenta dueña de Casa Woden.</p>'
+         : '<p>Para entrar, abrí esta página con tu cuenta de Casa Woden iniciada en claude.ai. Esa cuenta es la llave: nadie más puede editar.</p>') +
+      '<div class="ad-login-actions"><button type="button" class="btn" data-a="retry">Entrar</button><button type="button" class="btn btn-ghost" data-a="close">Volver a la tienda</button></div></div>';
+  }
+  function start() {
+    var base = CW.getCatalog(), draft = null;
+    try { draft = JSON.parse(localStorage.getItem(DRAFT_KEY) || "null"); } catch (_) {}
+    S.cat = clone(base); S.dirty = false;
+    if (draft && draft.cat && draft.cat.products) { S.cat = draft.cat; S.dirty = true; CW.applyCatalog(S.cat); }
+    S.tab = "productos"; S.ed = null; paint();
+    if (S.dirty) flash("Tenés cambios sin publicar guardados en este navegador.", "info");
+  }
+
+  /* ---------- pintado ---------- */
+  var painting = false;
+  function paint() {
+    if (!S.cat || painting) return;
+    painting = true;
+    try { paintNow(); } finally { painting = false; }
+  }
+  function paintNow() {
+    root.innerHTML = '<div class="ad">' + top() + '<div class="ad-msg" role="status" aria-live="polite"></div><main class="ad-main">' + (S.ed ? editor() : S.tab === "categorias" ? cats() : S.tab === "ajustes" ? ajustes() : list()) + "</main></div>";
+    paintMsg();
+  }
+  function top() {
+    return '<header class="ad-top"><div class="ad-brand"><img src="assets/img/emblema-transparente.webp" alt=""><div><b>Casa Woden</b><span>Administración</span></div></div>' +
+      '<nav class="ad-tabs" aria-label="Secciones">' +
+      '<button type="button" data-a="tab" data-v="productos" aria-current="' + (S.tab === "productos" && !S.ed) + '">Productos</button>' +
+      '<button type="button" data-a="tab" data-v="categorias" aria-current="' + (S.tab === "categorias" && !S.ed) + '">Categorías</button>' +
+      '<button type="button" data-a="tab" data-v="ajustes" aria-current="' + (S.tab === "ajustes" && !S.ed) + '">Ajustes</button></nav>' +
+      '<div class="ad-top-actions">' + (S.dirty ? '<span class="ad-pending">Cambios sin publicar</span>' : '<span class="ad-ok">Todo publicado</span>') +
+      (S.dirty && !S.busy ? '<button type="button" class="tlink ad-discard" data-a="discard">' + (S.confirmDiscard ? "¿Descartar todo?" : "Descartar") + "</button>" : "") +
+      (isServer() ? '<button type="button" class="tlink" data-a="logout">Salir</button>' : "") +
+      '<button type="button" class="btn btn-ghost ad-sm" data-a="close">Ver tienda</button>' +
+      '<button type="button" class="btn ad-sm" data-a="publish"' + (S.dirty && !S.busy ? "" : " disabled") + '>' + (S.busy ? "Publicando…" : "Publicar cambios") + "</button></div></header>";
+  }
+  function stats() {
+    var act = S.cat.products.filter(function (p) { return p.estado !== "borrador"; });
+    var units = 0, out = 0, low = 0;
+    act.forEach(function (p) { var t = total(p); units += t; if (!t) out++; else if (t <= 2) low++; });
+    function box(n, l, f) { return '<button type="button" class="ad-stat" data-a="fest" data-v="' + f + '"><b>' + n + "</b><span>" + l + "</span></button>"; }
+    return '<div class="ad-stats">' + box(act.length, "Productos activos", "activos") + box(units, "Unidades en stock", "") + box(out, "Agotados", "agotados") + box(low, "Stock bajo (1–2)", "bajo") + "</div>";
+  }
+  function filtered() {
+    var q = S.q.trim().toLowerCase();
+    return S.cat.products.map(function (p, i) { return { p: p, i: i }; }).filter(function (x) {
+      var p = x.p, t = total(p);
+      if (q && (p.name + " " + (p.sku || "") + " " + catName(p.cat)).toLowerCase().indexOf(q) < 0) return false;
+      if (S.fcat && p.cat !== S.fcat) return false;
+      if (S.fest === "activos" && p.estado === "borrador") return false;
+      if (S.fest === "borradores" && p.estado !== "borrador") return false;
+      if (S.fest === "agotados" && (t || p.estado === "borrador")) return false;
+      if (S.fest === "bajo" && !(t > 0 && t <= 2)) return false;
+      return true;
+    });
+  }
+  function list() {
+    var rows = filtered();
+    var opts = '<option value="">Todas las categorías</option>' + S.cat.categories.map(function (c) { return '<option value="' + esc(c.id) + '"' + (S.fcat === c.id ? " selected" : "") + ">" + esc(c.name) + "</option>"; }).join("");
+    var est = [["", "Todos los estados"], ["activos", "Activos"], ["borradores", "Borradores"], ["agotados", "Agotados"], ["bajo", "Stock bajo"]].map(function (o) { return '<option value="' + o[0] + '"' + (S.fest === o[0] ? " selected" : "") + ">" + o[1] + "</option>"; }).join("");
+    return '<div class="ad-head"><div><h1>Productos</h1><p class="muted">' + S.cat.products.length + ' en total. Tocá uno para editarlo.</p></div><button type="button" class="btn" data-a="new">+ Agregar producto</button></div>' +
+      stats() +
+      '<div class="ad-filters"><input type="search" id="adQ" placeholder="Buscar por nombre, código o categoría" value="' + esc(S.q) + '" aria-label="Buscar productos">' +
+      '<select id="adCat" aria-label="Filtrar por categoría">' + opts + '</select><select id="adEst" aria-label="Filtrar por estado">' + est + "</select></div>" +
+      '<div class="ad-list" role="list">' + (rows.length ? rows.map(row).join("") : '<p class="ad-empty">No hay productos con esos filtros.</p>') + "</div>";
+  }
+  function row(x) {
+    var p = x.p, t = total(p), cls = p.estado === "borrador" ? "draft" : !t ? "out" : t <= 2 ? "low" : "ok";
+    var lab = p.estado === "borrador" ? "Borrador" : !t ? "Agotado" : t + (t === 1 ? " unidad" : " unidades");
+    return '<button type="button" class="ad-row" role="listitem" data-a="edit" data-i="' + x.i + '">' +
+      (p.fotos && p.fotos[0] ? '<img src="' + esc(p.fotos[0]) + '" alt="" loading="lazy">' : '<span class="ad-noimg">Sin foto</span>') +
+      '<span class="ad-row-name"><b>' + esc(p.name || "Sin nombre") + "</b><small>" + esc(catName(p.cat)) + (p.sku ? " · " + esc(p.sku) : "") + (p.destacado ? " · ★ Destacado" : "") + "</small></span>" +
+      '<span class="ad-row-price">' + (p.precio ? money(p.precio) : "Consultar") + (p.precioAntes > p.precio ? "<s>" + money(p.precioAntes) + "</s>" : "") + "</span>" +
+      '<span class="ad-pill ' + cls + '">' + lab + "</span></button>";
+  }
+
+  /* ---------- editor de producto ---------- */
+  function field(id, label, input, hint) { return '<label class="ad-field" for="' + id + '"><span>' + label + "</span>" + input + '<small id="h-' + id + '">' + (hint || "") + "</small></label>"; }
+  function txt(id, k, ph) { return '<input id="' + id + '" data-k="' + k + '" value="' + esc(S.ed[k] == null ? "" : S.ed[k]) + '"' + (ph ? ' placeholder="' + esc(ph) + '"' : "") + ">"; }
+  function num(id, k, ph) { return '<input id="' + id + '" data-k="' + k + '" data-num="1" type="number" min="0" step="100" inputmode="numeric" value="' + (S.ed[k] == null ? "" : S.ed[k]) + '"' + (ph ? ' placeholder="' + esc(ph) + '"' : "") + ">"; }
+  function priceHints(p) {
+    var off = p.precio && p.precioAntes > p.precio ? Math.round((1 - p.precio / p.precioAntes) * 100) : 0;
+    return [p.precio ? "3 cuotas sin interés de " + money(Math.round(p.precio / 3)) : "", off ? "Se muestra tachado: " + off + "% de descuento" : "Si lo completás, se muestra tachado."];
+  }
+  function editor() {
+    var p = S.ed, isNew = S.edIdx < 0, t = total(p);
+    var catOpts = S.cat.categories.map(function (c) { return '<option value="' + esc(c.id) + '"' + (p.cat === c.id ? " selected" : "") + ">" + esc(c.name) + "</option>"; }).join("");
+    var etq = ETIQUETAS.map(function (e) { return '<option value="' + esc(e) + '"' + ((p.etiqueta || "") === e ? " selected" : "") + ">" + (e || "Sin etiqueta") + "</option>"; }).join("");
+    var off = p.precio && p.precioAntes > p.precio ? Math.round((1 - p.precio / p.precioAntes) * 100) : 0;
+    return '<div class="ad-ed-head"><button type="button" class="tlink" data-a="back">← Productos</button>' +
+      "<h1>" + (isNew ? "Nuevo producto" : esc(p.name || "Producto")) + "</h1>" +
+      '<div class="ad-ed-actions"><button type="button" class="btn btn-ghost ad-sm" data-a="back">Cancelar</button><button type="button" class="btn ad-sm" data-a="save">Guardar producto</button></div></div>' +
+      '<div class="ad-ed">' +
+      '<div class="ad-col">' +
+        '<section class="ad-card"><h2>Información</h2>' +
+          field("edName", "Nombre", txt("edName", "name", "Ej.: Polo Wotan Negro")) +
+          field("edDesc", "Descripción", '<textarea id="edDesc" data-k="desc" rows="5" placeholder="Tela, calce, ocasión de uso…">' + esc(p.desc || "") + "</textarea>") +
+        "</section>" +
+        '<section class="ad-card"><h2>Fotos</h2><p class="muted ad-note">La primera es la principal. La segunda aparece al pasar el mouse por la tarjeta.</p>' + photos() + "</section>" +
+        '<section class="ad-card"><h2>Variantes y stock</h2>' + variants() + "</section>" +
+      "</div>" +
+      '<div class="ad-col ad-side">' +
+        '<section class="ad-card"><h2>Estado</h2>' +
+          '<div class="ad-seg" role="radiogroup" aria-label="Estado">' +
+            '<button type="button" role="radio" data-a="estado" data-v="activo" aria-checked="' + (p.estado !== "borrador") + '">Activo</button>' +
+            '<button type="button" role="radio" data-a="estado" data-v="borrador" aria-checked="' + (p.estado === "borrador") + '">Borrador</button></div>' +
+          '<p class="muted ad-note">' + (p.estado === "borrador" ? "No se muestra en la tienda." : t ? "Se muestra en la tienda con " + t + (t === 1 ? " unidad." : " unidades.") : "Se muestra como Agotado.") + "</p>" +
+        "</section>" +
+        '<section class="ad-card"><h2>Precio</h2>' +
+          field("edPrecio", "Precio", num("edPrecio", "precio", "Vacío = Consultar"), priceHints(p)[0]) +
+          field("edAntes", "Precio anterior (opcional)", num("edAntes", "precioAntes", "Para mostrar oferta"), priceHints(p)[1]) +
+        "</section>" +
+        '<section class="ad-card"><h2>Organización</h2>' +
+          field("edCat", "Categoría", '<select id="edCat" data-k="cat">' + catOpts + "</select>") +
+          field("edEtq", "Etiqueta en la foto", '<select id="edEtq" data-k="etiqueta">' + etq + "</select>") +
+          '<label class="ad-check"><input type="checkbox" id="edDest" data-k="destacado"' + (p.destacado ? " checked" : "") + '><span>Destacado en el inicio ("Lo más elegido")</span></label>' +
+        "</section>" +
+        '<section class="ad-card"><h2>Detalles</h2>' +
+          field("edMat", "Material / composición", txt("edMat", "material", "Ej.: 100% lino")) +
+          field("edCalce", "Calce", txt("edCalce", "calce", "Ej.: Regular, entalla al cuerpo")) +
+          field("edCuid", "Cuidados", txt("edCuid", "cuidados", "Ej.: Lavar a mano, agua fría")) +
+          field("edSku", "Código (SKU)", txt("edSku", "sku", "Ej.: POL-WOT-NEG")) +
+        "</section>" +
+        (isNew ? "" : '<section class="ad-card ad-danger"><button type="button" class="btn btn-ghost ad-sm" data-a="dup">Duplicar producto</button>' +
+          '<button type="button" class="btn ad-sm ad-del" data-a="del">' + (S.confirmDel ? "Tocá de nuevo para eliminar" : "Eliminar producto") + "</button></section>") +
+      "</div></div>" +
+      '<div class="ad-ed-bottom"><button type="button" class="btn btn-ghost ad-sm" data-a="back">Cancelar</button><button type="button" class="btn ad-sm" data-a="save">Guardar producto</button></div>';
+  }
+  function photos() {
+    var f = S.ed.fotos || [];
+    return '<div class="ad-photos">' + f.map(function (src, i) {
+      return '<figure><img src="' + esc(src) + '" alt="Foto ' + (i + 1) + '">' + (i === 0 ? '<span class="ad-main-tag">Principal</span>' : "") +
+        '<figcaption><button type="button" data-a="phL" data-i="' + i + '" aria-label="Mover a la izquierda"' + (i ? "" : " disabled") + '>‹</button>' +
+        '<button type="button" data-a="phR" data-i="' + i + '" aria-label="Mover a la derecha"' + (i < f.length - 1 ? "" : " disabled") + '>›</button>' +
+        '<button type="button" data-a="phX" data-i="' + i + '" aria-label="Quitar foto">×</button></figcaption></figure>';
+    }).join("") +
+      (S.assets ? '<label class="ad-upload"><input type="file" id="adFiles" accept="image/*" multiple><span>+ Subir fotos</span><small>Se achican solas para que la página cargue rápido</small></label>'
+                : '<p class="muted ad-note">Subir fotos necesita la cuenta de Casa Woden con permiso de edición.</p>') + "</div>";
+  }
+  function variants() {
+    var p = S.ed, cs = colorsOf(p), ts = p.talles || [];
+    var colorRows = (p.colores || []).map(function (c, i) {
+      return '<div class="ad-color"><input type="color" data-a="cHex" data-i="' + i + '" value="' + esc(c.hex || "#999999") + '" aria-label="Color de muestra">' +
+        '<input data-a="cName" data-i="' + i + '" value="' + esc(c.nombre) + '" aria-label="Nombre del color"><button type="button" data-a="cX" data-i="' + i + '" aria-label="Quitar color">×</button></div>';
+    }).join("");
+    var presets = COLORES.filter(function (c) { return !(p.colores || []).some(function (x) { return x.nombre.toLowerCase() === c[0].toLowerCase(); }); })
+      .map(function (c) { return '<button type="button" class="ad-chip" data-a="cAdd" data-n="' + esc(c[0]) + '" data-h="' + c[1] + '"><i style="background:' + c[1] + '"></i>' + esc(c[0]) + "</button>"; }).join("");
+    var tchips = ts.map(function (t, i) { return '<span class="ad-tchip">' + esc(t) + '<button type="button" data-a="tX" data-i="' + i + '" aria-label="Quitar talle ' + esc(t) + '">×</button></span>'; }).join("");
+    var tpre = TALLES.map(function (g, i) { return '<button type="button" class="ad-chip" data-a="tSet" data-i="' + i + '">' + g[0] + " (" + g[1][0] + (g[1].length > 1 ? "–" + g[1][g[1].length - 1] : "") + ")</button>"; }).join("");
+    var grid = "";
+    if (ts.length) {
+      grid = '<div class="ad-grid-wrap"><table class="ad-grid"><thead><tr><th>' + (p.colores && p.colores.length ? "Color" : "Stock") + "</th>" + ts.map(function (t) { return "<th>" + esc(t) + "</th>"; }).join("") + '<th>Total</th></tr></thead><tbody>' +
+        cs.map(function (c) {
+          var rt = 0;
+          var cells = ts.map(function (t) { var v = stockOf(p, c, t); rt += v; return '<td><input type="number" min="0" inputmode="numeric" data-a="st" data-c="' + esc(c) + '" data-t="' + esc(t) + '" value="' + v + '" aria-label="Stock ' + esc((c ? c + " " : "") + "talle " + t) + '"></td>'; }).join("");
+          return "<tr><th>" + (c ? esc(c) : "Unidades") + "</th>" + cells + '<td class="ad-tot">' + rt + "</td></tr>";
+        }).join("") + "</tbody></table></div>" +
+        '<div class="ad-grid-tools"><span>Total: <b id="adTotal">' + total(p) + '</b> unidades</span><button type="button" class="tlink" data-a="stAll" data-v="1">Poner 1 en todos</button><button type="button" class="tlink" data-a="stAll" data-v="0">Poner todo en 0</button></div>';
+    } else grid = '<p class="muted ad-note">Agregá talles para cargar el stock.</p>';
+    return '<h3>Colores</h3><p class="muted ad-note">Opcional. Si el producto tiene un solo color, dejalo vacío.</p>' + colorRows +
+      '<div class="ad-chips">' + presets + '</div><div class="ad-inline"><input id="adNewColor" placeholder="Otro color (ej.: Verde oliva)"><button type="button" class="btn btn-ghost ad-sm" data-a="cAddCustom">Agregar color</button></div>' +
+      '<h3>Talles</h3><div class="ad-chips">' + (tchips || '<span class="muted">Sin talles todavía.</span>') + "</div>" +
+      '<div class="ad-chips"><span class="muted ad-note">Agregar grupo:</span>' + tpre + '</div><div class="ad-inline"><input id="adNewTalle" placeholder="Otro talle (ej.: 56 o Único)"><button type="button" class="btn btn-ghost ad-sm" data-a="tAddCustom">Agregar talle</button></div>' +
+      "<h3>Stock por " + (p.colores && p.colores.length ? "color y talle" : "talle") + "</h3>" + grid;
+  }
+
+  /* ---------- ajustes ---------- */
+  function ajustes() {
+    var a = S.cat.ajustes || {}, n = CW.waNumber(a.whatsapp);
+    return '<div class="ad-head"><div><h1>Ajustes</h1><p class="muted">Datos generales de la tienda.</p></div></div>' +
+      '<section class="ad-card ad-narrow"><h2>WhatsApp de ventas</h2>' +
+      '<p class="muted ad-note">El botón “Comprar por WhatsApp” de cada producto abre una conversación con este número, con el producto, el talle, el color y el precio ya escritos. Si lo dejás vacío, el botón lleva al Instagram de Casa Woden.</p>' +
+      field("adWa", "Número de WhatsApp", '<input id="adWa" type="tel" inputmode="tel" autocomplete="off" placeholder="Ej.: 291 452 6643" value="' + esc(a.whatsapp || "") + '">',
+        n ? 'Los clientes van a escribir a <b>+' + esc(n) + '</b>. <a class="ad-test" href="https://wa.me/' + esc(n) + '" target="_blank" rel="noopener">Probar el número</a>' : "Con código de área, sin el 0 ni el 15. Ej.: 291 452 6643") +
+      "</section>";
+  }
+
+  /* ---------- categorías ---------- */
+  function cats() {
+    return '<div class="ad-head"><div><h1>Categorías</h1><p class="muted">El orden de esta lista es el orden de los filtros de la tienda.</p></div></div>' +
+      '<section class="ad-card">' + S.cat.categories.map(function (c, i) {
+        var n = S.cat.products.filter(function (p) { return p.cat === c.id; }).length;
+        return '<div class="ad-catrow"><input data-a="catName" data-i="' + i + '" value="' + esc(c.name) + '" aria-label="Nombre de la categoría"><span class="muted">' + n + (n === 1 ? " producto" : " productos") + "</span>" +
+          '<button type="button" data-a="catUp" data-i="' + i + '" aria-label="Subir"' + (i ? "" : " disabled") + ">↑</button>" +
+          '<button type="button" data-a="catDown" data-i="' + i + '" aria-label="Bajar"' + (i < S.cat.categories.length - 1 ? "" : " disabled") + ">↓</button>" +
+          '<button type="button" data-a="catX" data-i="' + i + '" aria-label="Eliminar"' + (n ? ' disabled title="Tiene productos"' : "") + ">×</button></div>";
+      }).join("") +
+      '<div class="ad-inline"><input id="adNewCat" placeholder="Nueva categoría (ej.: Mallas)"><button type="button" class="btn btn-ghost ad-sm" data-a="catAdd">Agregar</button></div></section>';
+  }
+
+  /* ---------- acciones ---------- */
+  function blank() {
+    return { id: "", name: "", cat: (S.cat.categories[0] || {}).id || "", desc: "", material: "", calce: "", cuidados: "", sku: "", precio: null, precioAntes: null,
+             estado: "activo", destacado: false, etiqueta: "Nuevo", fotos: [], colores: [], talles: ["S", "M", "L", "XL", "XXL"], stock: {}, url: "" };
+  }
+  function addColor(p, name, hex) {
+    var first = !(p.colores && p.colores.length);
+    p.colores = (p.colores || []).concat({ nombre: name, hex: hex });
+    if (first) { var ns = {}; Object.keys(p.stock || {}).forEach(function (k) { ns[k.charAt(0) === "|" ? name + k : k] = p.stock[k]; }); p.stock = ns; }   // el stock sin color pasa al primer color
+  }
+  function edit(i) { S.edIdx = i; S.ed = i < 0 ? blank() : clone(S.cat.products[i]); S.confirmDel = false; paint(); root.scrollTop = 0; }
+  function back() { S.ed = null; S.confirmDel = false; paint(); root.scrollTop = 0; }
+  function saveProduct() {
+    var p = S.ed;
+    if (!String(p.name || "").trim()) { flash("Poné un nombre al producto.", "err"); var n = q1("#edName"); if (n) n.focus(); return; }
+    p.name = p.name.trim();
+    var keep = {}; colorsOf(p).forEach(function (c) { (p.talles || []).forEach(function (t) { var v = stockOf(p, c, t); if (v) keep[sk(c, t)] = v; }); }); p.stock = keep;
+    if (p.precioAntes && (!p.precio || p.precioAntes <= p.precio)) p.precioAntes = null;
+    if (p.url && !/^https:\/\//i.test(p.url)) { flash("El link de compra tiene que empezar con https://", "err"); return; }
+    if (S.edIdx < 0) { p.id = uid(p.name, S.cat.products); S.cat.products.unshift(p); }
+    else S.cat.products[S.edIdx] = p;
+    S.ed = null; markDirty(); paint(); root.scrollTop = 0; flash("Producto guardado. Tocá “Publicar cambios” para que se vea en la tienda.");
+  }
+  function publish() {
+    if (S.ed) { flash("Primero guardá o cancelá el producto que estás editando.", "err"); return; }
+    if (S.busy || !S.dirty) return;
+    if (!S.artifact) { flash("Esta vista no puede publicar. Abrí la página con la cuenta de Casa Woden en claude.ai.", "err"); return; }
+    S.busy = true; paint();
+    var body = JSON.stringify({ version: 2, updated: new Date().toISOString(), ajustes: S.cat.ajustes || {}, categories: S.cat.categories, products: S.cat.products });
+    S.artifact.publish({ "data/catalogo.json": { content: body, contentType: "application/json" } }).then(function () {
+      S.busy = false; S.dirty = false; dropDraft(); CW.setBase(S.cat); paint(); flash("¡Listo! La tienda ya muestra los cambios.");
+    }, function (e) {
+      S.busy = false; paint();
+      var c = e && e.code;
+      if (c === "conflict") flash("Había una versión más nueva de la página. Se va a recargar; tus cambios quedan guardados en este navegador.", "err");
+      else if (c === "session") { flash("Tu sesión venció. Volvé a entrar: tus cambios quedan guardados en este navegador.", "err"); setTimeout(function () { pwLogin(""); }, 1600); }
+      else if (c === "not_writer" || c === "not_granted" || c === "consent_required") flash("Esta cuenta no puede publicar cambios en la tienda.", "err");
+      else if (c === "capability_disabled" || c === "capability_removed") flash("Desde esta vista no se puede publicar (por ejemplo, si abrís el enlace público). Abrila desde tu cuenta en claude.ai. Tus cambios quedan guardados en este navegador.", "err");
+      else if (c === "rate_limited") flash("Publicaste muchas veces seguidas. Esperá un minuto y probá de nuevo.", "err");
+      else if (c === "too_large") flash("El catálogo quedó demasiado grande para publicarse.", "err");
+      else flash("No se pudo publicar. Probá de nuevo en un momento.", "err");
+    });
+  }
+  function shrink(file) {
+    return new Promise(function (res) {
+      if (!/^image\/(jpeg|png|webp)$/.test(file.type)) return res(file);
+      var img = new Image(), url = URL.createObjectURL(file);
+      img.onload = function () {
+        var m = 1600, s = Math.min(1, m / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement("canvas");
+        c.width = Math.round(img.naturalWidth * s); c.height = Math.round(img.naturalHeight * s);
+        c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+        c.toBlob(function (b) { res(b && b.size < file.size ? b : file); }, "image/webp", 0.84);
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); res(file); };
+      img.src = url;
+    });
+  }
+  function upload(files) {
+    if (!S.assets || !files.length) return;
+    var list = [].slice.call(files, 0, 12), ok = 0;
+    flash("Subiendo " + list.length + (list.length === 1 ? " foto…" : " fotos…"), "info");
+    list.reduce(function (pr, f) {
+      return pr.then(function () { return shrink(f); }).then(function (b) { return S.assets.upload(b); }).then(function (r) {
+        if (r && r.url && S.ed) { S.ed.fotos = (S.ed.fotos || []).concat(r.url); ok++; }
+      }, function () {});
+    }, Promise.resolve()).then(function () {
+      if (S.ed) paint();
+      flash(ok === list.length ? "Fotos subidas." : "Se subieron " + ok + " de " + list.length + " fotos.", ok === list.length ? "ok" : "err");
+    });
+  }
+
+  root.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-a]"); if (!b || !root.contains(b)) return;
+    var a = b.dataset.a, i = +b.dataset.i, p = S.ed;
+    if (a === "close") return close();
+    if (a === "retry") return open();
+    if (a === "logout") { api("/api/logout", { method: "POST" }).catch(function () {}).then(close); return; }
+    if (a === "tab") { S.tab = b.dataset.v; S.ed = null; return paint(); }
+    if (a === "publish") return publish();
+    if (a === "discard") {
+      if (!S.confirmDiscard) { S.confirmDiscard = true; paint(); setTimeout(function () { S.confirmDiscard = false; if (S.isOpen && S.cat) paint(); }, 4000); return; }
+      S.confirmDiscard = false; dropDraft(); S.cat = clone(CW.getCatalog()); S.dirty = false; S.ed = null; CW.applyCatalog(S.cat); paint(); return flash("Cambios descartados. Volviste a lo publicado.");
+    }
+    if (a === "fest") { S.fest = b.dataset.v; return paint(); }
+    if (a === "new") return edit(-1);
+    if (a === "edit") return edit(i);
+    if (a === "back") return back();
+    if (a === "save") return saveProduct();
+    if (a === "catUp" || a === "catDown") { var j = a === "catUp" ? i - 1 : i + 1, cs = S.cat.categories, tmp = cs[i]; cs[i] = cs[j]; cs[j] = tmp; markDirty(); return paint(); }
+    if (a === "catX") { S.cat.categories.splice(i, 1); markDirty(); return paint(); }
+    if (a === "catAdd") { var nc = q1("#adNewCat"), nm = nc && nc.value.trim(); if (!nm) return; S.cat.categories.push({ id: uid(nm, S.cat.categories), name: nm }); markDirty(); return paint(); }
+    if (!p) return;
+    if (a === "estado") { p.estado = b.dataset.v; return paint(); }
+    if (a === "phL" || a === "phR") { var k = a === "phL" ? i - 1 : i + 1, f = p.fotos, t0 = f[i]; f[i] = f[k]; f[k] = t0; return paint(); }
+    if (a === "phX") { p.fotos.splice(i, 1); return paint(); }
+    if (a === "cAdd") { addColor(p, b.dataset.n, b.dataset.h); return paint(); }
+    if (a === "cAddCustom") { var ci = q1("#adNewColor"), cn = ci && ci.value.trim(); if (!cn || colorsOf(p).indexOf(cn) >= 0) return; addColor(p, cn, "#999999"); return paint(); }
+    if (a === "cX") { var gone = p.colores.splice(i, 1)[0];
+      if (!p.colores.length && gone) { var ns = {}; Object.keys(p.stock || {}).forEach(function (k) { if (k.indexOf(gone.nombre + "|") === 0) ns[k.slice(gone.nombre.length)] = p.stock[k]; }); p.stock = ns; }
+      return paint(); }
+    if (a === "tSet") { TALLES[i][1].forEach(function (t) { if ((p.talles || []).indexOf(t) < 0) p.talles = (p.talles || []).concat(t); }); return paint(); }
+    if (a === "tAddCustom") { var ti = q1("#adNewTalle"), tn = ti && ti.value.trim(); if (!tn || (p.talles || []).indexOf(tn) >= 0) return; p.talles = (p.talles || []).concat(tn); return paint(); }
+    if (a === "tX") { p.talles.splice(i, 1); return paint(); }
+    if (a === "stAll") { var v = +b.dataset.v; p.stock = {}; if (v) colorsOf(p).forEach(function (c) { p.talles.forEach(function (t) { p.stock[sk(c, t)] = v; }); }); return paint(); }
+    if (a === "dup") { var d = clone(p); d.name = p.name + " (copia)"; d.estado = "borrador"; d.id = uid(d.name, S.cat.products); S.cat.products.splice(S.edIdx + 1, 0, d); markDirty(); edit(S.edIdx + 1); return flash("Copia creada como borrador."); }
+    if (a === "del") {
+      if (!S.confirmDel) { S.confirmDel = true; return paint(); }
+      S.cat.products.splice(S.edIdx, 1); S.ed = null; S.confirmDel = false; markDirty(); paint(); return flash("Producto eliminado. Publicá los cambios para quitarlo de la tienda.");
+    }
+  });
+  root.addEventListener("input", function (e) {
+    var el = e.target, p = S.ed;
+    if (el.id === "adQ") { S.q = el.value; var l = q1(".ad-list"); if (l) { var rows = filtered(); l.innerHTML = rows.length ? rows.map(row).join("") : '<p class="ad-empty">No hay productos con esos filtros.</p>'; } return; }
+    if (el.dataset.a === "catName") { S.cat.categories[+el.dataset.i].name = el.value; markDirty(); return; }
+    if (!p) return;
+    if (el.dataset.k && el.type !== "checkbox") {
+      p[el.dataset.k] = el.dataset.num ? (el.value === "" ? null : Math.max(0, Math.round(+el.value))) : el.value;
+      if (el.dataset.num) { var h = priceHints(p), a = q1("#h-edPrecio"), b = q1("#h-edAntes"); if (a) a.textContent = h[0]; if (b) b.textContent = h[1]; }
+      return;
+    }
+    if (el.dataset.a === "cName") { var old = p.colores[+el.dataset.i].nombre, nw = el.value; p.colores[+el.dataset.i].nombre = nw;
+      var ns = {}; Object.keys(p.stock || {}).forEach(function (k) { var parts = k.split("|"); ns[(parts[0] === old ? nw : parts[0]) + "|" + parts.slice(1).join("|")] = p.stock[k]; }); p.stock = ns; return; }
+    if (el.dataset.a === "cHex") { p.colores[+el.dataset.i].hex = el.value; return; }
+    if (el.dataset.a === "st") {
+      var v = Math.max(0, Math.round(+el.value || 0)); p.stock = p.stock || {}; p.stock[sk(el.dataset.c, el.dataset.t)] = v;
+      var tr = el.closest("tr"), sum = 0; [].slice.call(tr.querySelectorAll("input")).forEach(function (x) { sum += Math.max(0, +x.value || 0); });
+      tr.querySelector(".ad-tot").textContent = sum; var tt = q1("#adTotal"); if (tt) tt.textContent = total(p);
+    }
+  });
+  root.addEventListener("change", function (e) {
+    var el = e.target, p = S.ed;
+    if (el.id === "adCat") { S.fcat = el.value; return paint(); }
+    if (el.id === "adEst") { S.fest = el.value; return paint(); }
+    if (el.id === "adFiles") return upload(el.files);
+    if (el.id === "adWa") { S.cat.ajustes = S.cat.ajustes || {}; S.cat.ajustes.whatsapp = el.value.trim(); markDirty(); paint(); return flash(CW.waNumber(el.value) || !el.value.trim() ? "Número guardado. Publicá los cambios para que se use en la tienda." : "Ese número no parece válido. Revisalo.", CW.waNumber(el.value) || !el.value.trim() ? "ok" : "err"); }
+    if (!p) return;
+    if (el.type === "checkbox" && el.dataset.k) { p[el.dataset.k] = el.checked; return; }
+
+  });
+  root.addEventListener("submit", function (e) {
+    if (e.target.id !== "adPwForm") return;
+    e.preventDefault(); var i = q1("#adPw"); if (i && i.value) doLogin(i.value);
+  });
+  root.addEventListener("keydown", function (e) {
+    if (e.key !== "Enter") return;
+    var map = { adNewColor: "cAddCustom", adNewTalle: "tAddCustom", adNewCat: "catAdd" }, a = map[e.target.id];
+    if (a) { e.preventDefault(); var b = q1('[data-a="' + a + '"]'); if (b) b.click(); }
+  });
+  addEventListener("beforeunload", function (e) { if (S.isOpen && S.dirty) { e.preventDefault(); e.returnValue = ""; } });
+  function fromHash() { if (location.hash === "#admin" && !S.isOpen) open(); }
+  addEventListener("hashchange", fromHash);
+  document.addEventListener("click", function (e) { var a = e.target.closest && e.target.closest("[data-admin]"); if (a) { e.preventDefault(); open(); } });
+  fromHash();
+})();
+</script>
+
+</body></html>
