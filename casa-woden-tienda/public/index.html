@@ -519,9 +519,9 @@ header.scrolled{--head-h:64px}
 @media(max-width:480px){.ab-grid{grid-template-columns:1fr}}
 
 /* Hero final con el video del logo */
-.end-hero{position:relative;background:#070d18;color:var(--on-ink);padding-block:0;overflow:hidden}
-.end-hero video{width:100%;height:clamp(360px,80vh,820px);object-fit:cover}
-.end-copy{position:absolute;left:0;right:0;bottom:0;padding-block:24px}
+.end-hero{position:relative;background:#060d19;padding-top:clamp(24px,4vw,56px)!important;color:var(--on-ink);padding-block:0;overflow:hidden}
+.end-hero video{display:block;width:min(100%,calc(78svh * 16 / 9),1600px);height:auto;aspect-ratio:16/9;margin-inline:auto;object-fit:cover;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent),linear-gradient(transparent,#000 7%,#000 92%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent),linear-gradient(transparent,#000 7%,#000 92%,transparent);mask-composite:intersect}
+.end-copy{position:relative;padding-block:8px 32px}
 .end-copy .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;color:var(--on-ink-soft)}
 .end-copy .tlink{color:var(--on-ink)}
 /* Video del logo a la izquierda del manifiesto */
@@ -616,14 +616,15 @@ header.scrolled{--head-h:64px}
 
 /* Hero con el video del logo girando */
 /* Hero: el logo queda quieto, gira con el scroll y se funde en degradé hacia las prendas */
-.hs{position:relative;padding:0;background:#030a16;color:var(--on-ink)}
-.hs-stick{position:relative;background:#030a16}
-.hs-logo{position:relative;background:#030a16;pointer-events:none}
-.hs-media{width:100%;max-width:1600px;aspect-ratio:16/9;max-height:calc(100svh - 34px - var(--head-h) - 170px);margin-inline:auto;background:#030a16 url(assets/hero-seq2/d00.webp) center/contain no-repeat;transform-origin:50% 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent),linear-gradient(#000 97.5%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent),linear-gradient(#000 97.5%,transparent);mask-composite:intersect}
+.hs{position:relative;padding:0;background:#040b17;color:var(--on-ink)}
+.hs-stick{position:relative;background:#040b17}
+.hs-logo{position:relative;background:#040b17;pointer-events:none}
+.hs-media{width:100%;max-width:1600px;aspect-ratio:16/9;max-height:calc(100svh - 34px - var(--head-h) - 170px);margin-inline:auto;background:#040b17 url(assets/hero-seq2/d00.webp) center/contain no-repeat;transform-origin:50% 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(transparent,#000 3%,#000 96%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(transparent,#000 3%,#000 96%,transparent);mask-composite:intersect}
+.hs-media{max-width:min(1600px,calc((100svh - var(--rib) - var(--head-h) - 170px) * 16 / 9))}
 .hs-media canvas{display:block;width:100%;height:100%}
 .hs-copy a{pointer-events:auto}
 .hs-hint{display:none}
-.hs-garm{position:relative;display:grid;grid-template-columns:1fr;grid-template-rows:minmax(0,1fr);gap:4px;height:calc(100svh - 64px - var(--rib));min-height:520px;background:#030a16}
+.hs-garm{position:relative;display:grid;grid-template-columns:1fr;grid-template-rows:minmax(0,1fr);gap:4px;height:calc(100svh - 64px - var(--rib));min-height:520px;background:#040b17}
 .hs-fig{position:relative;margin:0;overflow:hidden;min-height:0}
 .hs-fig img{display:block;width:100%;height:100%;object-fit:cover}
 .hs-garm-copy{position:absolute;left:0;right:0;bottom:0;padding-block:clamp(56px,7vw,96px) clamp(24px,3.4vw,44px);color:var(--on-ink);background:linear-gradient(to top,rgba(3,10,22,.86),rgba(3,10,22,.5) 55%,rgba(3,10,22,0))}
@@ -650,7 +651,7 @@ header.scrolled{--head-h:64px}
 @media(prefers-reduced-motion:reduce){.hs-hint i{animation:none}}
 @keyframes hsline{0%{transform:scaleY(0);opacity:1}60%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
 @media(max-width:760px){
-  .hs-media{max-height:none;background-image:url(assets/hero-seq2/m00.webp);-webkit-mask-image:linear-gradient(#000 97.5%,transparent);mask-image:linear-gradient(#000 97.5%,transparent)}
+  .hs-media{max-height:none;background-image:url(assets/hero-seq2/m00.webp);max-width:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(transparent,#000 3%,#000 96%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(transparent,#000 3%,#000 96%,transparent);mask-composite:intersect}
   .hs-garm{grid-template-columns:1fr}
   .hs-fig img{object-position:50% 40%}
   .hs-garm-copy .label{display:none}
@@ -913,7 +914,7 @@ header.scrolled{--head-h:64px}
   </section>
 
   <section class="end-hero" aria-label="Casa Woden">
-    <video muted playsinline autoplay loop preload="metadata" poster="assets/img/intro-poster.jpg" aria-hidden="true"><source src="assets/video/logo-woden.mp4" type="video/mp4"></video>
+    <video muted playsinline autoplay loop preload="metadata" poster="assets/img/logo-woden-poster.jpg" aria-hidden="true"><source src="assets/video/logo-woden.mp4?v=2" type="video/mp4"></video>
     <div class="end-copy">
       <div class="wrap">
         <span class="label">Elegancia clásica · Golf moderno</span>
@@ -1543,7 +1544,7 @@ header.scrolled{--head-h:64px}
   var ANG = [0.0, 0.0, 0.0494, 0.0699, 0.0782, 0.0989, 0.1049, 0.131, 0.14, 0.1605, 0.1717, 0.1921, 0.2046, 0.2221, 0.2384, 0.2585, 0.2773, 0.295, 0.3117, 0.3334, 0.3484, 0.37, 0.3888, 0.4084, 0.4288, 0.4499, 0.473, 0.4939, 0.5181, 0.5401, 0.564, 0.5872, 0.6109, 0.6352, 0.66, 0.6842, 0.7101, 0.7355, 0.7604, 0.786, 0.8122, 0.8391, 0.8648, 0.8921, 0.9183, 0.9453, 0.9731, 1.0];                               // giro de cada cuadro, de 0 (de frente) a 1 (de canto)
   var EDGE = ANG.length - 1;
   var T_ROT = [0.03, 0.44], T_ZOOM = [0.03, 0.44], T_FADE = [0.32, 0.7], T_GONE = [0.3, 0.46], T_COPY = [0.62, 0.82];
-  var BG = "#030a16";
+  var BG = "#040b17";
   var frames = [], ok = [], set = "", drawnKey = "", raf = 0, vis = true, lastP = -1, stickTop = 64, small = false, started = false;
   var cur = -1, lastT = 0;
   function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
