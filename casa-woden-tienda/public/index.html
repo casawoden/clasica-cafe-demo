@@ -1855,7 +1855,9 @@ header.scrolled{--head-h:64px}
     try { return window.claude && window.claude.use ? window.claude.use(name) : Promise.resolve(null); } catch (_) { return Promise.resolve(null); }
   }
   /* En Cloudflare no existe window.claude: el acceso es con contraseña y el catálogo se guarda en el servidor (/api). */
-  function isServer() { return !(window.claude && window.claude.use); }
+  // Modo servidor (Cloudflare): fuera de claude.ai. No alcanza con mirar window.claude, porque algunas
+  // extensiones del navegador lo definen y el panel quedaba esperando a claude.ai con la pantalla en blanco.
+  function isServer() { return /(^|\.)workers\.dev$|(^|\.)casawoden\./i.test(location.hostname) || !(window.claude && window.claude.use); }
   function api(path, opts) {
     opts = opts || {}; opts.headers = Object.assign({ "X-CW": "1" }, opts.headers || {}); opts.credentials = "same-origin";
     return fetch(path, opts).then(function (r) {
