@@ -1048,7 +1048,7 @@ header.scrolled{--head-h:64px}
      ========================================================== */
   var DATA = {
     contact: {
-      whatsapp: "549XXXXXXXXXX",
+      whatsapp: "5492916489044",
       whatsappText: "Hola Casa Woden, quiero agendar una sesión privada.",
       instagram: "https://instagram.com/CASAWODEN"
     },
@@ -1444,7 +1444,7 @@ header.scrolled{--head-h:64px}
       box.innerHTML = p.talles.map(function (t) { var n = qty(t); return '<button type="button" data-t="' + esc(t) + '" aria-pressed="' + (t === size) + '"' + (n ? "" : ' disabled aria-label="Talle ' + esc(t) + ' sin stock"') + ">" + esc(t) + "</button>"; }).join("");
     }
     function foot() {
-      var f = $("#panelFoot"), n = waNumber((CAT.ajustes || {}).whatsapp);
+      var f = $("#panelFoot"), n = waNumber((CAT.ajustes || {}).whatsapp) || waNumber(DATA.contact.whatsapp);
       var needSize = p.talles && p.talles.length && !size, needColor = cols.length > 1 && !color;
       function link(msg) { return n ? "https://wa.me/" + n + "?text=" + encodeURIComponent(msg) : "https://ig.me/m/CASAWODEN"; }
       var via = n ? "WhatsApp" : "Instagram";
