@@ -554,6 +554,19 @@ header.scrolled{--head-h:64px}
 .trust-row span{font-size:.84rem;color:var(--ink-soft)}
 @media(max-width:860px){.trust-row{grid-template-columns:1fr 1fr}.trust-row div{padding:16px 12px}.trust-row div:nth-child(3){border-left:0;padding-left:0}.trust-row div:nth-child(n+3){border-top:1px solid var(--line)}}
 .featured{padding-top:clamp(48px,7vw,96px)}
+/* cupón */
+.cpn{display:flex;flex-direction:column;gap:6px;margin-bottom:12px;font-size:.82rem}
+.cpn label{color:var(--ink-soft);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase}
+.cpn-row{display:flex;gap:8px}
+.cpn-row input{flex:1;min-width:0;border:1px solid var(--line);background:#fff;padding:10px 12px;font:inherit;font-size:16px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink)}
+.cpn-row input:focus{outline:2px solid var(--gold);outline-offset:1px}
+.cpn-row button{border:1px solid var(--ink);background:transparent;color:var(--ink);padding:0 16px;font:inherit;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.cpn-err{color:#8e1b22;min-height:1em;margin:0}
+.cpn-ok{flex-direction:row;align-items:center;justify-content:space-between;gap:10px;border:1px dashed var(--gold);background:rgba(156,122,60,.08);padding:10px 12px;color:var(--ink)}
+.cpn-ok s{color:var(--ink-soft)}
+.cpn-ok strong{font-weight:600}
+.cpn-x{background:none;border:0;color:var(--ink-soft);text-decoration:underline;cursor:pointer;font:inherit;font-size:.75rem}
+
 /* ===== Outfits (Elegance + Navidad) ===== */
 .outfits{padding-block:clamp(56px,8vw,112px) 0}
 .of-sub{color:var(--ink-soft);max-width:52ch;margin-top:10px}
@@ -1323,6 +1336,28 @@ header.scrolled{--head-h:64px}
     if ($("#homeGrid")) $("#homeGrid").innerHTML = items.slice(0, 8).map(card).join("");
     if ($("#pieceCount")) $("#pieceCount").textContent = P.length;
   }
+  /* ---------- Cupones de descuento ---------- */
+  var CUPONES = { OLDMONEYWODEN: 10 };          // código: % de descuento
+  var cuponCode = (function () { try { return localStorage.getItem("cw-cupon") || ""; } catch (_) { return ""; } })();
+  function cuponActivo() { var c = (cuponCode || "").toUpperCase(); return CUPONES[c] ? { code: c, off: CUPONES[c] } : null; }
+  function cuponBox(p, conCupon) {
+    var cp = cuponActivo();
+    if (cp) return '<div class="cpn cpn-ok"><span><b>' + esc(cp.code) + '</b> aplicado · ' + cp.off + '% OFF' +
+      (conCupon ? ' · <s>' + money(p.precio) + '</s> <strong>' + money(conCupon) + '</strong>' : "") + '</span>' +
+      '<button type="button" class="cpn-x" data-cpn="off" aria-label="Quitar cupón">Quitar</button></div>';
+    return '<form class="cpn" data-cpn="form" autocomplete="off"><label for="cpnIn">¿Tenés un cupón?</label>' +
+      '<div class="cpn-row"><input id="cpnIn" name="c" placeholder="Código" autocapitalize="characters" spellcheck="false"><button type="submit">Aplicar</button></div>' +
+      '<p class="cpn-err" role="alert"></p></form>';
+  }
+  function cuponWire(f, again) {
+    var fm = f.querySelector('[data-cpn="form"]'), x = f.querySelector('[data-cpn="off"]');
+    if (fm) fm.onsubmit = function (e) {
+      e.preventDefault(); var v = (fm.c.value || "").trim().toUpperCase().replace(/\s+/g, "");
+      if (!CUPONES[v]) { fm.querySelector(".cpn-err").textContent = v ? "Ese cupón no es válido." : "Escribí el código."; return; }
+      cuponCode = v; try { localStorage.setItem("cw-cupon", v); } catch (_) {} again();
+    };
+    if (x) x.onclick = function () { cuponCode = ""; try { localStorage.removeItem("cw-cupon"); } catch (_) {} again(); };
+  }
   /* ---------- Outfits: Elegance (precio de lista) y Navidad (20% OFF / 30% OFF transferencia) ---------- */
   var OUTFITS = [
     { g: "ele", tag: "Golf Club", name: "Del green al club house", ids: ["polo-wotan-negro1", "pantalon-de-vestir-carpo-d2yx5"] },
@@ -1561,14 +1596,18 @@ header.scrolled{--head-h:64px}
         return;
       }
       if (!p.agotado && (needSize || needColor)) {
-        f.innerHTML = '<button class="btn" type="button" disabled>' + (needColor ? "Elegí un color" : "Elegí tu talle") + '</button>' +
+        f.innerHTML = cuponBox(p, 0) + '<button class="btn" type="button" disabled>' + (needColor ? "Elegí un color" : "Elegí tu talle") + '</button>' +
           '<small>' + (n ? "Después te abrimos WhatsApp con tu pedido ya escrito para coordinar el pago y el envío." : "Después nos escribís por Instagram para coordinar el pago y el envío.") + '</small>';
+        cuponWire(f, foot);
         return;
       }
+      var cp = cuponActivo(), conCupon = cp && p.precio ? Math.round(p.precio * (100 - cp.off) / 100 / 100) * 100 : 0;
       var msg = "Hola Casa Woden! Quiero comprar:\n• " + p.name + (size ? "\n• Talle: " + size : "") + (color ? "\n• Color: " + color : "") +
-        (p.precio ? "\n• Precio: " + money(p.precio) : "") + "\n¿Cómo seguimos con el pago y el envío?";
-      f.innerHTML = '<a class="btn" href="' + esc(link(msg)) + '" target="_blank" rel="noopener">Comprar por ' + via + '</a>' +
+        (p.precio ? "\n• Precio: " + money(p.precio) : "") +
+        (conCupon ? "\n• Cupón: " + cp.code + " (" + cp.off + "% OFF)\n• Precio con cupón: " + money(conCupon) : "") + "\n¿Cómo seguimos con el pago y el envío?";
+      f.innerHTML = cuponBox(p, conCupon) + '<a class="btn" href="' + esc(link(msg)) + '" target="_blank" rel="noopener">Comprar por ' + via + '</a>' +
         '<small>Coordinamos el pago (Mercado Pago, transferencia o 3 cuotas sin interés) y el envío a todo el país. Cambios en 30 días.</small>';
+      cuponWire(f, foot);
     }
     sizes(); foot();
     $("#panelBody").onclick = function (e) {
