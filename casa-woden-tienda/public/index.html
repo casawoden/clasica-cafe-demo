@@ -1869,13 +1869,15 @@ header.scrolled{--head-h:64px}
   }
   function serverOpen() {
     root.innerHTML = '<div class="ad-login"><img src="assets/img/emblema-transparente.webp" alt=""><p class="ad-wait">Verificando acceso…</p></div>';
+    var settled = false, t = setTimeout(function () { if (!settled) { settled = true; pwLogin(""); } }, 6000);
     api("/api/me").then(function (j) {
+      if (settled) { if (!j.ok) return; } settled = true; clearTimeout(t);
       if (!j.ok) return pwLogin(j.configured === false ? "Todavía no está configurada la contraseña de administración en Cloudflare." : "");
       S.who = { server: true };
       S.artifact = { publish: function (files) { return api("/api/catalog", { method: "PUT", headers: { "content-type": "application/json" }, body: files["data/catalogo.json"].content }); } };
       S.assets = { upload: function (blob) { return api("/api/upload", { method: "POST", headers: { "content-type": blob.type || "image/webp" }, body: blob }); } };
-      start();
-    }, function () { login(null); });
+      try { start(); } catch (e) { pwLogin("Error al abrir el panel: " + (e && e.message || e)); }
+    }).catch(function (e) { if (!settled) { settled = true; clearTimeout(t); } pwLogin(e && e.code === "session" ? "" : "No se pudo conectar con el servidor (" + (e && (e.code || e.message) || "error") + ")."); });
   }
   function pwLogin(err) {
     root.innerHTML = '<div class="ad-login"><img src="assets/img/emblema-transparente.webp" alt=""><span class="label">Casa Woden</span><h1>Administración</h1>' +
@@ -1892,7 +1894,7 @@ header.scrolled{--head-h:64px}
   }
   function open() {
     S.isOpen = true; root.hidden = false; document.body.classList.add("ad-lock");
-    if (isServer()) return serverOpen();
+    if (isServer()) { try { return serverOpen(); } catch (e) { return pwLogin("Error al abrir el panel: " + (e && e.message || e)); } }
     root.innerHTML = '<div class="ad-login"><img src="assets/img/emblema-transparente.webp" alt=""><p class="ad-wait">Verificando acceso…</p></div>';
     var done = false, timer = setTimeout(function () { if (!done) { done = true; login(null); } }, 12000);
     capability("user").then(function (u) {
