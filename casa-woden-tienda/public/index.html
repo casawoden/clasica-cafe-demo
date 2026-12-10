@@ -554,6 +554,46 @@ header.scrolled{--head-h:64px}
 .trust-row span{font-size:.84rem;color:var(--ink-soft)}
 @media(max-width:860px){.trust-row{grid-template-columns:1fr 1fr}.trust-row div{padding:16px 12px}.trust-row div:nth-child(3){border-left:0;padding-left:0}.trust-row div:nth-child(n+3){border-top:1px solid var(--line)}}
 .featured{padding-top:clamp(48px,7vw,96px)}
+/* ===== Outfits (Elegance + Navidad) ===== */
+.outfits{padding-block:clamp(56px,8vw,112px) 0}
+.of-sub{color:var(--ink-soft);max-width:52ch;margin-top:10px}
+.of-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.of-card{position:relative;display:flex;flex-direction:column;min-width:0;background:#fff;border:1px solid var(--line);transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.of-card:hover{transform:translateY(-4px);box-shadow:0 18px 40px -22px rgba(14,26,46,.35)}
+.of-hero{position:relative;display:block;aspect-ratio:4/5;overflow:hidden;background:var(--paper-2);cursor:pointer;padding:0;border:0;width:100%}
+.of-hero img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.of-card:hover .of-hero img{transform:scale(1.04)}
+.of-tag{position:absolute;left:12px;top:12px;z-index:2;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;background:var(--ink);color:var(--on-ink);padding:6px 10px}
+.of-off{position:absolute;right:12px;top:12px;z-index:2;font-size:.7rem;font-weight:700;letter-spacing:.08em;background:#8e1b22;color:#fff;padding:6px 10px}
+.of-body{display:flex;flex-direction:column;gap:14px;padding:18px 18px 20px;flex:1}
+.of-body h3{font-family:var(--display);font-weight:500;font-size:1.6rem;line-height:1.05}
+.of-pieces{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.of-pieces button{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:left;background:none;border:0;padding:4px 0;cursor:pointer;color:var(--ink);font:inherit;font-size:.86rem}
+.of-pieces img{width:44px;height:55px;object-fit:cover;background:var(--paper-2)}
+.of-pieces span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.of-pieces button:hover span{text-decoration:underline;text-underline-offset:3px}
+.of-pieces b{font-weight:500;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+.of-price{margin-top:auto;border-top:1px solid var(--line);padding-top:14px;display:flex;flex-direction:column;gap:3px}
+.of-price .was{color:var(--ink-soft);text-decoration:line-through;font-size:.85rem}
+.of-price .now{font-family:var(--display);font-size:1.7rem;line-height:1.1;font-variant-numeric:tabular-nums}
+.of-price .tr{font-size:.86rem;color:#8e1b22;font-weight:600}
+.of-price small{color:var(--ink-soft);font-size:.78rem}
+.of-wa{justify-content:center;text-align:center;margin-top:4px}
+.of-xhead{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin:clamp(56px,7vw,96px) 0 28px;padding:clamp(22px,3vw,34px);background:var(--ink);color:var(--on-ink);border-top:3px solid #8e1b22;box-shadow:inset 0 -1px 0 rgba(216,181,106,.5)}
+.of-xhead h2{color:var(--on-ink)}
+.of-xhead h2 em{color:#d8b56a}
+.of-red{color:#e8a0a4}
+.of-deal{display:flex;gap:10px;flex-wrap:wrap}
+.of-deal span{border:1px solid rgba(216,181,106,.6);padding:10px 14px;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--on-ink)}
+.of-deal b{font-family:var(--display);font-size:1.6rem;letter-spacing:0;color:#d8b56a;margin-right:4px;font-weight:500}
+.of-card.xmas{border-color:rgba(142,27,34,.35)}
+@media(max-width:900px){
+  .of-row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-inline:calc(-1*var(--gut-l)) calc(-1*var(--gut-r));padding:0 var(--gut-r) 12px var(--gut-l);scrollbar-width:none}
+  .of-row::-webkit-scrollbar{display:none}
+  .of-card{flex:0 0 min(82%,340px);scroll-snap-align:start}
+}
+@media(prefers-reduced-motion:reduce){.of-card,.of-hero img{transition:none}.of-card:hover{transform:none}.of-card:hover .of-hero img{transform:none}}
+
 .cuotas{display:block;font-size:.8rem;color:var(--ink-soft);margin-top:2px}
 .card .meta{align-items:flex-start}
 .card .price-box{text-align:right;white-space:nowrap}
@@ -761,6 +801,32 @@ header.scrolled{--head-h:64px}
       <div class="grid" id="homeGrid"></div>
     </div>
   </section>
+
+  <section class="outfits" id="outfits" aria-label="Outfits">
+    <div class="wrap">
+      <div class="shop-head">
+        <div>
+          <span class="label muted">Outfit Elegance</span>
+          <h2>Looks <em>completos</em>.</h2>
+          <p class="of-sub">Prendas elegidas para que combinen entre sí. Tocá cada una para ver talles y colores.</p>
+        </div>
+      </div>
+      <div class="of-row" id="ofEle"></div>
+
+      <div class="of-xhead">
+        <div>
+          <span class="label of-red">Outfits de Navidad</span>
+          <h2>Regalá un look <em>entero</em>.</h2>
+        </div>
+        <div class="of-deal" aria-label="Descuentos de Navidad">
+          <span><b>20%</b> OFF</span>
+          <span><b>30%</b> OFF con transferencia</span>
+        </div>
+      </div>
+      <div class="of-row" id="ofXmas"></div>
+    </div>
+  </section>
+
 
   <section class="manifest">
     <div class="wrap">
@@ -1257,10 +1323,51 @@ header.scrolled{--head-h:64px}
     if ($("#homeGrid")) $("#homeGrid").innerHTML = items.slice(0, 8).map(card).join("");
     if ($("#pieceCount")) $("#pieceCount").textContent = P.length;
   }
+  /* ---------- Outfits: Elegance (precio de lista) y Navidad (20% OFF / 30% OFF transferencia) ---------- */
+  var OUTFITS = [
+    { g: "ele", tag: "Golf Club", name: "Del green al club house", ids: ["polo-wotan-negro1", "pantalon-de-vestir-carpo-d2yx5"] },
+    { g: "ele", tag: "Oficina", name: "Sastrero con sweater", ids: ["camisa-venecia", "pantalon-vestir-ostara-corte-sastre-tvfsz", "sweater-escote-v-marino-183a9"] },
+    { g: "ele", tag: "Verano", name: "Lino de punta a punta", ids: ["camisa-de-lino-classic-tiza", "pantalon-chino-de-lino"] },
+    { g: "xmas", tag: "Nochebuena", name: "Camisa Italia y Ostara", ids: ["camisa-italia", "pantalon-vestir-ostara-corte-sastre-tvfsz"] },
+    { g: "xmas", tag: "Brindis", name: "Polo y chino de lino", ids: ["polo-beige-jc5te", "pantalon-chino-de-lino"] },
+    { g: "xmas", tag: "Año Nuevo", name: "Camisa Venecia y bermuda", ids: ["camisa-venecia", "bermuda-de-lino-vison"] }
+  ];
+  var r100 = function (n) { return Math.round(n / 100) * 100; };
+  function outfitCard(o) {
+    var ps = o.ids.map(byId).filter(function (p) { return p && p.precio; });
+    if (ps.length < 2 || ps.length !== o.ids.length) return "";
+    var tot = ps.reduce(function (s, p) { return s + p.precio; }, 0), x = o.g === "xmas";
+    var now = x ? r100(tot * 0.8) : tot, tr = x ? r100(tot * 0.7) : 0;
+    var hero = ps.filter(function (p) { return p.foto; })[0] || ps[0];
+    var n = waNumber((CAT.ajustes || {}).whatsapp) || waNumber(DATA.contact.whatsapp);
+    var msg = "Hola Casa Woden! Quiero el " + (x ? "outfit de Navidad" : "outfit") + " \u201c" + o.tag + "\u201d:\n" +
+      ps.map(function (p) { return "\u2022 " + p.name; }).join("\n") +
+      "\nPrecio: " + money(now) + (x ? " (20% OFF) o " + money(tr) + " con transferencia (30% OFF)" : "") +
+      "\nMis talles: ";
+    var href = n ? "https://wa.me/" + n + "?text=" + encodeURIComponent(msg) : "https://ig.me/m/CASAWODEN";
+    return '<article class="of-card' + (x ? " xmas" : "") + '">' +
+      '<button class="of-hero" type="button" data-open="' + esc(hero.id) + '" aria-label="Ver ' + esc(hero.name) + '">' +
+        (hero.foto ? '<img src="' + esc(hero.foto) + '" alt="" loading="lazy">' : "") +
+        '<span class="of-tag">' + esc(o.tag) + "</span>" + (x ? '<span class="of-off">-20%</span>' : "") + "</button>" +
+      '<div class="of-body"><h3>' + esc(o.name) + "</h3>" +
+        '<ul class="of-pieces">' + ps.map(function (p) {
+          return '<li><button type="button" data-open="' + esc(p.id) + '">' + (p.foto ? '<img src="' + esc(p.foto) + '" alt="" loading="lazy">' : "<i></i>") +
+            "<span>" + esc(p.name) + "</span><b>" + money(p.precio) + "</b></button></li>"; }).join("") + "</ul>" +
+        '<div class="of-price">' + (x
+          ? '<span class="was">' + money(tot) + '</span><span class="now">' + money(now) + '</span><span class="tr">' + money(tr) + " con transferencia</span>"
+          : '<small>El look completo</small><span class="now">' + money(tot) + "</span>") + "</div>" +
+        '<a class="btn of-wa" href="' + esc(href) + '" target="_blank" rel="noopener">Pedir por WhatsApp</a>' +
+      "</div></article>";
+  }
+  function outfits() {
+    var e = document.getElementById("ofEle"), x = document.getElementById("ofXmas");
+    if (e) e.innerHTML = OUTFITS.filter(function (o) { return o.g === "ele"; }).map(outfitCard).join("");
+    if (x) x.innerHTML = OUTFITS.filter(function (o) { return o.g === "xmas"; }).map(outfitCard).join("");
+  }
   function applyCatalog(cat) {
     CAT = cat;
     P = cat.products.filter(function (p) { return p.estado !== "borrador"; }).map(toView);
-    chips(); render(current); home();
+    chips(); render(current); home(); outfits();
   }
   $("#chips").addEventListener("click", function (e) { var b = e.target.closest(".chip"); if (b) render(b.dataset.cat); });
   applyCatalog(CAT);
