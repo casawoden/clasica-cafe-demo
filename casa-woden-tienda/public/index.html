@@ -1,4 +1,14 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+window.cwTrack=function(n,p){try{gtag("event",n,p||{});}catch(_){}};
+(function(){if(!/(^|\.)casawoden\.|workers\.dev$/i.test(location.hostname))return;
+var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id=G-E14CJML8CX";document.head.appendChild(s);
+gtag("js",new Date());gtag("config","G-E14CJML8CX");
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href*="wa.me/"],a[href*="ig.me/"]');if(!a)return;
+var sec=a.closest("section,aside,#panel,[id]"),txt="";try{txt=decodeURIComponent((a.href.split("text=")[1]||"")).split("\n").slice(0,3).join(" | ").slice(0,100);}catch(_){}
+var p={canal:/wa\.me/.test(a.href)?"whatsapp":"instagram",origen:sec&&sec.id||"web",detalle:txt};gtag("event","contacto_"+p.canal,p);gtag("event","generate_lead",p);},true);})();
+</script>
 <link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon-64.png"><link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png"><meta name="theme-color" content="#0a1628">
 <title>Casa Woden</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -1626,7 +1636,7 @@ section.pb{padding:0;margin:0}
     if (fm) fm.onsubmit = function (e) {
       e.preventDefault(); var v = (fm.c.value || "").trim().toUpperCase().replace(/\s+/g, "");
       if (!CUPONES[v]) { fm.querySelector(".cpn-err").textContent = v ? "Ese cupón no es válido." : "Escribí el código."; return; }
-      cuponCode = v; try { localStorage.setItem("cw-cupon", v); } catch (_) {} again();
+      cuponCode = v; try { localStorage.setItem("cw-cupon", v); } catch (_) {} cwTrack("cupon_aplicado", { coupon: v }); again();
     };
     if (x) x.onclick = function () { cuponCode = ""; try { localStorage.removeItem("cw-cupon"); } catch (_) {} again(); };
   }
@@ -2178,6 +2188,7 @@ section.pb{padding:0;margin:0}
   addEventListener("keydown", function (e) { if (e.key === "Escape" && !panel.hidden) closePanel(); });
 
   function openProduct(id) {
+    try { var gp = byId(id); if (gp) cwTrack("view_item", { currency: "ARS", value: gp.precio || 0, items: [{ item_id: gp.id, item_name: gp.name, price: gp.precio || 0 }] }); } catch (_) {}
     var p = byId(id); if (!p) return;
     var fotos = p.fotos.slice(0, 8), cols = p.colores || [], color = cols.length === 1 ? cols[0].nombre : null, size = null;
     function qty(t) { var cs = color != null ? [color] : (p.colorNames.length ? p.colorNames : [""]), n = 0; cs.forEach(function (c) { n += +(p.stock || {})[c + "|" + t] || 0; }); return n; }
