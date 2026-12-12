@@ -565,6 +565,19 @@ header.scrolled{--head-h:64px}
 .trust-row span{font-size:.84rem;color:var(--ink-soft)}
 @media(max-width:860px){.trust-row{grid-template-columns:1fr 1fr}.trust-row div{padding:16px 12px}.trust-row div:nth-child(3){border-left:0;padding-left:0}.trust-row div:nth-child(n+3){border-top:1px solid var(--line)}}
 .featured{padding-top:clamp(48px,7vw,96px)}
+/* Mercado Pago */
+.mp-btn{display:none!important}
+.mp-on .mp-btn:not([hidden]){display:flex!important;align-items:center;justify-content:center;width:100%;margin-top:10px;background:#009ee3!important;border-color:#009ee3!important;color:#fff!important;cursor:pointer}
+.mp-on .mp-btn:hover{background:#0087c2!important}
+.mp-btn:disabled{opacity:.6;cursor:progress}
+.mp-err{display:block;margin-top:8px;color:#8e1b22;font-size:.74rem}
+.mp-done{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:2147483002;width:min(520px,calc(100vw - 32px));background:#fff;color:var(--ink);border-top:3px solid var(--gold);box-shadow:0 24px 60px -20px rgba(14,26,46,.5);padding:20px 48px 20px 20px;display:flex;flex-direction:column;gap:14px}
+.mp-done.ok{border-top-color:#1f7a4d}
+.mp-done p{margin:0;display:flex;flex-direction:column;gap:4px;font-size:.86rem;line-height:1.45}
+.mp-done b{font-family:var(--display);font-weight:500;font-size:1.3rem}
+.mp-done small{color:var(--ink-soft);letter-spacing:.06em}
+.mp-done>button{position:absolute;top:8px;right:8px;width:40px;height:40px;border:0;background:none;font-size:1.4rem;color:var(--ink);cursor:pointer}
+
 /* ---------- Probador ---------- */
 .pb,.pb-sheet{--pb-ease:cubic-bezier(.16,1,.3,1);--pb-silk:cubic-bezier(.65,0,.35,1);--pb-spring:cubic-bezier(.34,1.56,.64,1);background:var(--paper);color:var(--ink);border-block:1px solid var(--line);scroll-margin-top:var(--pb-hh,98px)}
 section.pb{padding:0;margin:0}
@@ -1092,6 +1105,7 @@ section.pb{padding:0;margin:0}
         <p class="pb-msg" id="pbMsg" role="status" aria-live="polite"></p>
         <div class="pb-bundle-row"><span><b>Completá el look</b><small id="pbNote"></small></span><span class="pb-bprice" id="pbPrice"></span></div>
         <a class="pb-cta" id="pbCta" href="#" target="_blank" rel="noopener"><span id="pbCtaText">Pedir el look completo</span><svg width="22" height="12" viewBox="0 0 26 14" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 7h24M19 1l6 6-6 6"/></svg></a>
+        <button class="btn mp-btn" type="button" id="pbMp" hidden>Pagar con Mercado Pago</button>
       </div>
     </aside>
   </div>
@@ -1640,6 +1654,36 @@ section.pb{padding:0;margin:0}
     };
     if (x) x.onclick = function () { cuponCode = ""; try { localStorage.removeItem("cw-cupon"); } catch (_) {} again(); };
   }
+  /* ---------- Mercado Pago: el botón aparece solo si el servidor tiene el token cargado ---------- */
+  (function () {
+    if (!/(^|\.)casawoden\.|workers\.dev$/i.test(location.hostname)) return;
+    fetch("/api/pago", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (j) { if (j && j.mp) document.documentElement.classList.add("mp-on"); }).catch(function () {});
+    var q = new URLSearchParams(location.search), st = q.get("pago");
+    if (!st) return;
+    var ref = (q.get("ref") || "").replace(/[^A-Z0-9-]/gi, "").slice(0, 30), n = waNumber(DATA.contact.whatsapp);
+    var txt = st === "ok" ? "¡Gracias por tu compra! Tu pago fue aprobado." : st === "pendiente" ? "Tu pago quedó pendiente. Te avisamos cuando se acredite." : "El pago no se completó. Podés intentarlo de nuevo o escribirnos.";
+    var wa = "https://wa.me/" + n + "?text=" + encodeURIComponent("Hola Casa Woden! " + (st === "ok" ? "Acabo de pagar con Mercado Pago" : "Tuve un problema pagando con Mercado Pago") + (ref ? " (pedido " + ref + ")" : "") + ". ¿Coordinamos el envío?");
+    var box = document.createElement("div"); box.className = "mp-done" + (st === "ok" ? " ok" : ""); box.setAttribute("role", "status");
+    box.innerHTML = "<p><b>" + esc(txt) + "</b>" + (ref ? "<small>Pedido " + esc(ref) + "</small>" : "") + "<span>Escribinos por WhatsApp para coordinar el envío.</span></p>" +
+      '<a class="btn" href="' + esc(wa) + '" target="_blank" rel="noopener">Coordinar envío por WhatsApp</a><button type="button" aria-label="Cerrar">×</button>';
+    box.querySelector("button").onclick = function () { box.remove(); };
+    document.body.appendChild(box);
+    if (st === "ok") cwTrack("purchase", { transaction_id: ref || "mp", currency: "ARS" });
+    try { history.replaceState(null, "", location.pathname + location.hash); } catch (_) {}
+  })();
+  function mpPagar(items, look, btn) {
+    if (btn.disabled) return;
+    var label = btn.textContent; btn.disabled = true; btn.textContent = "Abriendo Mercado Pago…";
+    cwTrack("begin_checkout", { currency: "ARS", items: items.map(function (i) { return { item_id: i.id }; }) });
+    fetch("/api/checkout", { method: "POST", headers: { "Content-Type": "application/json", "X-CW": "1" }, body: JSON.stringify({ items: items, look: look || "", cupon: cuponCode || "" }) })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok || !j.url) throw new Error(j.code || "error"); return j; }); })
+      .then(function (j) { location.href = j.url; })
+      .catch(function () { btn.disabled = false; btn.textContent = label; alertMp(btn); });
+  }
+  function alertMp(btn) {
+    var m = btn.parentNode.querySelector(".mp-err") || btn.insertAdjacentElement("afterend", document.createElement("small"));
+    m.className = "mp-err"; m.textContent = "No pudimos abrir Mercado Pago. Probá de nuevo en un momento o comprá por WhatsApp.";
+  }
   /* ---------- Outfits: Elegance (precio de lista) y Navidad (20% OFF / 30% OFF transferencia) ---------- */
   var OUTFITS = [
     { g: "ele", tag: "Golf Club", name: "Del green al club house", ids: ["polo-wotan-negro1", "pantalon-de-vestir-carpo-d2yx5"] },
@@ -1825,6 +1869,7 @@ section.pb{padding:0;margin:0}
       $("#pbCtaText").textContent = ready ? "Pedir el look por " + (w ? "WhatsApp" : "Instagram") : "Pedir el look completo";
       if (ready && !cta.classList.contains("is-ready")) { cta.classList.add("is-ready"); }
       if (!ready) cta.classList.remove("is-ready");
+      $("#pbMp").hidden = !ready;
     }
     function itemEl(j) { return $('.pb-item[data-pb-card="' + (j + 1) + '"]', list); }
     function openPicker(j) {
@@ -1927,6 +1972,11 @@ section.pb{padding:0;margin:0}
       if (t.dataset.pbGo != null) { var k = rankOf(+t.dataset.pbGo); if (k === 0) openLb(); else if (Math.abs(k) < N / 2) moveTo(Math.round(target) + k); return; }
       if (t.dataset.pbAdd != null) { engage(); openPicker(+t.dataset.pbAdd); return; }
       if (t.dataset.pbOk != null) { engage(); confirmPick(+t.dataset.pbOk, t.closest(".pb-item") || t.closest(".pb-sheet")); return; }
+      if (t.id === "pbMp") {
+        engage(); var l = looks[index];
+        mpPagar(l.ps.map(function (p, j) { return { id: p.id, talle: sel[index][j].t, color: sel[index][j].c }; }), l.o.g === "xmas" ? l.o.tag : "", t);
+        return;
+      }
       if (t === cta) {
         engage(); var pen = pending();
         if (pen.length) {
@@ -2233,8 +2283,10 @@ section.pb{padding:0;margin:0}
         (p.precio ? "\n• Precio: " + money(p.precio) : "") +
         (conCupon ? "\n• Cupón: " + cp.code + " (" + cp.off + "% OFF)\n• Precio con cupón: " + money(conCupon) : "") + "\n¿Cómo seguimos con el pago y el envío?";
       f.innerHTML = cuponBox(p, conCupon) + '<a class="btn" href="' + esc(link(msg)) + '" target="_blank" rel="noopener">Comprar por ' + via + '</a>' +
+        '<button type="button" class="btn mp-btn" data-mp>Pagar con Mercado Pago</button>' +
         '<small>Coordinamos el pago (Mercado Pago, transferencia o 3 cuotas sin interés) y el envío a todo el país. Cambios en 30 días.</small>';
       cuponWire(f, foot);
+      var mb = f.querySelector("[data-mp]"); if (mb) mb.onclick = function () { mpPagar([{ id: p.id, talle: size || "", color: color || "" }], "", mb); };
     }
     sizes(); foot();
     $("#panelBody").onclick = function (e) {

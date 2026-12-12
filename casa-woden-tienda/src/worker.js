@@ -1,5 +1,6 @@
 // Casa Woden en Cloudflare: sirve la página, guarda el catálogo y las fotos en KV
 // y protege el panel de administración con la contraseña ADMIN_PASSWORD (secreto del Worker).
+import { PRECIOS } from "./precios.js";
 const enc = new TextEncoder();
 const hex = (buf) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
 async function hmac(key, msg) {
@@ -27,8 +28,71 @@ async function authed(req, env) {
 const json = (o, status = 200, extra = {}) =>
   new Response(JSON.stringify(o), { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...extra } });
 
+
+/* ---------- Mercado Pago Checkout Pro ----------
+   El token va como secreto MP_ACCESS_TOKEN del Worker. Los precios salen del servidor, nunca del navegador. */
+const CUPONES = { OLDMONEYWODEN: 10 };
+const LOOKS_NAVIDAD = {
+  "Nochebuena": ["camisa-italia", "pantalon-vestir-ostara-corte-sastre-tvfsz"],
+  "Brindis": ["polo-beige-jc5te", "pantalon-chino-de-lino"],
+  "Año Nuevo": ["camisa-venecia", "bermuda-de-lino-vison"],
+};
+const clean = (s, n) => String(s || "").replace(/[\u0000-\u001f<>]/g, "").trim().slice(0, n);
+async function precios(env) {
+  try {
+    const v = await env.TIENDA.get("catalog");
+    if (v) {
+      const c = JSON.parse(v), m = {};
+      (c.products || []).forEach((p) => { if (p && p.id && p.precio > 0 && p.estado !== "oculto") m[p.id] = { name: p.name, precio: +p.precio, foto: (p.fotos || [])[0] || "" }; });
+      if (Object.keys(m).length) return m;
+    }
+  } catch {}
+  return PRECIOS;
+}
+async function checkout(req, env) {
+  if (!env.MP_ACCESS_TOKEN) return json({ code: "not_configured" }, 503);
+  let b = {};
+  try { b = await req.json(); } catch {}
+  const list = Array.isArray(b.items) ? b.items.slice(0, 6) : [];
+  if (!list.length) return json({ code: "empty" }, 400);
+  const cat = await precios(env), origin = new URL(req.url).origin;
+  const ids = list.map((i) => String(i.id || ""));
+  if (ids.some((id) => !cat[id])) return json({ code: "unknown_product" }, 400);
+  const look = clean(b.look, 40), xmas = LOOKS_NAVIDAD[look] && LOOKS_NAVIDAD[look].length === ids.length && LOOKS_NAVIDAD[look].every((id) => ids.includes(id));
+  const cupon = clean(b.cupon, 30).toUpperCase(), off = xmas ? 20 : CUPONES[cupon] || 0;
+  const items = list.map((i) => {
+    const p = cat[i.id], extra = [i.talle && "Talle " + clean(i.talle, 12), i.color && clean(i.color, 24)].filter(Boolean).join(" · ");
+    return {
+      id: i.id, title: clean(p.name + (extra ? " — " + extra : ""), 250), quantity: 1, currency_id: "ARS",
+      unit_price: off ? Math.round(p.precio * (100 - off) / 100) : p.precio,
+      ...(p.foto ? { picture_url: p.foto.startsWith("http") ? p.foto : origin + "/" + p.foto.replace(/^\//, "") } : {}),
+    };
+  });
+  if (off) { // mismo redondeo que la web: total a $100, la diferencia va en la última prenda
+    const tot = list.reduce((a, i) => a + cat[i.id].precio, 0), want = Math.round(tot * (100 - off) / 100 / 100) * 100;
+    items[items.length - 1].unit_price += want - items.reduce((a, i) => a + i.unit_price, 0);
+  }
+  const ref = "CW-" + Date.now().toString(36).toUpperCase() + "-" + crypto.randomUUID().slice(0, 4).toUpperCase();
+  const pref = {
+    items, external_reference: ref, statement_descriptor: "CASA WODEN",
+    back_urls: { success: origin + "/?pago=ok&ref=" + ref, failure: origin + "/?pago=error", pending: origin + "/?pago=pendiente&ref=" + ref },
+    auto_return: "approved",
+    metadata: { look: look || null, descuento: off ? (xmas ? "Navidad 20%" : cupon + " " + off + "%") : null },
+  };
+  const r = await fetch("https://api.mercadopago.com/checkout/preferences", {
+    method: "POST", headers: { Authorization: "Bearer " + env.MP_ACCESS_TOKEN, "Content-Type": "application/json", "X-Idempotency-Key": ref },
+    body: JSON.stringify(pref),
+  });
+  if (!r.ok) return json({ code: "mp_error", status: r.status }, 502);
+  const d = await r.json();
+  if (!d.init_point || !/^https:\/\/[a-z.]*mercadopago\.com/.test(d.init_point)) return json({ code: "mp_error" }, 502);
+  return json({ url: d.init_point, ref });
+}
+
 async function api(req, env, path) {
   if (req.method !== "GET" && req.headers.get("X-CW") !== "1") return json({ code: "forbidden" }, 403);
+  if (path === "/api/pago") return json({ mp: !!env.MP_ACCESS_TOKEN });
+  if (path === "/api/checkout" && req.method === "POST") return checkout(req, env);
   if (path === "/api/me") return json({ ok: await authed(req, env), configured: !!env.ADMIN_PASSWORD });
   if (path === "/api/login" && req.method === "POST") {
     if (!env.ADMIN_PASSWORD) return json({ code: "not_configured" }, 503);
