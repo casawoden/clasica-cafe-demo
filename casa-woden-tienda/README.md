@@ -23,4 +23,4 @@ Después, en Cloudflare: Workers & Pages → casa-woden → Settings → Variabl
 
 ## Publicación
 
-Cloudflare Workers Builds está conectado a este repositorio: cada push a la rama `claude/hopeful-galileo-mkcxrm` publica la tienda (carpeta `casa-woden-tienda`, `npx wrangler deploy`).
+Cloudflare Workers Builds está conectado a este repositorio: cada push a la rama `claude/hopeful-galileo-mkcxrm` publica la tienda (Root directory `casa-woden-tienda`, deploy command `npx wrangler deploy`, sin build command).
