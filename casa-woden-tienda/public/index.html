@@ -416,6 +416,106 @@ footer{padding-top:clamp(56px,8vw,96px);overflow:hidden}
 .panel-foot .btn{width:100%}
 .panel-foot small{text-align:center;color:var(--ink-soft);font-size:.78rem}
 .panel-body>*{flex-shrink:0}
+/* ---------- Página de producto ---------- */
+#pdp,#plp{background:var(--paper);min-height:70vh}
+.pdp-wrap{max-width:1360px;margin:0 auto;padding:20px max(4vw,16px,env(safe-area-inset-left,0px)) 80px}
+.crumbs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.74rem;letter-spacing:.08em;color:var(--ink-soft);margin:6px 0 22px}
+.crumbs a{color:var(--ink-soft);text-decoration:none}.crumbs a:hover{color:var(--ink);text-decoration:underline}
+.crumbs b{font-weight:500;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:60vw}
+.pdp{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(320px,1fr);gap:clamp(24px,4vw,64px);align-items:start}
+.pdp-gal{position:relative;min-width:0}
+.pdp-track{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pdp-track .pdp-ph:first-child{grid-column:1/-1}
+.pdp-ph{display:block;border:0;padding:0;background:var(--paper-2,#eeebe4);aspect-ratio:4/5;overflow:hidden;cursor:zoom-in;width:100%}
+.pdp-ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.pdp-ph:hover img{transform:scale(1.03)}
+.pdp-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:var(--ink-soft);cursor:default}
+.pdp-empty img{width:30%;height:auto;opacity:.6}
+.pdp-count{display:none}
+.pdp-info{min-width:0;height:100%}
+.pdp-stick{position:sticky;top:calc(var(--pdp-hh,120px) + 16px);display:flex;flex-direction:column;gap:18px}
+.pdp-info .eyebrow{margin:0;font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+.pdp-name{font-family:var(--display);font-weight:500;font-size:clamp(2rem,3.2vw,2.9rem);line-height:1.05;letter-spacing:-.01em;margin:0;color:var(--ink)}
+.pdp-price{display:flex;align-items:baseline;gap:12px;font-family:var(--display);font-size:1.9rem;color:var(--ink);font-variant-numeric:tabular-nums}
+.pdp-price s{font-size:1.1rem;color:var(--ink-soft)}.pdp-price em{font-style:normal;font-family:var(--text);font-size:.8rem;background:var(--ink);color:#fff;padding:3px 8px}
+.pdp-cuotas{margin:-10px 0 0;color:var(--ink-soft);font-size:.92rem}.pdp-cuotas b{color:var(--ink)}
+.pdp-scarce{margin:0;color:#8e1b22;font-size:.85rem;font-weight:500}
+.pdp-opt .label{display:block;margin-bottom:12px}.pdp-opt .label i,.pdp-opt .label b{font-style:normal;font-weight:500;letter-spacing:.1em}
+.pdp-opt .label i{color:var(--ink-soft)}
+.pdp-buy{display:grid;gap:10px}.pdp-buy .btn{width:100%;min-height:54px}
+.pdp-buy small{text-align:center;color:var(--ink-soft);font-size:.78rem}
+.pdp-trust{list-style:none;margin:0;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;font-size:.82rem;color:var(--ink-soft)}
+.pdp-trust b{color:var(--ink);font-weight:500}
+.pdp-trust li{padding-left:18px;position:relative}.pdp-trust li::before{content:"";position:absolute;left:0;top:.45em;width:7px;height:7px;border:1px solid var(--gold);transform:rotate(45deg)}
+.pdp-acc details{border-bottom:1px solid var(--line)}
+.pdp-acc summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:16px 0;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink)}
+.pdp-acc summary::-webkit-details-marker{display:none}
+.pdp-acc summary::after{content:"+";font-size:1.2rem;letter-spacing:0;color:var(--gold)}
+.pdp-acc details[open] summary::after{content:"−"}
+.pdp-acc details>div{padding:0 0 18px;color:var(--ink-soft);font-size:.92rem;line-height:1.6}
+.pdp-acc details>div p{margin:0 0 6px}.pdp-acc b{color:var(--ink);font-weight:500}
+.pdp-sku{margin:0;font-size:.72rem;letter-spacing:.12em;color:var(--ink-soft)}
+.pdp-more{margin-top:clamp(56px,8vw,110px)}
+.pdp-more-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 20px;margin-bottom:26px;border-bottom:1px solid var(--line);padding-bottom:14px}
+.pdp-more-h h2{font-family:var(--display);font-weight:500;font-size:clamp(1.7rem,2.6vw,2.4rem);margin:0;color:var(--ink)}
+.pdp-more-h .eyebrow{width:100%;margin:0;font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+.pdp-more-h .muted{margin:0;width:100%}
+.pdp-more-h .link,.plp-help .link{color:var(--ink);font-size:.82rem;letter-spacing:.06em}
+.pdp-none{text-align:center;padding:120px 16px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.pdp-none h1{font-family:var(--display);font-weight:500;font-size:2.4rem;margin:0}
+.pdp-bar{display:none}
+.pdp-zoom{position:fixed;inset:0;z-index:2147483000;background:rgba(246,245,241,.98);display:flex;align-items:center;justify-content:center}
+.pdp-zoom[hidden]{display:none}
+.pdp-zoom img{max-width:min(92vw,1100px);max-height:92svh;object-fit:contain;cursor:zoom-out}
+.pz-x{position:absolute;top:max(12px,env(safe-area-inset-top,0px));right:12px;width:48px;height:48px;border:0;background:none;font-size:2rem;color:var(--ink);cursor:pointer}
+.pz-a{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border:1px solid var(--line);background:var(--paper);font-size:1.8rem;color:var(--ink);cursor:pointer}
+.pz-p{left:12px}.pz-n{right:12px}
+@media (max-width:860px){
+  .pdp{grid-template-columns:1fr;gap:22px}
+  .pdp-wrap{padding-top:12px;padding-bottom:110px}
+  .crumbs{margin-bottom:14px}
+  .pdp-gal{margin:0 calc(-1*max(4vw,16px,env(safe-area-inset-left,0px)))}
+  .pdp-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:0;scrollbar-width:none}
+  .pdp-track::-webkit-scrollbar{display:none}
+  .pdp-track .pdp-ph{flex:0 0 100%;scroll-snap-align:start;aspect-ratio:4/5;max-height:72svh}
+  .pdp-count{display:block;position:absolute;right:14px;bottom:14px;background:rgba(246,245,241,.9);padding:5px 10px;font-size:.74rem;letter-spacing:.1em;color:var(--ink)}
+  .pdp-stick{position:static}
+  .pdp-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:45;align-items:center;justify-content:space-between;gap:14px;background:var(--paper);border-top:1px solid var(--line);padding:10px max(16px,env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-bottom,0px));transform:translateY(110%);transition:transform .3s ease;box-shadow:0 -10px 30px -18px rgba(14,26,46,.4)}
+  .pdp-bar.on{transform:none}
+  .pdp-bar div{display:flex;flex-direction:column;min-width:0}
+  .pdp-bar b{font-family:var(--display);font-weight:500;font-size:1.3rem;color:var(--ink)}
+  .pdp-bar small{font-size:.72rem;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46vw}
+  .pdp-bar .btn{flex:0 0 auto;min-height:48px;padding-inline:22px}
+  .pz-a{display:none}
+}
+/* ---------- Página de categoría ---------- */
+.plp-hero{position:relative;min-height:clamp(300px,42vw,520px);display:flex;align-items:flex-end;background:var(--ink);color:#fff;overflow:hidden}
+.plp-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.plp-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,22,40,.1) 30%,rgba(10,22,40,.85))}
+.plp-hero-t{position:relative;z-index:1;width:100%;max-width:1360px;margin:0 auto;padding:40px max(4vw,16px,env(safe-area-inset-left,0px)) clamp(32px,5vw,60px)}
+.plp-hero .crumbs,.plp-hero .crumbs a,.plp-hero .crumbs b{color:rgba(255,255,255,.8)}
+.plp-hero h1{font-family:var(--display);font-weight:500;font-size:clamp(2.6rem,6vw,5rem);line-height:1;margin:0 0 14px;letter-spacing:-.01em}
+.plp-hero p{margin:0;max-width:52ch;font-size:1.02rem;line-height:1.55;color:rgba(255,255,255,.88)}
+.plp-wrap{max-width:1360px;margin:0 auto;padding:0 max(4vw,16px,env(safe-area-inset-left,0px)) 90px}
+.plp-cats{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:22px 0 16px;border-bottom:1px solid var(--line)}
+.plp-cats::-webkit-scrollbar{display:none}
+.plp-cats a{flex:0 0 auto;padding:10px 16px;border:1px solid var(--line);font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);text-decoration:none;white-space:nowrap}
+.plp-cats a[aria-current]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.plp-bar{position:sticky;top:var(--pdp-hh,0px);z-index:5;background:var(--paper);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 18px;padding:14px 0;border-bottom:1px solid var(--line)}
+.plp-filters{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.plp-bar label{display:flex;align-items:center;gap:8px;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
+.plp-bar select{font:inherit;font-size:.86rem;letter-spacing:0;text-transform:none;color:var(--ink);background:transparent;border:1px solid var(--line);height:40px;padding:0 10px;min-width:96px}
+.plp-chk input{width:18px;height:18px;accent-color:var(--ink)}
+.plp-count{margin:18px 0 22px;font-size:.8rem;letter-spacing:.1em;color:var(--ink-soft)}
+.plp-grid .empty .link{background:none;border:0;text-decoration:underline;cursor:pointer;font:inherit;color:var(--ink)}
+.plp-help{margin-top:clamp(56px,8vw,100px);display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between;background:var(--ink);color:#fff;padding:clamp(28px,4vw,48px)}
+.plp-help h2{font-family:var(--display);font-weight:500;font-size:clamp(1.7rem,2.8vw,2.4rem);margin:6px 0 8px}
+.plp-help .eyebrow{margin:0;color:var(--gold);font-size:.7rem;letter-spacing:.24em;text-transform:uppercase}
+.plp-help .muted{color:rgba(255,255,255,.75);margin:0;max-width:46ch}
+.plp-help .btn{background:#fff;color:var(--ink);border-color:#fff}
+@media (max-width:600px){.plp-bar{position:static}.plp-bar>label{width:100%}.plp-bar select{flex:1}}
+#pdp section.pdp-more{padding:0;margin-top:clamp(48px,7vw,96px)}
+
 .sz-help{display:inline-block;margin-top:12px;font-size:.8rem;color:var(--gold);text-decoration:underline;text-underline-offset:3px}
 @media (max-width:700px){.pm-main{aspect-ratio:auto;height:min(46svh,440px)}.pm-main img{object-fit:contain}}
 .cpn-d>summary{cursor:pointer;list-style:none;font-size:.78rem;letter-spacing:.08em;color:var(--ink-soft);text-decoration:underline;text-underline-offset:3px;padding:2px 0}
@@ -1308,6 +1408,8 @@ section.pb{padding:0;margin:0}
   </section>
 </main>
 
+<main id="pdp" hidden></main>
+<main id="plp" hidden></main>
 <main id="coleccion" hidden>
   <section class="col-hero" aria-label="Colección">
     <div class="note note-a" aria-hidden="true">
@@ -2084,12 +2186,189 @@ section.pb{padding:0;margin:0}
     if (!RM) play(true);
     return { update: function (ls) { build(ls); } };
   }
+  /* ---------- Páginas de producto (#/p/id) y de categoría (#/c/cat) ---------- */
+  var CAT_COPY = {
+    polos: ["Polos", "Piqué, punto y tejidos de verano. La prenda que va del green a la mesa sin cambiarse."],
+    camisas: ["Camisas", "Oxford, lino y popelín. Cuellos que se sostienen solos, con o sin saco."],
+    sweaters: ["Sweaters", "Escote V, cuello redondo y tejidos irlandeses para las noches frescas."],
+    camperas: ["Camperas", "Abrigos de corte limpio que suman sin tapar el resto del conjunto."],
+    pantalones: ["Pantalones y bermudas", "Sastreros, chinos y lino. La base de cualquier buen conjunto."],
+    buzos: ["Buzos", "Comodidad con la misma terminación que el resto de la casa."]
+  };
+  var WA_N = function () { return waNumber((CAT.ajustes || {}).whatsapp) || waNumber(DATA.contact.whatsapp); };
+  function waLink(msg) { var n = WA_N(); return n ? "https://wa.me/" + n + "?text=" + encodeURIComponent(msg) : "https://ig.me/m/CASAWODEN"; }
+  function pCard(p) { return card(p); }
+
+  /* ---------- Producto ---------- */
+  function pdpShow(id) {
+    var root = $("#pdp"), p = byId(id);
+    if (!p) {
+      root.innerHTML = '<div class="pdp-wrap pdp-none"><p class="eyebrow">Colección</p><h1>No encontramos esa prenda.</h1><p class="muted">Puede que ya no esté disponible.</p><a class="btn" href="#/c/todo">Ver toda la colección</a></div>';
+      document.title = "Casa Woden"; return;
+    }
+    try { cwTrack("view_item", { currency: "ARS", value: p.precio || 0, items: [{ item_id: p.id, item_name: p.name, price: p.precio || 0 }] }); } catch (_) {}
+    document.title = p.name + " · Casa Woden";
+    var fotos = p.fotos.slice(0, 10), cols = p.colores || [], color = cols.length === 1 ? cols[0].nombre : null, size = p.avail.length === 1 ? p.avail[0] : null;
+    function qty(t) { var cs = color != null ? [color] : (p.colorNames.length ? p.colorNames : [""]), n = 0; cs.forEach(function (c) { n += +(p.stock || {})[c + "|" + t] || 0; }); return n; }
+    var cname = catName(p.cat);
+    var desc = (p.desc || "").trim();
+    var acc = [
+      desc ? ["Descripción", esc(desc).replace(/\n+/g, "<br>")] : null,
+      (p.material || p.calce) ? ["Material y calce", (p.material ? "<p><b>Material:</b> " + esc(p.material) + "</p>" : "") + (p.calce ? "<p><b>Calce:</b> " + esc(p.calce) + "</p>" : "")] : null,
+      p.cuidados ? ["Cuidados", esc(p.cuidados)] : null,
+      ["Envíos, pagos y cambios", "<p>Enviamos a todo el país y coordinamos la entrega en Bahía Blanca.</p><p>Pagás en 1 pago, por transferencia o en 3 cuotas sin interés.</p><p>Tenés 30 días para cambiar talle o prenda.</p>"]
+    ].filter(Boolean);
+    var look = OUTFITS.filter(function (o) { return o.ids.indexOf(p.id) >= 0; })[0];
+    var lookItems = look ? look.ids.filter(function (x) { return x !== p.id; }).map(byId).filter(Boolean) : [];
+    var also = P.filter(function (x) { return x.cat === p.cat && x.id !== p.id && !x.agotado && lookItems.indexOf(x) < 0; }).slice(0, 4);
+    if (also.length < 4) also = also.concat(P.filter(function (x) { return x.cat !== p.cat && x.destacado && !x.agotado && x.id !== p.id && lookItems.indexOf(x) < 0; })).slice(0, 4);
+
+    root.innerHTML =
+      '<div class="pdp-wrap">' +
+      '<nav class="crumbs" aria-label="Ruta"><a href="#top">Inicio</a><span>/</span><a href="#/c/todo">Colección</a><span>/</span><a href="#/c/' + esc(p.cat) + '">' + esc(cname) + '</a><span>/</span><b>' + esc(p.name) + '</b></nav>' +
+      '<div class="pdp">' +
+      '<div class="pdp-gal">' +
+        (fotos.length ? '<div class="pdp-track" id="pdpTrack">' + fotos.map(function (f, i) { return '<button type="button" class="pdp-ph" data-z="' + i + '" aria-label="Ampliar foto ' + (i + 1) + '"><img src="' + esc(f) + '" alt="' + esc(p.name) + (i ? " — foto " + (i + 1) : "") + '"' + (i > 1 ? ' loading="lazy"' : "") + '></button>'; }).join("") + '</div>' +
+          (fotos.length > 1 ? '<div class="pdp-count" id="pdpCount">1 / ' + fotos.length + '</div>' : "")
+        : '<div class="pdp-ph pdp-empty"><img src="assets/img/emblema-transparente.webp" alt=""><span>Foto próximamente</span></div>') +
+      '</div>' +
+      '<div class="pdp-info"><div class="pdp-stick">' +
+        '<p class="eyebrow">' + esc(cname) + (p.etiqueta ? ' · ' + esc(p.etiqueta) : "") + '</p>' +
+        '<h1 class="pdp-name">' + esc(p.name) + '</h1>' +
+        '<div class="pdp-price"><span>' + (p.precio ? money(p.precio) : "Precio a consultar") + '</span>' + (p.oferta ? '<s>' + money(p.precioAntes) + '</s><em>−' + p.oferta + '%</em>' : "") + '</div>' +
+        (p.precio && !p.agotado ? '<p class="pdp-cuotas">3 cuotas sin interés de <b>' + money(Math.round(p.precio / 3)) + '</b></p>' : "") +
+        (p.agotado ? '<p class="pdp-scarce">Sin stock por ahora</p>' : p.avail.length === 1 ? '<p class="pdp-scarce">Queda un solo talle</p>' : "") +
+        (cols.length ? '<div class="pdp-opt"><span class="label">Color: <span id="pdpColor">' + (color ? esc(color) : '<i>elegí uno</i>') + '</span></span><div class="swatches">' +
+          cols.map(function (c) { return '<button type="button" data-c="' + esc(c.nombre) + '" aria-pressed="' + (c.nombre === color) + '" aria-label="' + esc(c.nombre) + '" title="' + esc(c.nombre) + '" style="background:' + (/^#[0-9a-f]{3,8}$/i.test(c.hex || "") ? c.hex : "#ccc") + '"></button>'; }).join("") + '</div></div>' : "") +
+        (p.talles && p.talles.length ? '<div class="pdp-opt"><span class="label">Talle' + (size ? ': <b id="pdpSize">' + esc(size) + '</b>' : ': <b id="pdpSize"><i>elegí uno</i></b>') + '</span><div class="sizes" id="pdpSizes"></div>' +
+          '<a class="sz-help" target="_blank" rel="noopener" href="' + esc(waLink("Hola Casa Woden! ¿Qué talle me va en " + p.name + "? Mido __ y peso __ kg.")) + '">¿Dudás con el talle? Pasanos altura y peso y te decimos cuál →</a></div>'
+          : '<p class="muted">Consultanos los talles disponibles.</p>') +
+        '<div class="pdp-buy" id="pdpBuy"></div>' +
+        '<ul class="pdp-trust"><li><b>Envíos</b> a todo el país</li><li><b>3 cuotas</b> sin interés</li><li><b>Cambios</b> en 30 días</li><li><b>Asesoría</b> por WhatsApp</li></ul>' +
+        '<div class="pdp-acc">' + acc.map(function (a, i) { return '<details' + (i === 0 ? " open" : "") + '><summary>' + a[0] + '</summary><div>' + a[1] + '</div></details>'; }).join("") + '</div>' +
+        (p.sku ? '<p class="pdp-sku">Código ' + esc(p.sku) + '</p>' : "") +
+      '</div></div></div>' +
+      (lookItems.length ? '<section class="pdp-more"><div class="pdp-more-h"><p class="eyebrow">' + esc(look.tag) + '</p><h2>Completá el look</h2><p class="muted">' + esc(look.name) + '</p></div><div class="grid pdp-grid">' + lookItems.map(pCard).join("") + '</div></section>' : "") +
+      (also.length ? '<section class="pdp-more"><div class="pdp-more-h"><h2>También te puede gustar</h2><a class="link" href="#/c/' + esc(p.cat) + '">Ver todo ' + esc(cname) + ' →</a></div><div class="grid pdp-grid">' + also.map(pCard).join("") + '</div></section>' : "") +
+      '</div>' +
+      '<div class="pdp-bar" id="pdpBar"><div><b>' + (p.precio ? money(p.precio) : "Consultar") + '</b><small>' + esc(p.name) + '</small></div><button type="button" class="btn" id="pdpBarBtn">Comprar</button></div>' +
+      '<div class="pdp-zoom" id="pdpZoom" hidden><button type="button" class="pz-x" aria-label="Cerrar">×</button><button type="button" class="pz-a pz-p" aria-label="Anterior">‹</button><img alt=""><button type="button" class="pz-a pz-n" aria-label="Siguiente">›</button></div>';
+
+    function sizes() {
+      var box = $("#pdpSizes"); if (!box) return;
+      if (size && !qty(size)) size = null;
+      box.innerHTML = p.talles.map(function (t) { var n = qty(t); return '<button type="button" data-t="' + esc(t) + '" aria-pressed="' + (t === size) + '"' + (n ? "" : ' disabled aria-label="Talle ' + esc(t) + ' sin stock"') + ">" + esc(t) + "</button>"; }).join("");
+      var sb = $("#pdpSize"); if (sb) sb.innerHTML = size ? esc(size) : "<i>elegí uno</i>";
+    }
+    function buy() {
+      var f = $("#pdpBuy");
+      if (p.agotado) {
+        f.innerHTML = '<a class="btn" href="' + esc(waLink("Hola Casa Woden! Me avisan cuando vuelva a entrar " + p.name + "?")) + '" target="_blank" rel="noopener">Avisame cuando vuelva</a>';
+        bar("Avisame", function () { f.querySelector("a").click(); }); return;
+      }
+      var needSize = p.talles && p.talles.length && !size, needColor = cols.length > 1 && !color;
+      if (needSize || needColor) {
+        f.innerHTML = cuponBox(p, 0) + '<button class="btn" type="button" data-goto="1">' + (needColor ? "Elegí un color" : "Elegí tu talle") + '</button>' +
+          '<small>Después te abrimos WhatsApp con tu pedido ya escrito para coordinar el pago y el envío.</small>';
+        cuponWire(f, buy);
+        var go = function () { var t = needColor ? $("#pdp .swatches") : $("#pdpSizes"); if (!t) return; t.scrollIntoView({ behavior: "smooth", block: "center" }); t.classList.remove("cw-flash"); void t.offsetWidth; t.classList.add("cw-flash"); };
+        f.querySelector("[data-goto]").onclick = go; bar(needColor ? "Elegí color" : "Elegí talle", go); return;
+      }
+      var cp = cuponActivo(), conCupon = cp && p.precio ? Math.round(p.precio * (100 - cp.off) / 100 / 100) * 100 : 0;
+      var msg = "Hola Casa Woden! Quiero comprar:\n• " + p.name + (size ? "\n• Talle: " + size : "") + (color ? "\n• Color: " + color : "") +
+        (p.precio ? "\n• Precio: " + money(p.precio) : "") +
+        (conCupon ? "\n• Cupón: " + cp.code + " (" + cp.off + "% OFF)\n• Precio con cupón: " + money(conCupon) : "") + "\n¿Cómo seguimos con el pago y el envío?";
+      f.innerHTML = cuponBox(p, conCupon) + '<a class="btn" href="' + esc(waLink(msg)) + '" target="_blank" rel="noopener">Comprar por WhatsApp</a>' +
+        '<button type="button" class="btn mp-btn" data-mp>Pagar con Mercado Pago</button>' +
+        '<small>Coordinamos el pago (transferencia, 1 pago o 3 cuotas sin interés) y el envío a todo el país.</small>';
+      cuponWire(f, buy);
+      var mb = f.querySelector("[data-mp]"); if (mb) mb.onclick = function () { mpPagar([{ id: p.id, talle: size || "", color: color || "" }], "", mb); };
+      bar("Comprar", function () { f.querySelector("a.btn").click(); });
+    }
+    function bar(label, fn) { var b = $("#pdpBarBtn"); if (!b) return; b.textContent = label; b.onclick = fn; }
+    sizes(); buy();
+    root.querySelector(".pdp-info").onclick = function (e) {
+      var b = e.target.closest("button"); if (!b) return;
+      if (b.dataset.c != null) { color = b.dataset.c; $$("#pdp .swatches button").forEach(function (o) { o.setAttribute("aria-pressed", o === b); }); var pc = $("#pdpColor"); if (pc) pc.textContent = color; sizes(); buy(); }
+      else if (b.dataset.t != null && !b.disabled) { size = b.dataset.t; sizes(); buy(); }
+    };
+    // Galería: contador al deslizar (celular) y zoom
+    var tr = $("#pdpTrack"), cnt = $("#pdpCount");
+    if (tr && cnt) tr.addEventListener("scroll", function () { var i = Math.round(tr.scrollLeft / tr.clientWidth); cnt.textContent = (i + 1) + " / " + fotos.length; }, { passive: true });
+    var zm = $("#pdpZoom"), zi = 0;
+    function zshow(i) { zi = (i + fotos.length) % fotos.length; zm.querySelector("img").src = fotos[zi]; }
+    if (tr) tr.addEventListener("click", function (e) { var b = e.target.closest("[data-z]"); if (!b) return; zshow(+b.dataset.z); zm.hidden = false; document.body.style.overflow = "hidden"; });
+    function zclose() { zm.hidden = true; document.body.style.overflow = ""; }
+    zm.querySelector(".pz-x").onclick = zclose;
+    zm.querySelector(".pz-p").onclick = function () { zshow(zi - 1); };
+    zm.querySelector(".pz-n").onclick = function () { zshow(zi + 1); };
+    zm.onclick = function (e) { if (e.target === zm || e.target.tagName === "IMG") zclose(); };
+    // Barra fija del celular: aparece cuando el bloque de compra sale de pantalla
+    var bb = $("#pdpBar"), bi = $("#pdpBuy");
+    if ("IntersectionObserver" in window) { var io = new IntersectionObserver(function (en) { bb.classList.toggle("on", !en[0].isIntersecting); }); io.observe(bi); }
+  }
+  addEventListener("keydown", function (e) { var z = $("#pdpZoom"); if (!z || z.hidden) return; if (e.key === "Escape") z.querySelector(".pz-x").click(); if (e.key === "ArrowLeft") z.querySelector(".pz-p").click(); if (e.key === "ArrowRight") z.querySelector(".pz-n").click(); });
+
+  /* ---------- Categoría ---------- */
+  var plpF = { cat: "todo", talle: "", color: "", stock: true, orden: "dest" };
+  function plpShow(cat) {
+    if (cat !== "todo" && !CAT.categories.some(function (c) { return c.id === cat; })) cat = "todo";
+    if (plpF.cat !== cat) { plpF = { cat: cat, talle: "", color: "", stock: true, orden: "dest" }; }
+    var root = $("#plp"), copy = CAT_COPY[cat] || [catName(cat), "Piezas seleccionadas con el criterio de la casa."];
+    var title = cat === "todo" ? "Toda la colección" : copy[0], lead = cat === "todo" ? "Todo lo que tenemos en stock, en un solo lugar. Elegí la prenda, el talle y te armamos el pedido por WhatsApp." : copy[1];
+    document.title = title + " · Casa Woden";
+    var base = cat === "todo" ? P.slice() : P.filter(function (p) { return p.cat === cat; });
+    var hero = (base.filter(function (p) { return p.destacado && p.foto; })[0] || base.filter(function (p) { return p.foto; })[0] || {}).foto;
+    var talles = [], colores = {};
+    base.forEach(function (p) { (p.avail || []).forEach(function (t) { if (talles.indexOf(t) < 0) talles.push(t); }); (p.colores || []).forEach(function (c) { if (c.nombre) colores[c.nombre] = c.hex; }); });
+    var ORD = ["XS", "S", "M", "L", "XL", "XXL", "XXXL"]; talles.sort(function (a, b) { var ia = ORD.indexOf(a), ib = ORD.indexOf(b); if (ia >= 0 && ib >= 0) return ia - ib; if (!isNaN(a) && !isNaN(b)) return a - b; return ia >= 0 ? -1 : ib >= 0 ? 1 : String(a).localeCompare(b); });
+    root.innerHTML =
+      '<header class="plp-hero">' + (hero ? '<img src="' + esc(hero) + '" alt="">' : "") +
+        '<div class="plp-hero-t"><nav class="crumbs" aria-label="Ruta"><a href="#top">Inicio</a><span>/</span><a href="#/c/todo">Colección</a>' + (cat !== "todo" ? '<span>/</span><b>' + esc(title) + '</b>' : "") + '</nav>' +
+        '<h1>' + esc(title) + '</h1><p>' + esc(lead) + '</p></div></header>' +
+      '<div class="plp-wrap">' +
+        '<nav class="plp-cats" aria-label="Categorías"><a href="#/c/todo"' + (cat === "todo" ? ' aria-current="page"' : "") + '>Todo</a>' + CAT.categories.map(function (c) { return '<a href="#/c/' + esc(c.id) + '"' + (c.id === cat ? ' aria-current="page"' : "") + '>' + esc(c.name) + '</a>'; }).join("") + '</nav>' +
+        '<div class="plp-bar">' +
+          '<div class="plp-filters">' +
+            (talles.length ? '<label>Talle<select id="plpTalle"><option value="">Todos</option>' + talles.map(function (t) { return '<option' + (plpF.talle === t ? " selected" : "") + '>' + esc(t) + '</option>'; }).join("") + '</select></label>' : "") +
+            (Object.keys(colores).length > 1 ? '<label>Color<select id="plpColor"><option value="">Todos</option>' + Object.keys(colores).sort().map(function (c) { return '<option' + (plpF.color === c ? " selected" : "") + '>' + esc(c) + '</option>'; }).join("") + '</select></label>' : "") +
+            '<label class="plp-chk"><input type="checkbox" id="plpStock"' + (plpF.stock ? " checked" : "") + '> Solo en stock</label>' +
+          '</div>' +
+          '<label>Ordenar<select id="plpOrden"><option value="dest">Destacados</option><option value="asc">Menor precio</option><option value="desc">Mayor precio</option><option value="az">A – Z</option></select></label>' +
+        '</div>' +
+        '<p class="plp-count" id="plpCount"></p>' +
+        '<div class="grid plp-grid" id="plpGrid"></div>' +
+        '<aside class="plp-help"><div><p class="eyebrow">Asesoría sin cargo</p><h2>¿No sabés qué elegir?</h2><p class="muted">Contanos para qué ocasión es y te armamos el conjunto con lo que hay en stock.</p></div><a class="btn" target="_blank" rel="noopener" href="' + esc(waLink("Hola Casa Woden! Quiero que me asesoren" + (cat !== "todo" ? " con " + title.toLowerCase() : "") + ".")) + '">Escribinos por WhatsApp</a></aside>' +
+      '</div>';
+    $("#plpOrden").value = plpF.orden;
+    function draw() {
+      var items = base.filter(function (p) {
+        if (plpF.stock && p.agotado) return false;
+        if (plpF.talle && (p.avail || []).indexOf(plpF.talle) < 0) return false;
+        if (plpF.color && (p.colorNames || []).indexOf(plpF.color) < 0) return false;
+        return true;
+      });
+      if (plpF.orden === "asc") items.sort(function (a, b) { return (a.precio || 9e9) - (b.precio || 9e9); });
+      else if (plpF.orden === "desc") items.sort(function (a, b) { return (b.precio || 0) - (a.precio || 0); });
+      else if (plpF.orden === "az") items.sort(function (a, b) { return a.name.localeCompare(b.name); });
+      else items.sort(function (a, b) { return (a.agotado ? 1 : 0) - (b.agotado ? 1 : 0) || (b.destacado ? 1 : 0) - (a.destacado ? 1 : 0); });
+      $("#plpCount").textContent = items.length + (items.length === 1 ? " prenda" : " prendas");
+      $("#plpGrid").innerHTML = items.length ? items.map(pCard).join("") : '<p class="empty">No hay prendas con esos filtros. <button type="button" class="link" id="plpReset">Ver todas</button></p>';
+      var rs = $("#plpReset"); if (rs) rs.onclick = function () { plpF.talle = ""; plpF.color = ""; plpF.stock = false; plpShow(cat); };
+    }
+    root.querySelector(".plp-bar").onchange = function (e) {
+      var t = e.target;
+      if (t.id === "plpTalle") plpF.talle = t.value; else if (t.id === "plpColor") plpF.color = t.value; else if (t.id === "plpStock") plpF.stock = t.checked; else if (t.id === "plpOrden") plpF.orden = t.value;
+      draw();
+    };
+    draw();
+  }
   function applyCatalog(cat) {
     CAT = cat;
     P = cat.products.filter(function (p) { return p.estado !== "borrador"; }).map(toView);
-    chips(); render(current); home(); outfits(); probador();
+    chips(); render(current); home(); outfits(); probador(); if (typeof subRoute === "function" && (view === "pdp" || view === "plp")) subRoute();
   }
-  $("#chips").addEventListener("click", function (e) { var b = e.target.closest(".chip"); if (b) render(b.dataset.cat); });
+  $("#chips").addEventListener("click", function (e) { var b = e.target.closest(".chip"); if (!b) return; if (b.dataset.cat === "todo") render("todo"); else location.hash = "#/c/" + encodeURIComponent(b.dataset.cat); });
   applyCatalog(CAT);
   function validCatalog(c) { return c && Array.isArray(c.products) && Array.isArray(c.categories); }
   try {
@@ -2107,14 +2386,32 @@ section.pb{padding:0;margin:0}
     setBase: function (c) { BASE = JSON.parse(JSON.stringify(c)); applyCatalog(JSON.parse(JSON.stringify(c))); }
   };
   /* Dos vistas: inicio y la landing de Colección (#coleccion) */
-  var views = { home: $("#home"), coleccion: $("#coleccion"), nosotros: $("#nosotros") }, view = null, colOn = false, pendingScroll = null;
+  var views = { home: $("#home"), coleccion: $("#coleccion"), nosotros: $("#nosotros"), pdp: $("#pdp"), plp: $("#plp") }, view = null, colOn = false, pendingScroll = null;
+  var scrollMem = {}, prevView = null;
+  addEventListener("scroll", function () { scrollMem[location.hash || "#"] = scrollY; }, { passive: true });
+  function subRoute() {
+    var h = location.hash, id = decodeURIComponent(h.slice(4));
+    document.documentElement.style.setProperty("--pdp-hh", Math.round($("header").getBoundingClientRect().height) + "px");
+    if (h.indexOf("#/p/") === 0) pdpShow(id); else plpShow(id || "todo");
+  }
   function viewFor(h) {
+    if (h.indexOf("#/p/") === 0) return "pdp";
+    if (h.indexOf("#/c/") === 0) return "plp";
     if (h === "#coleccion" || h === "#tienda") return "coleccion";
     if (h === "#nosotros" || h === "#metodo") return "nosotros";
     return "home";
   }
   function route() {
-    var h = location.hash, want = viewFor(h);
+    var h = location.hash, want = viewFor(h), from = view, mem = scrollMem[h || "#"];
+    if (want === "pdp" || want === "plp") {
+      if (want !== view) { view = want; colOn = false; Object.keys(views).forEach(function (k) { views[k].hidden = k !== want; }); }
+      if (typeof closePanel === "function" && !panel.hidden) closePanel();
+      subRoute();
+      scrollTo(0, want === "plp" && from === "pdp" && mem ? mem : 0);
+      prevView = from; return;
+    }
+    if (from === "pdp" && mem) { if (want !== view) { view = want; colOn = want === "coleccion"; Object.keys(views).forEach(function (k) { views[k].hidden = k !== want; }); if (colOn) startReel(); document.title = "Casa Woden"; } setTimeout(function () { scrollTo(0, mem); }, 20); prevView = from; return; }
+    if (from === "pdp" || from === "plp") document.title = "Casa Woden";
     if (want !== view) {
       view = want; colOn = want === "coleccion";
       Object.keys(views).forEach(function (k) { views[k].hidden = k !== want; });
@@ -2136,7 +2433,7 @@ section.pb{padding:0;margin:0}
   document.addEventListener("click", function (e) {
     var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a || a.hasAttribute("data-go")) return;
     var h = a.getAttribute("href");
-    if (h === location.hash && h.length > 1) { e.preventDefault(); var el = $(h === "#coleccion" || h === "#nosotros" ? "#top" : h); if (el) el.scrollIntoView({ behavior: "smooth" }); }
+    if (h === location.hash && h.length > 1 && h.charAt(1) !== "/") { e.preventDefault(); var el = $(h === "#coleccion" || h === "#nosotros" ? "#top" : h); if (el) el.scrollIntoView({ behavior: "smooth" }); }
   });
 
   /* Logo en 3D: capas apiladas que le dan espesor dorado */
@@ -2214,7 +2511,7 @@ section.pb{padding:0;margin:0}
       el.addEventListener("click", function (e) {
         e.preventDefault(); e.stopPropagation();
         if (moved > 6) return;
-        if (el.dataset.pid) openProduct(el.dataset.pid); else location.hash = "#lookbook";
+        if (el.dataset.pid) location.hash = "#/p/" + encodeURIComponent(el.dataset.pid); else location.hash = "#lookbook";
       });
     });
     if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }).observe(reel);
@@ -2312,7 +2609,7 @@ section.pb{padding:0;margin:0}
     };
     openPanel(catName(p.cat));
   }
-  document.addEventListener("click", function (e) { var t = e.target.closest && e.target.closest("[data-open]"); if (t) { e.preventDefault(); openProduct(t.dataset.open); } });
+  document.addEventListener("click", function (e) { var t = e.target.closest && e.target.closest("[data-open]"); if (t) { e.preventDefault(); location.hash = "#/p/" + encodeURIComponent(t.dataset.open); } });
 
   /* Menú en celular */
   $("#menuBtn").addEventListener("click", function () {
