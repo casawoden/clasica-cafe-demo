@@ -416,6 +416,9 @@ footer{padding-top:clamp(56px,8vw,96px);overflow:hidden}
 .panel-foot .btn{width:100%}
 .panel-foot small{text-align:center;color:var(--ink-soft);font-size:.78rem}
 .panel-body>*{flex-shrink:0}
+.xb{display:block;background:#5a0f1c;line-height:0}
+.xb img{display:block;width:100%;height:auto;max-height:calc(100svh - 120px);object-fit:cover;object-position:center}
+.xb:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
 /* ---------- Página de producto ---------- */
 #pdp,#plp{background:var(--paper);min-height:70vh}
 .pdp-wrap{max-width:1360px;margin:0 auto;padding:20px max(4vw,16px,env(safe-area-inset-left,0px)) 80px}
@@ -1113,6 +1116,9 @@ section.pb{padding:0;margin:0}
 </header>
 
 <main id="home">
+  <a class="xb" href="#/c/todo" aria-label="Feliz Navidad. Regalá estilo esta Navidad. Comprar ahora">
+    <picture><source media="(max-width:700px)" srcset="assets/img/navidad-banner-m.webp"><img src="assets/img/navidad-banner.webp" alt="Feliz Navidad · Regalá estilo esta Navidad · Casa Woden" width="1672" height="941" fetchpriority="high"></picture>
+  </a>
   <section class="hs" aria-label="Casa Woden">
     <script>document.currentScript.parentNode.classList.add("hs-js")</script>
     <div class="hs-stick">
