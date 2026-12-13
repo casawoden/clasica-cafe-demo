@@ -415,6 +415,14 @@ footer{padding-top:clamp(56px,8vw,96px);overflow:hidden}
 .panel-foot{padding:16px 24px 20px;border-top:1px solid var(--line);display:grid;gap:10px;flex:none}
 .panel-foot .btn{width:100%}
 .panel-foot small{text-align:center;color:var(--ink-soft);font-size:.78rem}
+.panel-body>*{flex-shrink:0}
+@media (max-width:700px){.pm-main{aspect-ratio:auto;height:min(46svh,440px)}.pm-main img{object-fit:contain}}
+.cpn-d>summary{cursor:pointer;list-style:none;font-size:.78rem;letter-spacing:.08em;color:var(--ink-soft);text-decoration:underline;text-underline-offset:3px;padding:2px 0}
+.cpn-d>summary::-webkit-details-marker{display:none}
+.cpn-d[open]>summary{margin-bottom:8px}
+.sr-cpn{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@keyframes cwFlash{0%,100%{box-shadow:0 0 0 0 rgba(156,122,60,0)}30%{box-shadow:0 0 0 6px rgba(156,122,60,.35)}}
+.cw-flash{animation:cwFlash 1.2s ease 2;border-radius:2px}
 .bag-item{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:14px;align-items:center;padding-bottom:16px;border-bottom:1px solid var(--line)}
 .bag-item .th{aspect-ratio:3/4;background:var(--paper-2);overflow:hidden}
 .bag-item .th img{width:100%;height:100%;object-fit:cover}
@@ -1641,9 +1649,9 @@ section.pb{padding:0;margin:0}
     if (cp) return '<div class="cpn cpn-ok"><span><b>' + esc(cp.code) + '</b> aplicado · ' + cp.off + '% OFF' +
       (conCupon ? ' · <s>' + money(p.precio) + '</s> <strong>' + money(conCupon) + '</strong>' : "") + '</span>' +
       '<button type="button" class="cpn-x" data-cpn="off" aria-label="Quitar cupón">Quitar</button></div>';
-    return '<form class="cpn" data-cpn="form" autocomplete="off"><label for="cpnIn">¿Tenés un cupón?</label>' +
+    return '<details class="cpn-d"><summary>¿Tenés un cupón?</summary><form class="cpn" data-cpn="form" autocomplete="off"><label for="cpnIn" class="sr-cpn">Código de cupón</label>' +
       '<div class="cpn-row"><input id="cpnIn" name="c" placeholder="Código" autocapitalize="characters" spellcheck="false"><button type="submit">Aplicar</button></div>' +
-      '<p class="cpn-err" role="alert"></p></form>';
+      '<p class="cpn-err" role="alert"></p></form></details>';
   }
   function cuponWire(f, again) {
     var fm = f.querySelector('[data-cpn="form"]'), x = f.querySelector('[data-cpn="off"]');
@@ -2273,9 +2281,15 @@ section.pb{padding:0;margin:0}
         return;
       }
       if (!p.agotado && (needSize || needColor)) {
-        f.innerHTML = cuponBox(p, 0) + '<button class="btn" type="button" disabled>' + (needColor ? "Elegí un color" : "Elegí tu talle") + '</button>' +
+        f.innerHTML = cuponBox(p, 0) + '<button class="btn" type="button" data-goto="' + (needColor ? "swatches" : "sizes") + '">' + (needColor ? "Elegí un color" : "Elegí tu talle") + '</button>' +
           '<small>' + (n ? "Después te abrimos WhatsApp con tu pedido ya escrito para coordinar el pago y el envío." : "Después nos escribís por Instagram para coordinar el pago y el envío.") + '</small>';
         cuponWire(f, foot);
+        var g = f.querySelector("[data-goto]");
+        if (g) g.onclick = function () {
+          var t = $("#panelBody ." + g.dataset.goto) || $("#pmSizes"); if (!t) return;
+          var pb = $("#panelBody"); pb.scrollTo({ top: Math.max(0, t.getBoundingClientRect().top - pb.getBoundingClientRect().top + pb.scrollTop - 60), behavior: "smooth" });
+          t.classList.remove("cw-flash"); void t.offsetWidth; t.classList.add("cw-flash");
+        };
         return;
       }
       var cp = cuponActivo(), conCupon = cp && p.precio ? Math.round(p.precio * (100 - cp.off) / 100 / 100) * 100 : 0;
