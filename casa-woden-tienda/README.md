@@ -20,3 +20,7 @@ Después, en Cloudflare: Workers & Pages → casa-woden → Settings → Variabl
 - Panel: link "Acceso" al pie de la página (o `/#admin`).
 - Número de WhatsApp de ventas: panel → Ajustes.
 - Prueba local: crear `.dev.vars` con `ADMIN_PASSWORD="..."` y correr `npx wrangler dev`.
+
+## Publicación
+
+Cloudflare Workers Builds está conectado a este repositorio: cada push a la rama `claude/hopeful-galileo-mkcxrm` publica la tienda (carpeta `casa-woden-tienda`, `npx wrangler deploy`).
