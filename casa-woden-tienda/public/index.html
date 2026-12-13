@@ -416,6 +416,7 @@ footer{padding-top:clamp(56px,8vw,96px);overflow:hidden}
 .panel-foot .btn{width:100%}
 .panel-foot small{text-align:center;color:var(--ink-soft);font-size:.78rem}
 .panel-body>*{flex-shrink:0}
+.sz-help{display:inline-block;margin-top:12px;font-size:.8rem;color:var(--gold);text-decoration:underline;text-underline-offset:3px}
 @media (max-width:700px){.pm-main{aspect-ratio:auto;height:min(46svh,440px)}.pm-main img{object-fit:contain}}
 .cpn-d>summary{cursor:pointer;list-style:none;font-size:.78rem;letter-spacing:.08em;color:var(--ink-soft);text-decoration:underline;text-underline-offset:3px;padding:2px 0}
 .cpn-d>summary::-webkit-details-marker{display:none}
@@ -1336,7 +1337,7 @@ section.pb{padding:0;margin:0}
           <span class="label muted">Colección</span>
           <h2>Disponible <em>ahora</em>.</h2>
         </div>
-        <p class="muted" style="max-width:40ch">Piezas en stock con pocos talles. Tocá la que te guste, elegí el talle y pagá con Mercado Pago en 1 pago o 3 cuotas sin interés.</p>
+        <p class="muted" style="max-width:40ch">Piezas en stock con pocos talles. Tocá la que te guste, elegí el talle y te abrimos WhatsApp con el pedido listo. Pagás en 1 pago, por transferencia o en 3 cuotas sin interés.</p>
       </div>
       <div class="chips" id="chips" role="group" aria-label="Filtrar por categoría"></div>
       <div class="grid" id="grid"></div>
@@ -2262,7 +2263,7 @@ section.pb{padding:0;margin:0}
       '<p class="muted">' + esc(p.desc || p.detail) + "</p>" +
       (cols.length ? '<div><span class="label" style="display:block;margin-bottom:10px">Color' + (cols.length > 1 ? ': <span id="pmColor" class="muted">elegí uno</span>' : ": " + esc(cols[0].nombre)) + '</span><div class="swatches">' +
         cols.map(function (c) { return '<button type="button" data-c="' + esc(c.nombre) + '" aria-pressed="' + (c.nombre === color) + '" aria-label="' + esc(c.nombre) + '" title="' + esc(c.nombre) + '" style="background:' + okHex(c.hex) + '"></button>'; }).join("") + "</div></div>" : "") +
-      '<div><span class="label" style="display:block;margin-bottom:10px">Talle</span>' + (p.talles && p.talles.length ? '<div class="sizes" id="pmSizes"></div>'
+      '<div><span class="label" style="display:block;margin-bottom:10px">Talle</span>' + (p.talles && p.talles.length ? '<div class="sizes" id="pmSizes"></div><a class="sz-help" target="_blank" rel="noopener" href="https://wa.me/' + (waNumber((CAT.ajustes || {}).whatsapp) || waNumber(DATA.contact.whatsapp)) + '?text=' + encodeURIComponent("Hola Casa Woden! ¿Qué talle me va en " + p.name + "? Mido __ y peso __ kg.") + '">¿Dudás con el talle? Pasanos altura y peso y te decimos cuál →</a>'
         : '<p class="muted" style="font-size:.88rem">Consultanos los talles disponibles.</p>') + "</div>" +
       (specs.length ? '<dl class="specs">' + specs.map(function (r) { return "<dt>" + esc(r[0]) + "</dt><dd>" + esc(r[1]) + "</dd>"; }).join("") + "</dl>" : "");
     function sizes() {
@@ -2888,7 +2889,10 @@ section.pb{padding:0;margin:0}
         var m = 1600, s = Math.min(1, m / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement("canvas");
         c.width = Math.round(img.naturalWidth * s); c.height = Math.round(img.naturalHeight * s);
         c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
-        c.toBlob(function (b) { res(b && b.size < file.size ? b : file); }, "image/webp", 0.84);
+        c.toBlob(function (b) {
+          if (b && b.type === "image/webp" && b.size < file.size) return res(b);
+          c.toBlob(function (j) { res(j && j.size < file.size ? j : (b && b.size < file.size ? b : file)); }, "image/jpeg", 0.85);
+        }, "image/webp", 0.84);
       };
       img.onerror = function () { URL.revokeObjectURL(url); res(file); };
       img.src = url;

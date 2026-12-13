@@ -149,6 +149,9 @@ export default {
     if (path.startsWith("/img/")) {
       const id = path.slice(5);
       if (!/^[0-9a-f-]{36}$/.test(id)) return new Response("No encontrado", { status: 404 });
+      // Versión liviana (webp) si existe en public/img-opt
+      const opt = await env.ASSETS.fetch(new Request(new URL("/img-opt/" + id + ".webp", req.url)));
+      if (opt.ok) return new Response(opt.body, { headers: { "content-type": "image/webp", "cache-control": "public, max-age=31536000, immutable", "x-content-type-options": "nosniff" } });
       const { value, metadata } = await env.TIENDA.getWithMetadata("img:" + id, { type: "arrayBuffer" });
       if (!value) return new Response("No encontrado", { status: 404 });
       return new Response(value, {
