@@ -416,6 +416,58 @@ footer{padding-top:clamp(56px,8vw,96px);overflow:hidden}
 .panel-foot .btn{width:100%}
 .panel-foot small{text-align:center;color:var(--ink-soft);font-size:.78rem}
 .panel-body>*{flex-shrink:0}
+/* ---------- Landing de Navidad ---------- */
+#navidad{--nv-red:#5c0f1d;--nv-red2:#3d0912;--nv-gold:#d9b36a;--nv-cream:#f3e6cc;background:var(--paper)}
+.nv-hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);min-height:min(86svh,760px);background:radial-gradient(ellipse at 75% 40%,#7a1526 0%,var(--nv-red) 45%,var(--nv-red2) 100%);color:var(--nv-cream);overflow:hidden}
+.nv-hero-img{order:2;position:relative;min-width:0}
+.nv-hero-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:0% 60%}
+.nv-hero-img::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--nv-red2) 0%,rgba(61,9,18,0) 28%)}
+.nv-hero-t{order:1;position:relative;z-index:1;display:flex;flex-direction:column;justify-content:center;gap:18px;padding:clamp(40px,6vw,90px) clamp(20px,3vw,48px) clamp(40px,6vw,90px) max(5vw,16px,env(safe-area-inset-left,0px))}
+.nv-eyebrow{margin:0;font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--nv-gold,#b8913f)}
+.nv-hero h1{font-family:var(--display);font-weight:500;font-size:clamp(3rem,6.4vw,5.6rem);line-height:.98;margin:0;letter-spacing:-.01em;color:#fff}
+.nv-hero h1 em{color:var(--nv-gold)}
+.nv-seal{display:inline-flex;align-items:baseline;gap:10px;align-self:flex-start;border:1px solid var(--nv-gold);padding:10px 22px 12px;position:relative}
+.nv-seal::before{content:"";position:absolute;inset:4px;border:1px solid rgba(217,179,106,.4)}
+.nv-seal b{font-family:var(--display);font-weight:500;font-size:clamp(3.2rem,6vw,4.8rem);line-height:1;color:var(--nv-gold)}
+.nv-seal span{font-size:.9rem;letter-spacing:.3em;color:var(--nv-cream)}
+.nv-lead{margin:0;max-width:40ch;font-size:1.05rem;line-height:1.55;color:rgba(243,230,204,.9)}.nv-lead b{color:#fff;font-weight:500}
+.nv-count{margin:0;font-size:.86rem;letter-spacing:.06em;color:rgba(243,230,204,.75)}.nv-count b{color:var(--nv-gold);font-size:1.15rem;font-weight:500}
+.nv-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+.nv-btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;background:var(--nv-cream);color:var(--nv-red2);font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;border:1px solid var(--nv-cream);transition:background .2s,color .2s}
+.nv-btn:hover{background:#fff}
+.nv-btn.ghost{background:transparent;color:var(--nv-cream);border-color:rgba(243,230,204,.6)}.nv-btn.ghost:hover{background:rgba(243,230,204,.1)}
+.nv-strip{list-style:none;margin:0;padding:16px max(5vw,16px);display:flex;flex-wrap:wrap;justify-content:center;gap:8px 36px;background:var(--nv-red2);color:rgba(243,230,204,.85);font-size:.8rem;letter-spacing:.08em;border-top:1px solid rgba(217,179,106,.35)}
+.nv-strip b{color:var(--nv-gold);font-weight:500}
+.nv-wrap{max-width:1360px;margin:0 auto;padding:0 max(4vw,16px,env(safe-area-inset-left,0px)) 90px}
+#navidad section.nv-sec{padding:clamp(56px,8vw,100px) 0 0;margin:0}
+.nv-h{margin-bottom:26px}.nv-h h2{font-family:var(--display);font-weight:500;font-size:clamp(2rem,3.6vw,3rem);line-height:1.05;margin:8px 0 0;color:var(--ink)}
+.nv-h h2 em{color:#8e1b22}
+.nv-sec .nv-eyebrow{color:#8e1b22}
+.nv-sub{margin:10px 0 0;color:var(--ink-soft);max-width:60ch}
+.nv-h-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px}
+.nv-link{color:var(--ink);font-size:.82rem;letter-spacing:.06em}
+.nv-tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-bottom:28px}.nv-tabs::-webkit-scrollbar{display:none}
+.nv-tabs button{flex:0 0 auto;min-height:46px;padding:0 20px;border:1px solid var(--line);background:transparent;font:inherit;font-size:.8rem;letter-spacing:.1em;color:var(--ink);cursor:pointer}
+.nv-tabs button[aria-selected="true"]{background:#8e1b22;border-color:#8e1b22;color:#fff}
+.nv-cats{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.nv-cats a{padding:9px 14px;border:1px solid var(--line);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);text-decoration:none}
+.nv-cats a:hover{border-color:#8e1b22;color:#8e1b22}
+.nv-of{margin-top:6px}
+.nv-close{margin-top:clamp(56px,8vw,100px);display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between;background:radial-gradient(ellipse at 80% 20%,#7a1526,var(--nv-red2));color:var(--nv-cream);padding:clamp(28px,4vw,52px)}
+.nv-close h2{font-family:var(--display);font-weight:500;font-size:clamp(2rem,3.2vw,2.8rem);margin:6px 0 8px;color:#fff}
+.nv-close p{margin:0;max-width:52ch;color:rgba(243,230,204,.85)}
+.nv-close .nv-eyebrow{color:var(--nv-gold)}
+.cpn-promo{margin:0;padding:10px 12px;border:1px dashed #8e1b22;background:rgba(142,27,34,.06);font-size:.8rem;color:#8e1b22;text-align:center}
+.card .was{text-decoration:line-through}
+@media (max-width:860px){
+  .nv-hero{grid-template-columns:1fr;min-height:0}
+  .nv-hero-img{order:1;aspect-ratio:1/1;max-height:62svh;width:100%}
+  .nv-hero-img img{object-position:0% 70%}
+  .nv-hero-img::after{background:linear-gradient(180deg,rgba(61,9,18,0) 55%,var(--nv-red2) 100%)}
+  .nv-hero-t{order:2;padding-top:26px;text-align:left}
+  .nv-ctas .nv-btn{flex:1 1 100%}
+}
+
 .xb{display:block;background:#5a0f1c;line-height:0}
 .xb img{display:block;width:100%;height:auto;max-height:calc(100svh - 120px);object-fit:cover;object-position:center}
 .xb:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
@@ -1091,7 +1143,7 @@ section.pb{padding:0;margin:0}
 <header id="top">
 <div class="notice xmas" aria-live="polite">
   <svg class="rib-bow" viewBox="0 0 64 34" aria-hidden="true"><g id="ribBow"><path d="M32 17C24 6 10 5 8 11c-2 6 9 10 24 6zm0 0c8-11 22-12 24-6 2 6-9 10-24 6z" fill="#b3202f" stroke="#e8c77f" stroke-width="1.3"/><path d="M30 18l-9 15 6-2 3 3 2-16zm4 0l9 15-6-2-3 3-2-16z" fill="#9a1826" stroke="#e8c77f" stroke-width="1.1"/><circle cx="32" cy="17" r="4.2" fill="#c42a39" stroke="#e8c77f" stroke-width="1.3"/></g></svg>
-  <span class="on"><b>10% OFF</b> con el cupón <b>OLDMONEYWODEN</b></span>
+  <span class="on"><b>20% OFF</b> en toda la tienda por Navidad</span>
   <span><b>Felices Fiestas</b> · Regalá Casa Woden</span>
   <span>3 cuotas sin interés</span>
   <span>Envíos a todo el país</span>
@@ -1116,7 +1168,7 @@ section.pb{padding:0;margin:0}
 </header>
 
 <main id="home">
-  <a class="xb" href="#/c/todo" aria-label="Feliz Navidad. Regalá estilo esta Navidad. Comprar ahora">
+  <a class="xb" href="#/navidad" aria-label="Feliz Navidad. Regalá estilo esta Navidad. Comprar ahora">
     <picture><source media="(max-width:700px)" srcset="assets/img/navidad-banner-m.webp"><img src="assets/img/navidad-banner.webp" alt="Feliz Navidad · Regalá estilo esta Navidad · Casa Woden" width="1672" height="941" fetchpriority="high"></picture>
   </a>
   <section class="hs" aria-label="Casa Woden">
@@ -1414,6 +1466,7 @@ section.pb{padding:0;margin:0}
   </section>
 </main>
 
+<main id="navidad" hidden></main>
 <main id="pdp" hidden></main>
 <main id="plp" hidden></main>
 <main id="coleccion" hidden>
@@ -1640,6 +1693,12 @@ section.pb{padding:0;margin:0}
     v.fotos = (p.fotos || []).map(okImg).filter(Boolean); v.foto = v.fotos[0] || null; v.foto2 = v.fotos[1] || null;
     v.colorNames = names; v.total = tot; v.avail = avail; v.agotado = tot <= 0; v.url = okUrl(p.url);
     v.oferta = p.precio && p.precioAntes > p.precio ? Math.round((1 - p.precio / p.precioAntes) * 100) : 0;
+    v.precioLista = v.precio;
+    if (promoOn() && v.precio) {
+      var lista = v.precioAntes > v.precio ? v.precioAntes : v.precio;
+      v.precio = Math.round(v.precio * (100 - PROMO.off) / 100 / 100) * 100; v.precioAntes = lista;
+      v.oferta = Math.round((1 - v.precio / lista) * 100); v.promo = true;
+    }
     v.detail = names.length > 1 ? names.join(" · ") : avail.length === 1 ? "Talle " + avail[0] : avail.length > 3 ? "Talles " + avail[0] + " al " + avail[avail.length - 1] : avail.length ? "Talles " + avail.join(" · ") : names[0] || "";
     return v;
   }
@@ -1752,8 +1811,12 @@ section.pb{padding:0;margin:0}
   /* ---------- Cupones de descuento ---------- */
   var CUPONES = { OLDMONEYWODEN: 10 };          // código: % de descuento
   var cuponCode = (function () { try { return localStorage.getItem("cw-cupon") || ""; } catch (_) { return ""; } })();
-  function cuponActivo() { var c = (cuponCode || "").toUpperCase(); return CUPONES[c] ? { code: c, off: CUPONES[c] } : null; }
+  var PROMO = { off: 20, hasta: Date.parse("2026-12-26T03:00:00Z"), nombre: "Promo Navidad" };
+  function promoOn() { return Date.now() < PROMO.hasta; }
+  function cuponActivo() { if (promoOn()) return null;
+    var c = (cuponCode || "").toUpperCase(); return CUPONES[c] ? { code: c, off: CUPONES[c] } : null; }
   function cuponBox(p, conCupon) {
+    if (promoOn()) return '<p class="cpn-promo"><b>Promo Navidad:</b> 20% OFF ya aplicado en esta prenda</p>';
     var cp = cuponActivo();
     if (cp) return '<div class="cpn cpn-ok"><span><b>' + esc(cp.code) + '</b> aplicado · ' + cp.off + '% OFF' +
       (conCupon ? ' · <s>' + money(p.precio) + '</s> <strong>' + money(conCupon) + '</strong>' : "") + '</span>' +
@@ -1814,8 +1877,8 @@ section.pb{padding:0;margin:0}
   function outfitCard(o) {
     var ps = o.ids.map(byId).filter(function (p) { return p && p.precio; });
     if (ps.length < 2 || ps.length !== o.ids.length) return "";
-    var tot = ps.reduce(function (s, p) { return s + p.precio; }, 0), x = o.g === "xmas";
-    var now = x ? r100(tot * 0.8) : tot, tr = x ? r100(tot * 0.7) : 0;
+    var tot = ps.reduce(function (s, p) { return s + (p.precioLista || p.precio); }, 0), x = o.g === "xmas";
+    var now = x ? r100(tot * 0.8) : ps.reduce(function (s, p) { return s + p.precio; }, 0), tr = x ? r100(tot * 0.7) : 0;
     var hero = ps.filter(function (p) { return p.foto; })[0] || ps[0];
     var n = waNumber((CAT.ajustes || {}).whatsapp) || waNumber(DATA.contact.whatsapp);
     var msg = "Hola Casa Woden! Quiero el " + (x ? "outfit de Navidad" : "outfit") + " \u201c" + o.tag + "\u201d:\n" +
@@ -1833,7 +1896,7 @@ section.pb{padding:0;margin:0}
             "<span>" + esc(p.name) + "</span><b>" + money(p.precio) + "</b></button></li>"; }).join("") + "</ul>" +
         '<div class="of-price">' + (x
           ? '<span class="was">' + money(tot) + '</span><span class="now">' + money(now) + '</span><span class="tr">' + money(tr) + " con transferencia</span>"
-          : '<small>El look completo</small><span class="now">' + money(tot) + "</span>") + "</div>" +
+          : '<small>El look completo' + (now < tot ? " · 20% OFF Navidad" : "") + '</small>' + (now < tot ? '<span class="was">' + money(tot) + '</span>' : "") + '<span class="now">' + money(now) + "</span>") + "</div>" +
         '<a class="btn of-wa" href="' + esc(href) + '" target="_blank" rel="noopener">Pedir por WhatsApp</a>' +
       "</div></article>";
   }
@@ -1945,7 +2008,8 @@ section.pb{padding:0;margin:0}
 
     /* ---- panel ---- */
     function lookPrice(l) {
-      var tot = l.ps.reduce(function (s, p) { return s + p.precio; }, 0), x = l.o.g === "xmas", cp = cuponActivo();
+      var tot = l.ps.reduce(function (s, p) { return s + (p.precioLista || p.precio); }, 0), x = l.o.g === "xmas", cp = cuponActivo();
+      if (!x && promoOn()) return { tot: tot, now: l.ps.reduce(function (s, p) { return s + p.precio; }, 0), note: "20% OFF de Navidad en las " + l.ps.length + " prendas" };
       if (x) return { tot: tot, now: r100(tot * 0.8), tr: r100(tot * 0.7), x: true, note: "20% OFF · 30% OFF con transferencia" };
       if (cp) return { tot: tot, now: r100(tot * (100 - cp.off) / 100), cp: cp, note: "Con tu cupón " + cp.code + " (" + cp.off + "% OFF)" };
       return { tot: tot, now: tot, note: "Las " + l.ps.length + " prendas del look" };
@@ -2282,7 +2346,7 @@ section.pb{padding:0;margin:0}
       }
       var cp = cuponActivo(), conCupon = cp && p.precio ? Math.round(p.precio * (100 - cp.off) / 100 / 100) * 100 : 0;
       var msg = "Hola Casa Woden! Quiero comprar:\n• " + p.name + (size ? "\n• Talle: " + size : "") + (color ? "\n• Color: " + color : "") +
-        (p.precio ? "\n• Precio: " + money(p.precio) : "") +
+        (p.precio ? "\n• Precio: " + money(p.precio) + (p.promo ? " (Promo Navidad 20% OFF, antes " + money(p.precioAntes) + ")" : "") : "") +
         (conCupon ? "\n• Cupón: " + cp.code + " (" + cp.off + "% OFF)\n• Precio con cupón: " + money(conCupon) : "") + "\n¿Cómo seguimos con el pago y el envío?";
       f.innerHTML = cuponBox(p, conCupon) + '<a class="btn" href="' + esc(waLink(msg)) + '" target="_blank" rel="noopener">Comprar por WhatsApp</a>' +
         '<button type="button" class="btn mp-btn" data-mp>Pagar con Mercado Pago</button>' +
@@ -2369,10 +2433,62 @@ section.pb{padding:0;margin:0}
     };
     draw();
   }
+  /* ---------- Landing de Navidad (#/navidad) ---------- */
+  function navShow() {
+    var root = $("#navidad");
+    document.title = "Navidad · 20% OFF · Casa Woden";
+    var inStock = P.filter(function (p) { return !p.agotado && p.precio && p.foto; });
+    var B = [
+      { id: "b1", name: "Hasta $ 50.000", f: function (p) { return p.precio <= 50000; } },
+      { id: "b2", name: "$ 50.000 a $ 80.000", f: function (p) { return p.precio > 50000 && p.precio <= 80000; } },
+      { id: "b3", name: "Más de $ 80.000", f: function (p) { return p.precio > 80000; } }
+    ].filter(function (b) { return inStock.some(b.f); });
+    var looks = OUTFITS.filter(function (o) { return o.g === "xmas"; }).map(outfitCard).join("");
+    var dest = inStock.filter(function (p) { return p.destacado; }).concat(inStock.filter(function (p) { return !p.destacado; })).slice(0, 8);
+    var wa = "https://wa.me/" + (waNumber((CAT.ajustes || {}).whatsapp) || waNumber(DATA.contact.whatsapp)) + "?text=" + encodeURIComponent("Hola Casa Woden! Quiero hacer un regalo de Navidad. ¿Me ayudan a elegir?");
+    root.innerHTML =
+      '<header class="nv-hero">' +
+        '<div class="nv-hero-img"><img src="assets/img/navidad-banner.webp" alt="Cajas de regalo Casa Woden, polo azul y palo de golf entre guirnaldas"></div>' +
+        '<div class="nv-hero-t">' +
+          '<p class="nv-eyebrow">Navidad en Casa Woden</p>' +
+          '<h1>Regalá <em>estilo.</em></h1>' +
+          '<div class="nv-seal" aria-label="20% de descuento"><b>20%</b><span>OFF</span></div>' +
+          '<p class="nv-lead">En <b>toda la tienda</b> hasta el 25 de diciembre. Y si el talle no le queda, lo cambia en 30 días.</p>' +
+          '<p class="nv-count" id="nvCount"></p>' +
+          '<div class="nv-ctas"><a class="nv-btn" href="#nvRegalos" data-nvscroll>Ver regalos</a><a class="nv-btn ghost" target="_blank" rel="noopener" href="' + esc(wa) + '">Te ayudamos a elegir</a></div>' +
+        '</div>' +
+      '</header>' +
+      '<ul class="nv-strip"><li><b>20% OFF</b> en todas las prendas</li><li><b>30% OFF</b> en looks con transferencia</li><li><b>Cambios</b> en 30 días</li><li><b>Envíos</b> a todo el país</li></ul>' +
+      '<div class="nv-wrap">' +
+        (B.length ? '<section class="nv-sec" id="nvRegalos"><div class="nv-h"><p class="nv-eyebrow">Regalos por presupuesto</p><h2>¿Cuánto querés gastar?</h2></div>' +
+          '<div class="nv-tabs" role="tablist">' + B.map(function (b, i) { return '<button type="button" role="tab" data-b="' + b.id + '" aria-selected="' + (i === 0) + '">' + esc(b.name) + '</button>'; }).join("") + '</div>' +
+          '<div class="grid nv-grid" id="nvGrid"></div></section>' : "") +
+        (looks ? '<section class="nv-sec nv-looks"><div class="nv-h"><p class="nv-eyebrow">Looks para las fiestas</p><h2>Regalá un look <em>entero</em>.</h2><p class="nv-sub">Las prendas ya tienen el 20% OFF. Pagando el look por transferencia, 30% OFF.</p></div><div class="of-row nv-of">' + looks + '</div></section>' : "") +
+        '<section class="nv-sec"><div class="nv-h nv-h-row"><div><p class="nv-eyebrow">Todo con 20% OFF</p><h2>Lo más elegido</h2></div><a class="nv-link" href="#/c/todo">Ver toda la tienda →</a></div>' +
+          '<div class="nv-cats">' + CAT.categories.map(function (c) { return '<a href="#/c/' + esc(c.id) + '">' + esc(c.name) + '</a>'; }).join("") + '</div>' +
+          '<div class="grid nv-grid">' + dest.map(card).join("") + '</div></section>' +
+        '<aside class="nv-close"><div><p class="nv-eyebrow">¿No sabés su talle?</p><h2>Regalalo igual.</h2><p>Si no le queda, lo cambia en 30 días. Contanos para quién es y te armamos el regalo con lo que hay en stock.</p></div><a class="nv-btn" target="_blank" rel="noopener" href="' + esc(wa) + '">Asesoría para regalar</a></aside>' +
+      '</div>';
+    function tab(id) {
+      var b = B.filter(function (x) { return x.id === id; })[0] || B[0]; if (!b) return;
+      $$("#navidad .nv-tabs button").forEach(function (t) { t.setAttribute("aria-selected", t.dataset.b === b.id); });
+      $("#nvGrid").innerHTML = inStock.filter(b.f).sort(function (a, c) { return (c.destacado ? 1 : 0) - (a.destacado ? 1 : 0); }).slice(0, 12).map(card).join("");
+    }
+    var tb = root.querySelector(".nv-tabs"); if (tb) { tb.onclick = function (e) { var t = e.target.closest("button"); if (t) tab(t.dataset.b); }; tab(B[0].id); }
+    root.querySelector("[data-nvscroll]").onclick = function (e) { e.preventDefault(); var t = $("#nvRegalos"); if (t) t.scrollIntoView({ behavior: "smooth" }); };
+    function count() {
+      var el = $("#nvCount"); if (!el) return;
+      var d = Date.parse("2026-12-24T03:00:00Z") - Date.now();
+      if (d <= 0) { el.textContent = "¡Felices fiestas!"; return; }
+      var dd = Math.floor(d / 864e5), hh = Math.floor(d % 864e5 / 36e5);
+      el.innerHTML = "Faltan <b>" + dd + "</b> " + (dd === 1 ? "día" : "días") + " y <b>" + hh + "</b> h para Nochebuena";
+    }
+    count(); clearInterval(navShow.t); navShow.t = setInterval(count, 60000);
+  }
   function applyCatalog(cat) {
     CAT = cat;
     P = cat.products.filter(function (p) { return p.estado !== "borrador"; }).map(toView);
-    chips(); render(current); home(); outfits(); probador(); if (typeof subRoute === "function" && (view === "pdp" || view === "plp")) subRoute();
+    chips(); render(current); home(); outfits(); probador(); if (typeof subRoute === "function" && (view === "pdp" || view === "plp" || view === "navidad")) subRoute();
   }
   $("#chips").addEventListener("click", function (e) { var b = e.target.closest(".chip"); if (!b) return; if (b.dataset.cat === "todo") render("todo"); else location.hash = "#/c/" + encodeURIComponent(b.dataset.cat); });
   applyCatalog(CAT);
@@ -2392,15 +2508,16 @@ section.pb{padding:0;margin:0}
     setBase: function (c) { BASE = JSON.parse(JSON.stringify(c)); applyCatalog(JSON.parse(JSON.stringify(c))); }
   };
   /* Dos vistas: inicio y la landing de Colección (#coleccion) */
-  var views = { home: $("#home"), coleccion: $("#coleccion"), nosotros: $("#nosotros"), pdp: $("#pdp"), plp: $("#plp") }, view = null, colOn = false, pendingScroll = null;
+  var views = { home: $("#home"), coleccion: $("#coleccion"), nosotros: $("#nosotros"), pdp: $("#pdp"), plp: $("#plp"), navidad: $("#navidad") }, view = null, colOn = false, pendingScroll = null;
   var scrollMem = {}, prevView = null;
   addEventListener("scroll", function () { scrollMem[location.hash || "#"] = scrollY; }, { passive: true });
   function subRoute() {
     var h = location.hash, id = decodeURIComponent(h.slice(4));
     document.documentElement.style.setProperty("--pdp-hh", Math.round($("header").getBoundingClientRect().height) + "px");
-    if (h.indexOf("#/p/") === 0) pdpShow(id); else plpShow(id || "todo");
+    if (h === "#/navidad") navShow(); else if (h.indexOf("#/p/") === 0) pdpShow(id); else plpShow(id || "todo");
   }
   function viewFor(h) {
+    if (h === "#/navidad") return "navidad";
     if (h.indexOf("#/p/") === 0) return "pdp";
     if (h.indexOf("#/c/") === 0) return "plp";
     if (h === "#coleccion" || h === "#tienda") return "coleccion";
@@ -2409,15 +2526,15 @@ section.pb{padding:0;margin:0}
   }
   function route() {
     var h = location.hash, want = viewFor(h), from = view, mem = scrollMem[h || "#"];
-    if (want === "pdp" || want === "plp") {
+    if (want === "pdp" || want === "plp" || want === "navidad") {
       if (want !== view) { view = want; colOn = false; Object.keys(views).forEach(function (k) { views[k].hidden = k !== want; }); }
       if (typeof closePanel === "function" && !panel.hidden) closePanel();
       subRoute();
-      scrollTo(0, want === "plp" && from === "pdp" && mem ? mem : 0);
+      scrollTo(0, (want === "plp" || want === "navidad") && from === "pdp" && mem ? mem : 0);
       prevView = from; return;
     }
     if (from === "pdp" && mem) { if (want !== view) { view = want; colOn = want === "coleccion"; Object.keys(views).forEach(function (k) { views[k].hidden = k !== want; }); if (colOn) startReel(); document.title = "Casa Woden"; } setTimeout(function () { scrollTo(0, mem); }, 20); prevView = from; return; }
-    if (from === "pdp" || from === "plp") document.title = "Casa Woden";
+    if (from === "pdp" || from === "plp" || from === "navidad") document.title = "Casa Woden";
     if (want !== view) {
       view = want; colOn = want === "coleccion";
       Object.keys(views).forEach(function (k) { views[k].hidden = k !== want; });
@@ -2426,6 +2543,7 @@ section.pb{padding:0;margin:0}
       if (h === "#" + want || !h || h === "#top") scrollTo(0, 0);
     }
     var target = pendingScroll || (h && h !== "#coleccion" && h !== "#nosotros" && h !== "#top" ? h : null); pendingScroll = null;
+    if (target && target.indexOf("#/") === 0) target = null;
     if (target) { var el = $(target); if (el) setTimeout(function () { el.scrollIntoView({ behavior: "smooth" }); }, 30); }
   }
   addEventListener("hashchange", route);
@@ -2598,7 +2716,7 @@ section.pb{padding:0;margin:0}
       }
       var cp = cuponActivo(), conCupon = cp && p.precio ? Math.round(p.precio * (100 - cp.off) / 100 / 100) * 100 : 0;
       var msg = "Hola Casa Woden! Quiero comprar:\n• " + p.name + (size ? "\n• Talle: " + size : "") + (color ? "\n• Color: " + color : "") +
-        (p.precio ? "\n• Precio: " + money(p.precio) : "") +
+        (p.precio ? "\n• Precio: " + money(p.precio) + (p.promo ? " (Promo Navidad 20% OFF, antes " + money(p.precioAntes) + ")" : "") : "") +
         (conCupon ? "\n• Cupón: " + cp.code + " (" + cp.off + "% OFF)\n• Precio con cupón: " + money(conCupon) : "") + "\n¿Cómo seguimos con el pago y el envío?";
       f.innerHTML = cuponBox(p, conCupon) + '<a class="btn" href="' + esc(link(msg)) + '" target="_blank" rel="noopener">Comprar por ' + via + '</a>' +
         '<button type="button" class="btn mp-btn" data-mp>Pagar con Mercado Pago</button>' +

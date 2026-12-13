@@ -32,6 +32,7 @@ const json = (o, status = 200, extra = {}) =>
 /* ---------- Mercado Pago Checkout Pro ----------
    El token va como secreto MP_ACCESS_TOKEN del Worker. Los precios salen del servidor, nunca del navegador. */
 const CUPONES = { OLDMONEYWODEN: 10 };
+const PROMO_HASTA = Date.parse("2026-12-26T03:00:00Z"); // Promo Navidad 20% OFF en toda la tienda
 const LOOKS_NAVIDAD = {
   "Nochebuena": ["camisa-italia", "pantalon-vestir-ostara-corte-sastre-tvfsz"],
   "Brindis": ["polo-beige-jc5te", "pantalon-chino-de-lino"],
@@ -59,16 +60,16 @@ async function checkout(req, env) {
   const ids = list.map((i) => String(i.id || ""));
   if (ids.some((id) => !cat[id])) return json({ code: "unknown_product" }, 400);
   const look = clean(b.look, 40), xmas = LOOKS_NAVIDAD[look] && LOOKS_NAVIDAD[look].length === ids.length && LOOKS_NAVIDAD[look].every((id) => ids.includes(id));
-  const cupon = clean(b.cupon, 30).toUpperCase(), off = xmas ? 20 : CUPONES[cupon] || 0;
+  const cupon = clean(b.cupon, 30).toUpperCase(), promo = Date.now() < PROMO_HASTA && !xmas, off = promo || xmas ? 20 : CUPONES[cupon] || 0; // en la promo cada prenda va con 20% redondeado a $100, igual que la web
   const items = list.map((i) => {
     const p = cat[i.id], extra = [i.talle && "Talle " + clean(i.talle, 12), i.color && clean(i.color, 24)].filter(Boolean).join(" · ");
     return {
       id: i.id, title: clean(p.name + (extra ? " — " + extra : ""), 250), quantity: 1, currency_id: "ARS",
-      unit_price: off ? Math.round(p.precio * (100 - off) / 100) : p.precio,
+      unit_price: promo ? Math.round(p.precio * 0.8 / 100) * 100 : off ? Math.round(p.precio * (100 - off) / 100) : p.precio,
       ...(p.foto ? { picture_url: p.foto.startsWith("http") ? p.foto : origin + "/" + p.foto.replace(/^\//, "") } : {}),
     };
   });
-  if (off) { // mismo redondeo que la web: total a $100, la diferencia va en la última prenda
+  if (off && !promo) { // mismo redondeo que la web: total a $100, la diferencia va en la última prenda
     const tot = list.reduce((a, i) => a + cat[i.id].precio, 0), want = Math.round(tot * (100 - off) / 100 / 100) * 100;
     items[items.length - 1].unit_price += want - items.reduce((a, i) => a + i.unit_price, 0);
   }
