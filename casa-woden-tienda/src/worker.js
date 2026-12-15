@@ -160,6 +160,7 @@ export default {
       });
     }
     if (path.startsWith("/api/")) return api(req, env, path);
+    if (path === "/admin" || path === "/admin/") return Response.redirect(new URL("/#admin", req.url).toString(), 302);
     return env.ASSETS.fetch(req);
   },
 };
