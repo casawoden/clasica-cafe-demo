@@ -470,6 +470,24 @@ footer{padding-top:clamp(56px,8vw,96px);overflow:hidden}
 
 .xb{display:block;background:#5a0f1c;line-height:0}
 .xb img{display:block;width:100%;height:auto;max-height:calc(100svh - 120px);object-fit:cover;object-position:center}
+
+/* ---------- Escenas vivas y transiciones ---------- */
+.xb{position:relative;overflow:hidden}
+.lv{position:absolute;inset:0;width:100%!important;height:100%!important;opacity:0;transition:opacity .5s;pointer-events:none}
+.lv.on{opacity:1}
+header#top{view-transition-name:cabecera}
+.vt-now,.vt-now body{overflow-anchor:none}
+.vt-now header#top,.vt-now header#top *{transition:none!important}
+::view-transition-group(cabecera){z-index:5}
+::view-transition-old(root){animation:vtOut .26s cubic-bezier(.4,0,1,1) both}
+::view-transition-new(root){animation:vtIn .5s .08s cubic-bezier(.2,.7,.2,1) both}
+@keyframes vtOut{to{opacity:0}}
+@keyframes vtIn{from{opacity:0;transform:translateY(14px)}}
+::view-transition-group(prenda){animation-duration:.56s;animation-timing-function:cubic-bezier(.3,.75,.2,1);z-index:3}
+::view-transition-image-pair(prenda){overflow:hidden}
+::view-transition-old(prenda),::view-transition-new(prenda){height:100%;width:100%;object-fit:cover}
+main.vw-in{animation:vtIn .45s cubic-bezier(.2,.7,.2,1)}
+@media(prefers-reduced-motion:reduce){main.vw-in{animation:none}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 .xb:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
 /* ---------- Página de producto ---------- */
 #pdp,#plp{background:var(--paper);min-height:70vh}
@@ -1169,8 +1187,9 @@ section.pb{padding:0;margin:0}
 
 <main id="home">
   <a class="xb" href="#/navidad" aria-label="Feliz Navidad. Regalá estilo esta Navidad. Comprar ahora">
-    <picture><source media="(max-width:700px)" srcset="assets/img/navidad-banner-m.webp"><img src="assets/img/navidad-banner.webp" alt="Feliz Navidad · Regalá estilo esta Navidad · Casa Woden" width="1672" height="941" fetchpriority="high"></picture>
+    <picture><source media="(max-width:700px)" srcset="assets/img/navidad-banner-m.webp"><img src="assets/img/navidad-banner.webp" alt="Feliz Navidad · Regalá estilo esta Navidad · Casa Woden" width="1672" height="941" fetchpriority="high"></picture><canvas class="lv" aria-hidden="true"></canvas>
   </a>
+  <script>if (Date.now() >= Date.parse("2026-12-26T03:00:00Z")) document.currentScript.previousElementSibling.remove();</script>
   <section class="hs" aria-label="Casa Woden">
     <script>document.currentScript.parentNode.classList.add("hs-js")</script>
     <div class="hs-stick">
@@ -1193,7 +1212,7 @@ section.pb{padding:0;margin:0}
           <picture>
             <source media="(max-width:760px)" srcset="assets/img/golf-hero-m.webp">
             <img src="assets/img/golf-hero-d.webp" alt="Logo dorado de Casa Woden Golf sobre una cancha de golf al amanecer, con un roble, la bandera y un búnker" decoding="async">
-          </picture>
+          </picture><canvas class="lv" aria-hidden="true"></canvas>
         </figure>
         <div class="hs-garm-copy">
           <div class="wrap">
@@ -1768,6 +1787,7 @@ section.pb{padding:0;margin:0}
   })();
 
   /* Avisos rotativos */
+  if (!promoOn()) $(".notice span").innerHTML = "<b>10% OFF</b> con el cupón <b>OLDMONEYWODEN</b>";
   var notes = $$(".notice span"), ni = 0;
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) setInterval(function () { notes[ni].classList.remove("on"); ni = (ni + 1) % notes.length; notes[ni].classList.add("on"); }, 3800);
 
@@ -1812,7 +1832,7 @@ section.pb{padding:0;margin:0}
   var CUPONES = { OLDMONEYWODEN: 10 };          // código: % de descuento
   var cuponCode = (function () { try { return localStorage.getItem("cw-cupon") || ""; } catch (_) { return ""; } })();
   var PROMO = { off: 20, hasta: Date.parse("2026-12-26T03:00:00Z"), nombre: "Promo Navidad" };
-  function promoOn() { return Date.now() < PROMO.hasta; }
+  function promoOn() { return Date.now() < Date.parse("2026-12-26T03:00:00Z"); }
   function cuponActivo() { if (promoOn()) return null;
     var c = (cuponCode || "").toUpperCase(); return CUPONES[c] ? { code: c, off: CUPONES[c] } : null; }
   function cuponBox(p, conCupon) {
@@ -2525,6 +2545,7 @@ section.pb{padding:0;margin:0}
     return "home";
   }
   function route() {
+    if (location.hash === "#/navidad" && !promoOn()) { location.replace("#/c/todo"); return; }   // la promo terminó
     var h = location.hash, want = viewFor(h), from = view, mem = scrollMem[h || "#"];
     if (want === "pdp" || want === "plp" || want === "navidad") {
       if (want !== view) { view = want; colOn = false; Object.keys(views).forEach(function (k) { views[k].hidden = k !== want; }); }
@@ -2546,7 +2567,44 @@ section.pb{padding:0;margin:0}
     if (target && target.indexOf("#/") === 0) target = null;
     if (target) { var el = $(target); if (el) setTimeout(function () { el.scrollIntoView({ behavior: "smooth" }); }, 30); }
   }
-  addEventListener("hashchange", route);
+  var vtShot = null, vtTok = 0, vtId = "";
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-open]"); if (!b) return;
+    var im = b.classList.contains("card-media") ? b.querySelector("img:not(.alt)") : b.querySelector("img");
+    vtShot = im && !im.closest(".ph") ? im : null;
+  }, true);
+  function inView(el) { var r = el.getBoundingClientRect(); return r.width > 20 && r.bottom > 60 && r.top < innerHeight; }
+  function go() {
+    var h = location.hash, from = view, want = viewFor(h), mem = scrollMem[h || "#"], shot = vtShot; vtShot = null;
+    if (want === from && want !== "pdp" && want !== "plp") { route(); return; }
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) { route(); return; }
+    var root = document.documentElement, back = from === "pdp" && want !== "pdp" ? vtId : "", tok = ++vtTok, named = [];
+    function name(el) { if (el) { el.style.viewTransitionName = "prenda"; named.push(el); } }
+    function unname() { named.forEach(function (el) { el.style.viewTransitionName = ""; }); named = []; }
+    function swap() {
+      root.style.scrollBehavior = "auto"; scrollMem[h || "#"] = mem;
+      root.classList.add("vt-now"); $("#top").classList.toggle("scrolled", from === "pdp" && want !== "pdp" && mem > 10);
+      route(); if (from === "pdp" && mem && want !== "pdp") scrollTo(0, mem);
+      setTimeout(function () { if (want !== "pdp" && (h === "#top" || !h) && !(from === "pdp" && mem)) scrollTo(0, 0); else if (from === "pdp" && want !== "pdp" && mem) scrollTo(0, mem); root.style.scrollBehavior = ""; root.classList.remove("vt-now"); }, 60);
+      if (want === "pdp") vtId = decodeURIComponent(h.slice(4));
+    }
+    if (!document.startViewTransition) {
+      swap(); var v = views[view]; v.classList.remove("vw-in"); void v.offsetWidth; v.classList.add("vw-in");
+      setTimeout(function () { v.classList.remove("vw-in"); }, 500); return;
+    }
+    if (want === "pdp" && shot && inView(shot)) name(shot);
+    else if (back) { var g = $("#pdp .pdp-ph img"); if (g && inView(g)) name(g); }
+    var had = named.length > 0, vt = document.startViewTransition(function () {
+      unname(); swap(); if (!had) return;
+      if (want === "pdp") {
+        var d = $("#pdp .pdp-ph img"); name(d);
+        if (d && d.decode) return Promise.race([d.decode().catch(function () {}), new Promise(function (r) { setTimeout(r, 250); })]);
+      } else name($$('[data-open]', views[view]).filter(function (b) { return b.dataset.open === back; }).map(function (b) { return b.querySelector("img:not(.alt)"); }).filter(function (i) { return i && inView(i); })[0]);
+    });
+    vt.ready.catch(function () {}); vt.updateCallbackDone.catch(function () {});
+    vt.finished.catch(function () {}).then(unname);
+  }
+  addEventListener("hashchange", go);
   $$("[data-go]").forEach(function (el) {
     el.addEventListener("click", function (e) {
       e.preventDefault(); render(el.dataset.go);
@@ -2801,10 +2859,10 @@ section.pb{padding:0;margin:0}
   var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   var stick = sec.querySelector(".hs-stick"), logo = sec.querySelector(".hs-logo"), copy = sec.querySelector(".hs-copy"),
       hint = sec.querySelector(".hs-hint"), garm = sec.querySelector(".hs-garm"),
-      gcopy = sec.querySelector(".hs-garm-copy"), gimgs = [].slice.call(sec.querySelectorAll(".hs-fig img"));
+      gcopy = sec.querySelector(".hs-garm-copy"), gimgs = [].slice.call(sec.querySelectorAll(".hs-fig img,.hs-fig .lv"));
   var ANG = [0.0, 0.0, 0.0494, 0.0699, 0.0782, 0.0989, 0.1049, 0.131, 0.14, 0.1605, 0.1717, 0.1921, 0.2046, 0.2221, 0.2384, 0.2585, 0.2773, 0.295, 0.3117, 0.3334, 0.3484, 0.37, 0.3888, 0.4084, 0.4288, 0.4499, 0.473, 0.4939, 0.5181, 0.5401, 0.564, 0.5872, 0.6109, 0.6352, 0.66, 0.6842, 0.7101, 0.7355, 0.7604, 0.786, 0.8122, 0.8391, 0.8648, 0.8921, 0.9183, 0.9453, 0.9731, 1.0];                               // giro de cada cuadro, de 0 (de frente) a 1 (de canto)
   var EDGE = ANG.length - 1;
-  var T_ROT = [0.03, 0.44], T_ZOOM = [0.03, 0.44], T_FADE = [0.32, 0.7], T_GONE = [0.3, 0.46], T_COPY = [0.62, 0.82];
+  var T_ROT = [0.03, 0.44], T_ZOOM = [0.03, 0.44], T_FADE = [0.17, 0.5], T_GONE = [0.27, 0.42], T_COPY = [0.5, 0.68];
   var BG = "#040b17";
   var frames = [], ok = [], set = "", drawnKey = "", raf = 0, vis = true, lastP = -1, stickTop = 64, small = false, started = false;
   var cur = -1, lastT = 0;
@@ -2864,7 +2922,7 @@ section.pb{padding:0;margin:0}
     var x = frameAt(seg(p, T_ROT)), b0 = Math.floor(x), k0 = nearest(b0), fr = x - b0, k1 = Math.min(EDGE, b0 + 1);
     if (k0 < 0) return;
     if (k0 !== b0 || fr < 0.04 || !ok[k1] || k1 === k0) k1 = -1;
-    var key = "f" + k0 + (k1 >= 0 ? "_" + Math.round(fr * 16) : "");
+    var sh = reduce ? 0 : seg(p, [0, 0.4]), key = "f" + k0 + (k1 >= 0 ? "_" + Math.round(fr * 16) : "") + "s" + Math.round(sh * 90);
     if (key === drawnKey) return;
     drawnKey = key;
     ctx.globalAlpha = 1;
@@ -2874,6 +2932,11 @@ section.pb{padding:0;margin:0}
       ctx.globalAlpha = Math.round(fr * 16) / 16;
       ctx.drawImage(frames[k1], r[0], r[1], r[2], r[3]);
       ctx.globalAlpha = 1;
+    }
+    if (sh > 0 && sh < 1) {                         // brillo: aclara el dorado, el fondo casi negro no cambia
+      var sx = r[0] + r[2] * (0.12 + sh * 0.76), sw = r[2] * 0.13, g = ctx.createLinearGradient(sx - sw, 0, sx + sw, sw * 0.7), k = Math.sin(sh * Math.PI);
+      g.addColorStop(0, "rgb(0,0,0)"); g.addColorStop(0.5, "rgb(" + [150, 138, 110].map(function (v) { return Math.round(v * k); }).join() + ")"); g.addColorStop(1, "rgb(0,0,0)");
+      ctx.globalCompositeOperation = "color-dodge"; ctx.fillStyle = g; ctx.fillRect(r[0], r[1], r[2], r[3]); ctx.globalCompositeOperation = "source-over";
     }
   }
   function progress() {
@@ -2889,11 +2952,12 @@ section.pb{padding:0;margin:0}
     copy.style.transform = c && !reduce ? "translate3d(0," + (-28 * c).toFixed(1) + "px,0)" : "";
     copy.style.visibility = c >= 1 ? "hidden" : "";
     hint.style.opacity = (1 - seg(p, [0, 0.05])).toFixed(3);
-    var sc = reduce ? 1 : 1 + ease(seg(p, T_ZOOM)) * (small ? 0.5 : 0.16);
+    var sc = reduce ? 1 : 1 + ease(seg(p, T_ZOOM)) * (small ? 0.26 : 0.16);
     media.style.transform = sc === 1 ? "" : "scale(" + sc.toFixed(4) + ")";
     var v = seg(p, T_FADE), a = -35 + v * 135;      // degradé que sube y deja ver el segundo hero
     var m = v > 0 ? "linear-gradient(to top,transparent " + a.toFixed(2) + "%,#000 " + (a + 35).toFixed(2) + "%)" : "";
     logo.style.webkitMaskImage = m; logo.style.maskImage = m;
+    logo.style.opacity = (1 - smooth(seg(p, [0.24, 0.42]))).toFixed(3);
     var gone = seg(p, T_GONE);                       // el logo que gira se apaga al quedar de canto
     media.style.opacity = gone ? (1 - smooth(gone)).toFixed(3) : "";
     logo.style.visibility = v >= 1 || gone >= 1 ? "hidden" : "";
@@ -2926,6 +2990,120 @@ section.pb{padding:0;margin:0}
   if (live) addEventListener("scroll", function () { if (vis) req(); }, { passive: true });
   addEventListener("resize", function () { if (size()) req(); });
   size(); req();
+})();
+</script>
+
+<script>
+/* Escenas vivas: el banner y la cancha son la misma foto de siempre, animada por WebGL (profundidad, luces,
+   bandera, hojas, niebla y sol). Sin WebGL2 o con "reducir movimiento" queda la foto quieta. */
+(function () {
+  "use strict";
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !window.WebGL2RenderingContext) return;
+  var VS = "#version 300 es\nin vec2 p;out vec2 q;void main(){q=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}";
+  var HEAD = "#version 300 es\nprecision highp float;in vec2 q;out vec4 o;uniform sampler2D I,M;uniform vec2 C,P,S,O;uniform float t,A;" +
+    "float h(vec2 a){a=fract(a*vec2(123.34,456.21));a+=dot(a,a+45.32);return fract(a.x*a.y);}" +
+    "float n(vec2 a){vec2 i=floor(a),f=fract(a);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}" +
+    "float fb(vec2 a){return n(a)*.5+n(a*2.1+7.)*.3+n(a*4.3+19.)*.2;}" +
+    "void main(){vec2 u=(q-O)*C+O;float k=smoothstep(0.,2.5,t);";
+  var FS = {
+    navidad: HEAD +
+      "float z=1.+.03*(.5-.5*cos(t*.22));u=(u-vec2(.6,.3))/z+vec2(.6,.3);" +
+      "vec2 d=P+vec2(sin(t*.35),sin(t*.27)*.4)*.45*k;" +
+      "float e=texture(M,u).r;e=texture(M,u-d*e*.009).r;vec2 v=u-d*e*.009;" +
+      "float g=texture(M,v).g;v+=g*k*vec2(sin(v.y*26.+t*2.1)*.0016,sin(v.x*58.+t*3.1)*.0062);" +
+      "vec3 c=texture(I,v,-.5).rgb;float l=dot(c,vec3(.3,.59,.11)),b=texture(M,v).b;" +
+      "vec2 w=floor(v*vec2(58.,33.));float r=h(w+3.),tw=.5+.5*sin(t*(1.1+2.2*r)+r*40.);" +
+      "float hot=smoothstep(.5,.85,l)*smoothstep(.12,.3,c.r-c.b)*b;" +
+      "vec3 gl=max(texture(I,v,4.).rgb-.16,0.)*b;" +                               // halo de las luces: la foto muy desenfocada
+      "c*=1.-hot*.55*k*(1.-tw);c+=gl*vec3(1.5,.9,.35)*k*(.15+.55*tw)*.6+hot*vec3(.45,.3,.1)*tw*k;" +
+      "float m=mod(t,8.)/2.6,s=v.x+v.y*.35-(m*1.75-.2);" +                          // reflejo que cruza lo dorado
+      "c+=exp(-s*s*260.)*step(m,1.)*smoothstep(.3,.62,l)*smoothstep(.06,.18,c.r-c.b)*(1.-b)*vec3(.62,.52,.34);" +
+      "o=vec4(c,1.);}",
+    golf: HEAD +
+      "vec4 m=texture(M,u);float w=.6+.4*sin(t*.31)+.35*sin(t*.83);" +
+      "vec2 s=vec2(n(u*vec2(9.,9.)+vec2(t*.55,0.)),n(u*vec2(11.,11.)+vec2(4.,t*.6)))-.5;" +
+      "vec2 v=u+k*m.g*w*(s*.009/vec2(A,1.)*1.2+vec2(sin(t*2.4+u.x*160.),cos(t*3.1+u.x*130.))*.0011/vec2(A,1.));" +
+      "vec3 c=texture(I,v,-.5).rgb;" +
+      "vec2 a=(u-S)*vec2(A,1.);float D=length(a),G=atan(a.y,a.x);" +
+      "float ry=n(vec2(G*7.,t*.16))*.6+n(vec2(G*17.,t*.23+9.))*.4;ry=smoothstep(.38,.85,ry)*exp(-D*3.4)*m.r;" +
+      "float br=.75+.25*sin(t*.6);c+=k*vec3(1.,.62,.26)*(ry*.55*br+exp(-D*D*55.)*.16*br);" +
+      "vec2 f=u*vec2(A,1.);float fg=fb(f*vec2(2.6,7.)+vec2(-t*.05,t*.012))*.6+fb(f*vec2(5.,13.)+vec2(-t*.09,0.))*.4;" +
+      "fg=smoothstep(.34,.78,fg)*m.b*k;vec3 fc=mix(vec3(.62,.56,.5),vec3(1.,.7,.42),exp(-D*2.6));" +
+      "c=mix(c,fc,fg*.5);o=vec4(c,1.);}"
+  };
+  function scene(cv, kind, img, mapOf, on) {
+    if (!cv || !img) return;
+    var gl = cv.getContext("webgl2", { alpha: false, antialias: false, powerPreference: "low-power" });
+    if (!gl) return;
+    function sh(ty, src) { var s = gl.createShader(ty); gl.shaderSource(s, src); gl.compileShader(s); return s; }
+    var pr = gl.createProgram();
+    gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS[kind])); gl.linkProgram(pr);
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { if (window.console) console.warn("escena", kind, gl.getProgramInfoLog(pr)); return; }
+    gl.useProgram(pr);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0); gl.bindAttribLocation(pr, 0, "p"); gl.linkProgram(pr); gl.useProgram(pr);
+    gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+    var U = {}; ["I", "M", "C", "P", "S", "O", "t", "A"].forEach(function (k) { U[k] = gl.getUniformLocation(pr, k); });
+    gl.uniform1i(U.I, 0); gl.uniform1i(U.M, 1);
+    var tex = [gl.createTexture(), gl.createTexture()], src = "", ready = false, vis = false, raf = 0, last = 0, T = 0, iw = 1, ih = 1;
+    var px = 0, py = 0, tx = 0, ty = 0, dead = false, sun = [0, 0];
+    function put(i, im) {
+      gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, tex[i]);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, im); gl.generateMipmap(gl.TEXTURE_2D);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    }
+    function load() {                                  // la misma foto que ya eligió el <picture>
+      var s = img.currentSrc; if (!s || s === src || !img.complete || !img.naturalWidth) return;
+      src = s; ready = false; cv.classList.remove("on");
+      var cfg = mapOf(s), mp = new Image();
+      mp.onload = function () {
+        if (src !== s || dead) return;
+        try { put(0, img); put(1, mp); } catch (e) { dead = true; return; }
+        iw = img.naturalWidth; ih = img.naturalHeight; sun = cfg.sun || sun; T = 0; ready = true; size(); go();
+      };
+      mp.src = cfg.map;
+    }
+    function size() {
+      var w = cv.offsetWidth, h = cv.offsetHeight; if (!w || !h) return;
+      var s = Math.min(window.devicePixelRatio || 1, 1.75, 1700 / w);
+      w = Math.round(w * s); h = Math.round(h * s);
+      if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+      gl.viewport(0, 0, w, h);
+      var r = (w / h) / (iw / ih);                     // igual que object-fit: cover, centrado
+      var op = (getComputedStyle(img).objectPosition || "50% 50%").split(" ").map(function (v) { return /%/.test(v) ? parseFloat(v) / 100 : .5; });
+      gl.uniform2f(U.O, op[0], op[1]);
+      gl.uniform2f(U.C, r < 1 ? r : 1, r < 1 ? 1 : 1 / r); gl.uniform1f(U.A, iw / ih); gl.uniform2f(U.S, sun[0], sun[1]);
+    }
+    function frame(now) {
+      raf = 0; if (!ready || !vis || dead || document.hidden) { last = 0; return; }
+      raf = requestAnimationFrame(frame);
+      if (on && !on()) { last = 0; return; }
+      if (last && now - last < 30) return;
+      T += last ? Math.min(0.1, (now - last) / 1000) : 0; last = now;
+      px += (tx - px) * .08; py += (ty - py) * .08;
+      gl.uniform1f(U.t, T); gl.uniform2f(U.P, px, py);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      if (!cv.classList.contains("on")) cv.classList.add("on");
+    }
+    function go() { if (!raf) raf = requestAnimationFrame(frame); }
+    img.addEventListener("load", load); load();
+    new IntersectionObserver(function (es) { vis = es[es.length - 1].isIntersecting; if (vis) { load(); size(); go(); } }).observe(cv);
+    addEventListener("resize", function () { if (ready) size(); });
+    document.addEventListener("visibilitychange", function () { if (!document.hidden) go(); });
+    cv.addEventListener("webglcontextlost", function () { dead = true; cv.classList.remove("on"); });
+    if (kind === "navidad" && matchMedia("(hover:hover) and (pointer:fine)").matches) {
+      cv.parentNode.addEventListener("pointermove", function (e) { var r = cv.getBoundingClientRect(); tx = -((e.clientX - r.left) / r.width - .5) * 2.6; ty = -((e.clientY - r.top) / r.height - .5) * 1.8; });
+      cv.parentNode.addEventListener("pointerleave", function () { tx = ty = 0; });
+    }
+  }
+  var xb = document.querySelector(".xb");
+  if (xb) scene(xb.querySelector("canvas"), "navidad", xb.querySelector("img"), function () { return { map: "assets/fx/map-navidad.webp" }; });
+  var fig = document.querySelector(".hs-fig"), garm = document.querySelector(".hs-garm");
+  if (fig) scene(fig.querySelector("canvas"), "golf", fig.querySelector("img"), function (s) {
+    return /-m\.webp/.test(s) ? { map: "assets/fx/map-golf-m.webp", sun: [.135, .468] } : { map: "assets/fx/map-golf-d.webp", sun: [.34, .398] };
+  }, function () { return getComputedStyle(garm).visibility !== "hidden"; });
 })();
 </script>
 
